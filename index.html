@@ -1,0 +1,3980 @@
+<!doctype html>
+<html lang="uk" data-lang="ua">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TG Gifts Hub — Telegram Gifts, Stars &amp; Digital Collectibles</title>
+    <meta
+      name="description"
+      content="Відправляйте, колекціонуйте та покращуйте рідкісні Telegram Gifts і Stars у цифрові колекційні активи на TON. Інтерактивна 3D-вітрина подарунків."
+    />
+    <meta property="og:title" content="TG Gifts Hub — Telegram Gifts, Stars &amp; Collectibles" />
+    <meta
+      property="og:description"
+      content="Discover, gift, and upgrade rare Telegram Gifts using Telegram Stars with transparent rarity mechanics and TON collectible upgrades."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0b0f19" />
+
+    <!-- Fonts with full Cyrillic (Ukrainian) & Latin support -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Three.js ES Module Import Map (injected cleanly before module scripts run) -->
+    <script>
+      (function () {
+        var map = document.createElement('script');
+        map.type = 'importmap';
+        map.textContent = JSON.stringify({
+          imports: {
+            three: 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js',
+            'three/addons/': 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/',
+          },
+        });
+        document.head.appendChild(map);
+      })();
+    </script>
+
+    <!-- Lucide Icons via reliable CDN -->
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"
+    ></script>
+
+    <style>
+      :root {
+        --bg: #0b0f19;
+        --bg-elevated: rgba(16, 23, 40, 0.62);
+        --bg-glass-strong: rgba(13, 19, 34, 0.84);
+        --bg-glass-hover: rgba(24, 34, 58, 0.76);
+        --border: rgba(255, 255, 255, 0.1);
+        --border-strong: rgba(255, 255, 255, 0.18);
+        --text: #f3f6fc;
+        --text-secondary: #a8b5ce;
+        --text-muted: #7888a6;
+        --tg-blue: #24a1de;
+        --tg-blue-soft: rgba(36, 161, 222, 0.16);
+        --star-gold: #ffb800;
+        --star-gold-soft: rgba(255, 184, 0, 0.14);
+        --violet: #8a2be2;
+        --violet-soft: rgba(138, 43, 226, 0.16);
+        --common-accent: #7ec8ff;
+        --rare-accent: #b88cff;
+        --legendary-accent: #ffcc4d;
+        --radius-sm: 10px;
+        --radius-md: 16px;
+        --radius-lg: 22px;
+        --font-display: 'Unbounded', 'Manrope', system-ui, sans-serif;
+        --font-body: 'Manrope', system-ui, -apple-system, sans-serif;
+        --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+        --ease: cubic-bezier(0.16, 1, 0.3, 1);
+        --nav-h: 72px;
+        --container: 1200px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font-body);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        overflow-x: hidden;
+        background: transparent;
+        color: var(--text);
+        line-height: 1.6;
+        letter-spacing: 0.006em;
+      }
+
+      main {
+        position: relative;
+        z-index: 1;
+      }
+
+      body.modal-open {
+        overflow: hidden;
+      }
+
+      /* Full-screen Fixed Atmospheric Base + 3D Canvas */
+      .bg-atmosphere {
+        position: fixed;
+        inset: 0;
+        z-index: -3;
+        pointer-events: none;
+        background:
+          radial-gradient(60% 54% at 76% 36%, rgba(36, 161, 222, 0.22) 0%, rgba(11, 15, 25, 0) 68%),
+          radial-gradient(52% 48% at 14% 72%, rgba(138, 43, 226, 0.2) 0%, rgba(11, 15, 25, 0) 72%),
+          radial-gradient(40% 38% at 62% 84%, rgba(255, 184, 0, 0.1) 0%, rgba(11, 15, 25, 0) 68%),
+          var(--bg);
+      }
+
+      .bg-grid-vignette {
+        position: fixed;
+        inset: 0;
+        z-index: -2;
+        pointer-events: none;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 64px 64px;
+        mask-image: radial-gradient(ellipse 84% 72% at 52% 28%, rgba(0, 0, 0, 0.55) 0%, transparent 78%);
+        -webkit-mask-image: radial-gradient(ellipse 84% 72% at 52% 28%, rgba(0, 0, 0, 0.55) 0%, transparent 78%);
+      }
+
+      #bg-canvas {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        z-index: -1;
+        pointer-events: none;
+        display: block;
+      }
+
+      /* Container & Accessibility */
+      .container {
+        width: min(100% - 40px, var(--container));
+        margin-inline: auto;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--tg-blue);
+        outline-offset: 3px;
+      }
+
+      /* Sticky Glassmorphism Navbar */
+      .navbar {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        height: var(--nav-h);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+        background: rgba(11, 15, 25, 0.68);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        transition: background 200ms var(--ease), border-color 200ms var(--ease);
+      }
+
+      .navbar.scrolled {
+        background: rgba(11, 15, 25, 0.86);
+        border-bottom-color: rgba(255, 255, 255, 0.12);
+      }
+
+      .nav-inner {
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: var(--text);
+        font-family: var(--font-display);
+        font-size: 0.98rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(135deg, rgba(36, 161, 222, 0.24), rgba(138, 43, 226, 0.22));
+        border: 1px solid rgba(36, 161, 222, 0.38);
+        box-shadow: 0 0 24px rgba(36, 161, 222, 0.2);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .nav-links a {
+        color: var(--text-secondary);
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 600;
+        white-space: nowrap;
+        flex-shrink: 0;
+        position: relative;
+        padding: 4px 0;
+        transition: color 180ms var(--ease);
+      }
+
+      .nav-links a::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -2px;
+        height: 1.5px;
+        background: linear-gradient(90deg, var(--tg-blue), var(--star-gold));
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 200ms var(--ease);
+      }
+
+      .nav-links a:hover,
+      .nav-links a:focus-visible {
+        color: var(--text);
+      }
+
+      .nav-links a:hover::after,
+      .nav-links a:focus-visible::after {
+        transform: scaleX(1);
+      }
+
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-shrink: 0;
+      }
+
+      /* Language Switcher */
+      .lang-switch {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--border);
+      }
+
+      .lang-btn {
+        appearance: none;
+        border: 0;
+        background: transparent;
+        color: var(--text-secondary);
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 600;
+        padding: 6px 10px;
+        border-radius: 7px;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background 180ms var(--ease), color 180ms var(--ease);
+        min-height: 32px;
+      }
+
+      .lang-btn:hover {
+        color: var(--text);
+      }
+
+      .lang-btn[aria-pressed='true'] {
+        background: rgba(36, 161, 222, 0.22);
+        color: #fff;
+        box-shadow: inset 0 0 0 1px rgba(36, 161, 222, 0.45);
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-family: var(--font-body);
+        font-weight: 700;
+        font-size: 0.92rem;
+        line-height: 1;
+        padding: 13px 22px;
+        border-radius: 12px;
+        border: 1px solid transparent;
+        cursor: pointer;
+        text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition:
+          transform 180ms var(--ease),
+          background 180ms var(--ease),
+          border-color 180ms var(--ease),
+          box-shadow 180ms var(--ease),
+          color 180ms var(--ease);
+        min-height: 44px;
+      }
+
+      .btn:active {
+        transform: translateY(0) scale(0.985);
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #24a1de 0%, #1a84c2 100%);
+        color: #ffffff;
+        box-shadow: 0 8px 24px rgba(36, 161, 222, 0.28);
+      }
+
+      .btn-primary:hover {
+        background: linear-gradient(135deg, #35b2ee 0%, #2492d1 100%);
+        transform: translateY(-1px);
+        box-shadow: 0 12px 30px rgba(36, 161, 222, 0.36);
+      }
+
+      .btn-gold {
+        background: linear-gradient(135deg, #ffb800 0%, #e59a00 100%);
+        color: #10131c;
+        box-shadow: 0 8px 24px rgba(255, 184, 0, 0.22);
+      }
+
+      .btn-gold:hover {
+        background: linear-gradient(135deg, #ffca3a 0%, #f2a80a 100%);
+        transform: translateY(-1px);
+        box-shadow: 0 12px 28px rgba(255, 184, 0, 0.32);
+      }
+
+      .btn-secondary {
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--text);
+        border-color: var(--border-strong);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+
+      .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.28);
+        transform: translateY(-1px);
+      }
+
+      .btn-compact {
+        padding: 10px 16px;
+        font-size: 0.85rem;
+        min-height: 40px;
+      }
+
+      .btn i,
+      .btn svg {
+        width: 17px;
+        height: 17px;
+        flex-shrink: 0;
+      }
+
+      .mobile-menu-btn {
+        display: none;
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--text);
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+
+      /* Mobile Navigation Drawer */
+      .mobile-drawer {
+        display: none;
+        position: fixed;
+        inset: var(--nav-h) 0 0 0;
+        z-index: 39;
+        background: rgba(11, 15, 25, 0.94);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        padding: 24px 20px;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .mobile-drawer.open {
+        display: flex;
+      }
+
+      .mobile-drawer a {
+        color: var(--text);
+        text-decoration: none;
+        font-family: var(--font-display);
+        font-size: 1.05rem;
+        font-weight: 600;
+        padding: 14px 16px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      .mobile-drawer .btn {
+        margin-top: 8px;
+        width: 100%;
+      }
+
+      /* Hero Section */
+      .hero {
+        position: relative;
+        min-height: calc(100vh - var(--nav-h));
+        display: flex;
+        align-items: center;
+        padding: 72px 0 88px;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+        align-items: center;
+        gap: 40px;
+      }
+
+      .hero-copy {
+        max-width: 680px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .hero-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--tg-blue);
+        margin: 0 0 18px;
+      }
+
+      .hero-kicker .sep {
+        color: var(--text-muted);
+      }
+
+      .hero-kicker .gold {
+        color: var(--star-gold);
+      }
+
+      .hero-title {
+        font-family: var(--font-display);
+        font-size: clamp(1.75rem, 2.95vw, 2.7rem);
+        font-weight: 700;
+        line-height: 1.2;
+        letter-spacing: -0.025em;
+        margin: 0 0 22px;
+        text-wrap: balance;
+        text-shadow: 0 6px 32px rgba(11, 15, 25, 0.72);
+      }
+
+      .gradient-text {
+        background: linear-gradient(110deg, #5ec8ff 0%, #ffffff 42%, #ffcb47 88%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .hero-subtitle {
+        font-size: clamp(1rem, 1.3vw, 1.1rem);
+        line-height: 1.65;
+        color: var(--text-secondary);
+        max-width: 48ch;
+        margin: 0 0 34px;
+        text-shadow: 0 4px 18px rgba(11, 15, 25, 0.9);
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 42px;
+      }
+
+      .hero-metrics {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 18px 28px;
+        padding-top: 24px;
+        border-top: 1px solid rgba(255, 255, 255, 0.09);
+      }
+
+      .metric-item {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .metric-value {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-size: 1.18rem;
+        font-weight: 600;
+        color: var(--text);
+      }
+
+      .metric-label {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+      }
+
+      /* Airy right window for 3D model visibility */
+      .hero-stage {
+        min-height: 360px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: flex-end;
+        pointer-events: none;
+      }
+
+      .stage-caption {
+        pointer-events: auto;
+        padding: 12px 16px;
+        border-radius: 14px;
+        background: rgba(11, 15, 25, 0.54);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        font-size: 0.8rem;
+        color: var(--text-secondary);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .stage-caption svg {
+        width: 15px;
+        height: 15px;
+        color: var(--star-gold);
+      }
+
+      /* Section Shared Styles */
+      .section {
+        position: relative;
+        padding: 88px 0;
+        z-index: 2;
+      }
+
+      .section-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 40px;
+        flex-wrap: wrap;
+      }
+
+      .section-head-copy {
+        max-width: 640px;
+      }
+
+      .section-eyebrow {
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--tg-blue);
+        margin: 0 0 10px;
+      }
+
+      .section-title {
+        font-family: var(--font-display);
+        font-size: clamp(1.55rem, 2.8vw, 2.35rem);
+        font-weight: 700;
+        line-height: 1.2;
+        letter-spacing: -0.025em;
+        margin: 0 0 12px;
+        text-wrap: balance;
+      }
+
+      .section-desc {
+        margin: 0;
+        color: var(--text-secondary);
+        font-size: 0.98rem;
+        max-width: 60ch;
+      }
+
+      /* Filter Segmented Control */
+      .filter-bar {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 12px;
+        background: rgba(15, 22, 38, 0.72);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid var(--border);
+        flex-wrap: wrap;
+      }
+
+      .filter-btn {
+        appearance: none;
+        border: 0;
+        background: transparent;
+        color: var(--text-secondary);
+        font-family: var(--font-body);
+        font-size: 0.84rem;
+        font-weight: 600;
+        padding: 8px 14px;
+        border-radius: 9px;
+        cursor: pointer;
+        white-space: nowrap;
+        min-height: 36px;
+        transition: background 180ms var(--ease), color 180ms var(--ease);
+      }
+
+      .filter-btn:hover {
+        color: var(--text);
+      }
+
+      .filter-btn[aria-pressed='true'] {
+        background: rgba(36, 161, 222, 0.2);
+        color: #ffffff;
+        box-shadow: inset 0 0 0 1px rgba(36, 161, 222, 0.45);
+      }
+
+      /* Glass Cards Base */
+      .glass-card {
+        background: var(--bg-elevated);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        transition:
+          transform 220ms var(--ease),
+          border-color 220ms var(--ease),
+          box-shadow 220ms var(--ease),
+          background 220ms var(--ease);
+      }
+
+      /* Featured Gifts Grid & Search Toolbar */
+      .catalog-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        margin-bottom: 18px;
+      }
+
+      .search-box {
+        position: relative;
+        flex: 1 1 260px;
+        max-width: 360px;
+      }
+
+      .search-box svg {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 17px;
+        height: 17px;
+        color: var(--text-muted);
+        pointer-events: none;
+      }
+
+      .search-input {
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 14px 10px 40px;
+        border-radius: 12px;
+        border: 1px solid var(--border-strong);
+        background: rgba(14, 20, 36, 0.72);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        color: var(--text);
+        font-family: var(--font-body);
+        font-size: 0.92rem;
+        transition: border-color 180ms var(--ease), box-shadow 180ms var(--ease);
+      }
+
+      .search-input::placeholder {
+        color: var(--text-muted);
+      }
+
+      .search-input:focus {
+        outline: none;
+        border-color: var(--tg-blue);
+        box-shadow: 0 0 0 3px rgba(36, 161, 222, 0.18);
+      }
+
+      .sort-select {
+        min-height: 44px;
+        padding: 8px 14px;
+        border-radius: 12px;
+        border: 1px solid var(--border-strong);
+        background: rgba(14, 20, 36, 0.78);
+        color: var(--text);
+        font-family: var(--font-body);
+        font-size: 0.88rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .gifts-meta-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 18px;
+        font-size: 0.84rem;
+        color: var(--text-muted);
+      }
+
+      .gifts-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .catalog-more-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 32px;
+      }
+
+      .gift-art img {
+        width: 78%;
+        height: 78%;
+        object-fit: contain;
+        filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.45));
+        transition: transform 300ms var(--ease);
+      }
+
+      .gift-card:hover .gift-art img {
+        transform: scale(1.07) translateY(-2px);
+      }
+
+      .gift-art-fallback {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        color: var(--text-secondary);
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-align: center;
+        padding: 12px;
+      }
+
+      .skin-count-tag {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-size: 0.74rem;
+        color: var(--text-secondary);
+      }
+
+      .gift-card {
+        appearance: none;
+        width: 100%;
+        text-align: left;
+        color: inherit;
+        font: inherit;
+        padding: 18px;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .gift-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 260ms var(--ease);
+        background: radial-gradient(280px circle at 50% 0%, var(--card-glow, rgba(36, 161, 222, 0.22)), transparent 72%);
+      }
+
+      .gift-card:hover,
+      .gift-card:focus-visible {
+        transform: translateY(-4px);
+        background: var(--bg-glass-hover);
+        border-color: var(--card-border, rgba(36, 161, 222, 0.45));
+        box-shadow: 0 20px 44px rgba(0, 0, 0, 0.36), 0 0 32px var(--card-shadow, rgba(36, 161, 222, 0.16));
+      }
+
+      .gift-card:hover::before,
+      .gift-card:focus-visible::before {
+        opacity: 1;
+      }
+
+      .gift-card[data-rarity='legendary'] {
+        --card-glow: rgba(255, 184, 0, 0.24);
+        --card-border: rgba(255, 184, 0, 0.5);
+        --card-shadow: rgba(255, 184, 0, 0.18);
+      }
+
+      .gift-card[data-rarity='rare'] {
+        --card-glow: rgba(138, 43, 226, 0.26);
+        --card-border: rgba(162, 92, 255, 0.5);
+        --card-shadow: rgba(138, 43, 226, 0.2);
+      }
+
+      .gift-card[data-rarity='common'] {
+        --card-glow: rgba(36, 161, 222, 0.24);
+        --card-border: rgba(36, 161, 222, 0.48);
+        --card-shadow: rgba(36, 161, 222, 0.16);
+      }
+
+      .gift-art {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        border-radius: 14px;
+        overflow: hidden;
+        background: #0d1424;
+        display: grid;
+        place-items: center;
+      }
+
+      .gift-art svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+        transition: transform 320ms var(--ease);
+      }
+
+      .gift-card:hover .gift-art svg {
+        transform: scale(1.045);
+      }
+
+      .gift-body {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        position: relative;
+        z-index: 1;
+        flex: 1;
+      }
+
+      /* Clean unboxed metadata + rarity label */
+      .gift-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 0.78rem;
+        font-weight: 600;
+      }
+
+      .rarity-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 3px 9px;
+        border-radius: 999px;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+      }
+
+      .rarity-legendary {
+        color: #ffd363;
+        background: rgba(255, 184, 0, 0.14);
+        border: 1px solid rgba(255, 184, 0, 0.36);
+      }
+
+      .rarity-rare {
+        color: #cfa9ff;
+        background: rgba(138, 43, 226, 0.18);
+        border: 1px solid rgba(162, 92, 255, 0.38);
+      }
+
+      .rarity-common {
+        color: #79ccff;
+        background: rgba(36, 161, 222, 0.16);
+        border: 1px solid rgba(36, 161, 222, 0.38);
+      }
+
+      .gift-supply {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        color: var(--text-muted);
+        font-size: 0.74rem;
+      }
+
+      .gift-name {
+        font-family: var(--font-display);
+        font-size: 1.06rem;
+        font-weight: 600;
+        margin: 2px 0 0;
+        letter-spacing: -0.015em;
+        color: var(--text);
+      }
+
+      .gift-desc {
+        margin: 0;
+        font-size: 0.88rem;
+        color: var(--text-secondary);
+        line-height: 1.5;
+        flex: 1;
+      }
+
+      .gift-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-top: 14px;
+        margin-top: 4px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .price-block {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .star-price {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-size: 1.04rem;
+        font-weight: 600;
+        color: var(--star-gold);
+      }
+
+      .ton-estimate {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-size: 0.74rem;
+        color: var(--text-muted);
+      }
+
+      .preview-hint {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--tg-blue);
+      }
+
+      .preview-hint svg {
+        width: 15px;
+        height: 15px;
+        transition: transform 180ms var(--ease);
+      }
+
+      .gift-card:hover .preview-hint svg {
+        transform: translateX(3px);
+      }
+
+      .empty-state {
+        grid-column: 1 / -1;
+        padding: 40px 24px;
+        text-align: center;
+        color: var(--text-secondary);
+      }
+
+      /* How It Works — Clean Editorial Horizontal Flow */
+      .steps-strip {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+        padding: 32px;
+        border-radius: var(--radius-lg);
+        background: rgba(14, 20, 36, 0.56);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid var(--border);
+      }
+
+      .step-item {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding-right: 16px;
+        border-right: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .step-item:last-child {
+        border-right: 0;
+        padding-right: 0;
+      }
+
+      .step-num {
+        font-family: var(--font-mono);
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--star-gold);
+      }
+
+      .step-title {
+        font-family: var(--font-display);
+        font-size: 1.05rem;
+        font-weight: 600;
+        margin: 0;
+        line-height: 1.3;
+      }
+
+      .step-desc {
+        margin: 0;
+        color: var(--text-secondary);
+        font-size: 0.92rem;
+      }
+
+      /* Why TG Gifts — Asymmetric Bento 4 Glass Cards */
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 24px;
+      }
+
+      .feature-card {
+        padding: 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-2px);
+        border-color: rgba(255, 255, 255, 0.18);
+        background: rgba(20, 29, 50, 0.7);
+      }
+
+      .feature-span-7 {
+        grid-column: span 7;
+      }
+
+      .feature-span-5 {
+        grid-column: span 5;
+      }
+
+      .feature-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .icon-blue {
+        background: var(--tg-blue-soft);
+        color: var(--tg-blue);
+      }
+
+      .icon-gold {
+        background: var(--star-gold-soft);
+        color: var(--star-gold);
+      }
+
+      .icon-violet {
+        background: var(--violet-soft);
+        color: #c18cff;
+      }
+
+      .feature-title {
+        font-family: var(--font-display);
+        font-size: 1.12rem;
+        font-weight: 600;
+        margin: 0;
+        line-height: 1.3;
+      }
+
+      .feature-desc {
+        margin: 0;
+        color: var(--text-secondary);
+        font-size: 0.94rem;
+        max-width: 58ch;
+      }
+
+      .feature-stat {
+        margin-top: auto;
+        padding-top: 14px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-size: 0.84rem;
+        color: var(--text-muted);
+      }
+
+      /* FAQ Accordion */
+      .faq-wrap {
+        display: grid;
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+        gap: 40px;
+        align-items: start;
+      }
+
+      .faq-list {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .faq-item {
+        border-radius: var(--radius-md);
+        background: var(--bg-elevated);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid var(--border);
+        overflow: hidden;
+        transition: border-color 200ms var(--ease);
+      }
+
+      .faq-item.open {
+        border-color: rgba(36, 161, 222, 0.42);
+      }
+
+      .faq-trigger {
+        width: 100%;
+        border: 0;
+        background: transparent;
+        color: var(--text);
+        font-family: var(--font-body);
+        font-size: 1rem;
+        font-weight: 700;
+        text-align: left;
+        padding: 20px 22px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        cursor: pointer;
+        min-height: 60px;
+      }
+
+      .faq-trigger svg {
+        width: 18px;
+        height: 18px;
+        color: var(--tg-blue);
+        flex-shrink: 0;
+        transition: transform 240ms var(--ease);
+      }
+
+      .faq-item.open .faq-trigger svg {
+        transform: rotate(180deg);
+      }
+
+      .faq-panel {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 260ms var(--ease);
+      }
+
+      .faq-item.open .faq-panel {
+        grid-template-rows: 1fr;
+      }
+
+      .faq-panel-inner {
+        overflow: hidden;
+      }
+
+      .faq-answer {
+        margin: 0;
+        padding: 0 22px 22px;
+        color: var(--text-secondary);
+        font-size: 0.94rem;
+        line-height: 1.65;
+      }
+
+      /* Footer */
+      .footer {
+        position: relative;
+        z-index: 2;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(8, 11, 19, 0.8);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        padding: 52px 0 36px;
+        margin-top: 40px;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
+        gap: 36px;
+        align-items: start;
+        padding-bottom: 32px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      }
+
+      .footer-copy {
+        margin: 14px 0 0;
+        font-size: 0.88rem;
+        color: var(--text-muted);
+        max-width: 44ch;
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 24px;
+      }
+
+      .footer-links a {
+        color: var(--text-secondary);
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 600;
+        transition: color 180ms var(--ease);
+      }
+
+      .footer-links a:hover {
+        color: var(--text);
+      }
+
+      .social-links {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .social-link {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--border);
+        color: var(--text-secondary);
+        text-decoration: none;
+        transition: color 180ms var(--ease), border-color 180ms var(--ease), background 180ms var(--ease);
+      }
+
+      .social-link:hover {
+        color: var(--text);
+        border-color: rgba(36, 161, 222, 0.45);
+        background: rgba(36, 161, 222, 0.14);
+      }
+
+      .footer-bottom {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px 24px;
+        padding-top: 22px;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+      }
+
+      /* Modals */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 80;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background: rgba(5, 8, 15, 0.76);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+
+      .modal-backdrop.open {
+        display: flex;
+      }
+
+      .modal-card {
+        width: min(100%, 1000px);
+        max-height: calc(100vh - 36px);
+        overflow-y: auto;
+        border-radius: 22px;
+        background: var(--bg-glass-strong);
+        border: 1px solid var(--border-strong);
+        box-shadow: 0 28px 80px rgba(0, 0, 0, 0.68);
+        padding: 24px;
+        position: relative;
+      }
+
+      .modal-card.compact {
+        width: min(100%, 520px);
+      }
+
+      .modal-close {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text);
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        z-index: 5;
+        transition: background 180ms var(--ease);
+      }
+
+      .modal-close:hover {
+        background: rgba(255, 255, 255, 0.14);
+      }
+
+      .gift-modal-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+        gap: 26px;
+        align-items: start;
+      }
+
+      .studio-preview-col {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .modal-art-frame {
+        position: relative;
+        border-radius: 18px;
+        overflow: hidden;
+        aspect-ratio: 1 / 1;
+        background: radial-gradient(circle at 50% 42%, #244b7a 0%, #0d1424 100%);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        display: grid;
+        place-items: center;
+        box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.25);
+        transition: background 240ms var(--ease);
+      }
+
+      .pattern-layer {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.22;
+        background-repeat: repeat;
+        background-size: 56px 56px;
+        mask-image: radial-gradient(circle at 50% 48%, rgba(0, 0, 0, 0.9) 24%, transparent 92%);
+        -webkit-mask-image: radial-gradient(circle at 50% 48%, rgba(0, 0, 0, 0.9) 24%, transparent 92%);
+      }
+
+      .studio-main-img {
+        position: relative;
+        z-index: 2;
+        width: 74%;
+        height: 74%;
+        object-fit: contain;
+        filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.45));
+        transition: transform 240ms var(--ease), opacity 200ms var(--ease);
+      }
+
+      .studio-preview-badge {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        z-index: 3;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(9, 13, 24, 0.65);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: #f8fafc;
+      }
+
+      .studio-controls-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .studio-controls-row .btn {
+        flex: 1 1 auto;
+      }
+
+      .studio-tabs {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.045);
+        border: 1px solid var(--border);
+        margin: 12px 0;
+      }
+
+      .studio-tab {
+        border: 0;
+        background: transparent;
+        color: var(--text-secondary);
+        font-family: var(--font-body);
+        font-size: 0.84rem;
+        font-weight: 700;
+        padding: 8px 14px;
+        border-radius: 9px;
+        cursor: pointer;
+        white-space: nowrap;
+        min-height: 36px;
+        transition: background 180ms var(--ease), color 180ms var(--ease);
+      }
+
+      .studio-tab.active {
+        background: rgba(36, 161, 222, 0.24);
+        color: #fff;
+        box-shadow: inset 0 0 0 1px rgba(36, 161, 222, 0.45);
+      }
+
+      .skin-search-row {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 12px;
+        align-items: center;
+      }
+
+      .skin-search-row input {
+        flex: 1;
+        min-height: 40px;
+        padding: 8px 12px;
+        border-radius: 10px;
+        border: 1px solid var(--border-strong);
+        background: rgba(7, 10, 18, 0.7);
+        color: var(--text);
+        font-family: var(--font-body);
+        font-size: 0.88rem;
+      }
+
+      .skins-scroll-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+        gap: 10px;
+        max-height: 452px;
+        overflow-y: auto;
+        padding-right: 4px;
+      }
+
+      .skin-tile {
+        appearance: none;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 12px;
+        padding: 8px;
+        color: var(--text);
+        font: inherit;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        text-align: center;
+        transition: border-color 160ms var(--ease), background 160ms var(--ease), transform 160ms var(--ease);
+      }
+
+      .skin-tile:hover {
+        border-color: rgba(36, 161, 222, 0.5);
+        background: rgba(36, 161, 222, 0.1);
+        transform: translateY(-2px);
+      }
+
+      .skin-tile.active {
+        border-color: var(--star-gold);
+        background: rgba(255, 184, 0, 0.12);
+        box-shadow: inset 0 0 0 1px rgba(255, 184, 0, 0.35);
+      }
+
+      .skin-tile img {
+        width: 58px;
+        height: 58px;
+        object-fit: contain;
+        filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35));
+      }
+
+      .skin-tile-name {
+        font-size: 0.74rem;
+        font-weight: 600;
+        line-height: 1.2;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+      }
+
+      .skin-tile-rarity {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-size: 0.68rem;
+        color: var(--star-gold);
+      }
+
+      .backdrop-swatch {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+      }
+
+      .pattern-thumb {
+        width: 52px;
+        height: 52px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .pattern-thumb img {
+        width: 36px;
+        height: 36px;
+        object-fit: contain;
+        filter: brightness(0) invert(1) opacity(0.88);
+      }
+
+      .skins-status-box {
+        grid-column: 1 / -1;
+        padding: 32px 16px;
+        text-align: center;
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+      }
+
+      .modal-title {
+        font-family: var(--font-display);
+        font-size: 1.45rem;
+        font-weight: 700;
+        margin: 10px 0 8px;
+        padding-right: 40px;
+        line-height: 1.2;
+      }
+
+      .modal-desc {
+        margin: 0 0 18px;
+        color: var(--text-secondary);
+        font-size: 0.92rem;
+      }
+
+      .trait-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin: 16px 0 20px;
+      }
+
+      .trait-row {
+        padding: 10px 12px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.035);
+        border: 1px solid rgba(255, 255, 255, 0.07);
+      }
+
+      .trait-label {
+        font-size: 0.72rem;
+        color: var(--text-muted);
+        display: block;
+      }
+
+      .trait-val {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-size: 0.84rem;
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      .modal-price-panel {
+        padding: 14px 16px;
+        border-radius: 14px;
+        background: rgba(255, 184, 0, 0.08);
+        border: 1px solid rgba(255, 184, 0, 0.25);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+
+      .modal-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .modal-actions .btn {
+        flex: 1 1 auto;
+      }
+
+      /* Get Stars Form inside Modal */
+      .pack-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+        margin: 16px 0;
+      }
+
+      .pack-btn {
+        padding: 10px 8px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--text);
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-size: 0.84rem;
+        font-weight: 600;
+        cursor: pointer;
+        min-height: 42px;
+        transition: border-color 180ms var(--ease), background 180ms var(--ease);
+      }
+
+      .pack-btn.active {
+        border-color: var(--star-gold);
+        background: rgba(255, 184, 0, 0.16);
+        color: #ffd363;
+      }
+
+      .form-field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 14px;
+      }
+
+      .form-label {
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: var(--text-secondary);
+      }
+
+      .form-input {
+        width: 100%;
+        padding: 11px 14px;
+        border-radius: 11px;
+        border: 1px solid var(--border-strong);
+        background: rgba(7, 10, 18, 0.72);
+        color: var(--text);
+        font-family: var(--font-body);
+        font-size: 0.94rem;
+        min-height: 44px;
+      }
+
+      .form-input:focus {
+        outline: none;
+        border-color: var(--tg-blue);
+        box-shadow: 0 0 0 3px rgba(36, 161, 222, 0.2);
+      }
+
+      .form-error {
+        margin: 0;
+        font-size: 0.8rem;
+        color: #ff8e8e;
+      }
+
+      .checkbox-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.88rem;
+        color: var(--text-secondary);
+        margin: 8px 0 18px;
+        cursor: pointer;
+      }
+
+      .checkbox-row input {
+        width: 18px;
+        height: 18px;
+        accent-color: var(--tg-blue);
+      }
+
+      .estimate-summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 16px;
+        border-radius: 12px;
+        background: rgba(36, 161, 222, 0.1);
+        border: 1px solid rgba(36, 161, 222, 0.28);
+        margin-bottom: 18px;
+      }
+
+      .estimate-val {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-weight: 600;
+        color: var(--text);
+      }
+
+      /* Toast Notification */
+      .toast-region {
+        position: fixed;
+        right: 20px;
+        bottom: 20px;
+        z-index: 95;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        pointer-events: none;
+        max-width: min(360px, calc(100vw - 40px));
+      }
+
+      .toast {
+        pointer-events: auto;
+        padding: 13px 16px;
+        border-radius: 13px;
+        background: rgba(16, 23, 40, 0.92);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(36, 161, 222, 0.45);
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+        color: var(--text);
+        font-size: 0.88rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        animation: toast-in 240ms var(--ease);
+      }
+
+      @keyframes toast-in {
+        from {
+          opacity: 0;
+          transform: translateY(10px) scale(0.98);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      /* Responsive Breakpoints */
+      @media (max-width: 1120px) {
+        .gifts-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .gift-modal-grid {
+          grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+        }
+      }
+
+      @media (max-width: 900px) {
+        .gifts-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .gift-modal-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 768px) {
+        :root {
+          --nav-h: 64px;
+        }
+        #bg-canvas {
+          opacity: 0.34;
+        }
+        .nav-links,
+        .nav-actions .nav-cta {
+          display: none;
+        }
+        .mobile-menu-btn {
+          display: inline-flex;
+        }
+        .hero {
+          min-height: auto;
+          padding: 48px 0 60px;
+        }
+        .hero-copy {
+          text-shadow: 0 2px 14px rgba(11, 15, 25, 0.96);
+        }
+        .hero-grid {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+        .hero-stage {
+          min-height: 120px;
+          justify-content: flex-start;
+        }
+        .hero-actions .btn {
+          width: 100%;
+        }
+        .section {
+          padding: 60px 0;
+        }
+        .catalog-toolbar {
+          gap: 10px;
+        }
+        .search-box {
+          max-width: 100%;
+          flex: 1 1 100%;
+        }
+        .sort-select {
+          width: 100%;
+        }
+        .gifts-meta-row {
+          color: #cbd5e1;
+          text-shadow: 0 2px 10px rgba(7, 10, 18, 0.95);
+          padding: 6px 10px;
+          border-radius: 10px;
+          background: rgba(11, 15, 25, 0.62);
+          border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .gifts-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 12px;
+        }
+        .gift-card {
+          padding: 12px;
+          gap: 10px;
+        }
+        .gift-name {
+          font-size: 0.92rem;
+        }
+        .gift-footer .skin-count-tag {
+          display: none;
+        }
+        .gift-footer .preview-hint {
+          margin-left: auto;
+          white-space: nowrap;
+        }
+        .skins-scroll-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          max-height: 260px;
+        }
+        .steps-strip {
+          grid-template-columns: 1fr;
+          padding: 24px;
+        }
+        .step-item {
+          padding-right: 0;
+          padding-bottom: 18px;
+          border-right: 0;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .step-item:last-child {
+          padding-bottom: 0;
+          border-bottom: 0;
+        }
+        .feature-span-7,
+        .feature-span-5 {
+          grid-column: span 12;
+        }
+        .gift-modal-grid {
+          grid-template-columns: 1fr;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+        .pack-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body data-webgl="pending">
+    <!-- Atmospheric layers & fixed 3D canvas -->
+    <div class="bg-atmosphere" aria-hidden="true"></div>
+    <div class="bg-grid-vignette" aria-hidden="true"></div>
+    <canvas id="bg-canvas" data-testid="three-bg-canvas" aria-hidden="true"></canvas>
+
+    <!-- Sticky Glassmorphism Navigation -->
+    <header class="navbar" id="navbar">
+      <div class="container nav-inner">
+        <a href="#top" class="brand" aria-label="TG Gifts Hub Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path
+                d="M12 2.5L14.8 8.3L21.2 9.2L16.6 13.7L17.7 20L12 17L6.3 20L7.4 13.7L2.8 9.2L9.2 8.3L12 2.5Z"
+                fill="url(#brand-star-grad)"
+              />
+              <defs>
+                <linearGradient id="brand-star-grad" x1="2" y1="2" x2="22" y2="21" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FFE073" />
+                  <stop offset="0.55" stop-color="#FFB800" />
+                  <stop offset="1" stop-color="#24A1DE" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </span>
+          <span>TG Gifts Hub</span>
+        </a>
+
+        <nav aria-label="Primary navigation">
+          <ul class="nav-links">
+            <li><a href="#gifts" data-i18n="nav.gifts">Подарунки</a></li>
+            <li><a href="#how-it-works" data-i18n="nav.how">Як це працює</a></li>
+            <li><a href="#features" data-i18n="nav.features">Переваги</a></li>
+            <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <div class="lang-switch" role="group" aria-label="Language switcher" data-i18n-aria="nav.langGroup">
+            <button type="button" class="lang-btn" id="lang-ua" data-lang-btn="ua" aria-pressed="true">
+              UA
+            </button>
+            <button type="button" class="lang-btn" id="lang-en" data-lang-btn="en" aria-pressed="false">
+              EN
+            </button>
+          </div>
+          <button
+            type="button"
+            class="btn btn-primary btn-compact nav-cta"
+            id="nav-stars-cta"
+            data-open-stars
+            data-i18n="nav.cta"
+          >
+            Отримати Stars
+          </button>
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobile-menu-btn"
+            aria-label="Open menu"
+            data-i18n-aria="nav.menuOpen"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+      <a href="#gifts" data-mobile-link data-i18n="nav.gifts">Подарунки</a>
+      <a href="#how-it-works" data-mobile-link data-i18n="nav.how">Як це працює</a>
+      <a href="#features" data-mobile-link data-i18n="nav.features">Переваги</a>
+      <a href="#faq" data-mobile-link data-i18n="nav.faq">FAQ</a>
+      <button type="button" class="btn btn-primary" data-open-stars data-mobile-link data-i18n="nav.cta">
+        Отримати Stars
+      </button>
+    </nav>
+
+    <main id="top">
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="hero-kicker">
+              <span data-i18n="hero.kicker1">Telegram Stars</span>
+              <span class="sep" aria-hidden="true">·</span>
+              <span class="gold" data-i18n="hero.kicker2">Лімітовані колекції TON</span>
+            </p>
+            <h1 class="hero-title" data-i18n-html="hero.title">
+              Даруйте, збирайте та апгрейдіть рідкісні <span class="gradient-text">Telegram Gifts</span>
+            </h1>
+            <p class="hero-subtitle" data-i18n="hero.subtitle">
+              Обирайте лімітовані цифрові подарунки за Telegram Stars, закріплюйте їх у профілі та перетворюйте на унікальні колекційні активи в мережі TON з прозорими характеристиками рідкісності.
+            </p>
+            <div class="hero-actions">
+              <a href="#gifts" class="btn btn-primary" data-i18n="hero.primaryCta">
+                Переглянути подарунки
+              </a>
+              <a href="#how-it-works" class="btn btn-secondary" data-i18n="hero.secondaryCta">
+                Як це працює
+              </a>
+            </div>
+            <div class="hero-metrics" aria-label="Catalog overview">
+              <div class="metric-item">
+                <span class="metric-value">125</span>
+                <span class="metric-label" data-i18n="hero.stat1">Усіх TG подарунків</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-value">80</span>
+                <span class="metric-label" data-i18n="hero.stat2">Колекційних фонів</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-value" data-i18n="hero.stat3Val">100%</span>
+                <span class="metric-label" data-i18n="hero.stat3">Реальні скіни (Models)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-stage" aria-hidden="true">
+            <div class="stage-caption">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L14.85 8.26L21.71 9.08L16.64 13.78L17.99 20.56L12 17.19L6.01 20.56L7.36 13.78L2.29 9.08L9.15 8.26L12 2Z" />
+              </svg>
+              <span data-i18n="hero.stageHint">Рухайте курсор або скрольте, щоб розкрити призму</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Gifts Showcase -->
+      <section class="section" id="gifts" aria-labelledby="gifts-heading">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-head-copy">
+              <p class="section-eyebrow" data-i18n="gifts.eyebrow">Повний каталог Telegram</p>
+              <h2 class="section-title" id="gifts-heading" data-i18n="gifts.title">
+                Усі 125 Telegram Gifts та всі скіни
+              </h2>
+              <p class="section-desc" data-i18n="gifts.desc">
+                Офіційні подарунки з Telegram із завантаженням усіх моделей (скінів), 80 кольорових фонів та символів рідкісності. Натисніть будь-який подарунок, щоб відкрити студію скінів.
+              </p>
+            </div>
+            <div class="filter-bar" role="group" aria-label="Filter gifts by category" data-i18n-aria="gifts.filterAria" id="rarity-filters">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div class="catalog-toolbar">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+              </svg>
+              <input
+                type="search"
+                id="gift-search-input"
+                class="search-input"
+                placeholder="Пошук подарунка (Plush Pepe, Durov's Cap, Santa Hat...)"
+                data-i18n-placeholder="gifts.searchPlaceholder"
+                aria-label="Search gifts"
+                data-i18n-aria="gifts.searchAria"
+              />
+            </div>
+            <select id="gift-sort-select" class="sort-select" aria-label="Sort gifts" data-i18n-aria="gifts.sortAria">
+              <option value="popular" data-i18n="gifts.sort.popular">За популярністю</option>
+              <option value="az" data-i18n="gifts.sort.az">За алфавітом (A–Z)</option>
+              <option value="za" data-i18n="gifts.sort.za">За алфавітом (Z–A)</option>
+            </select>
+          </div>
+
+          <div class="gifts-meta-row">
+            <span id="gifts-count" data-testid="gifts-count"></span>
+            <span id="favorites-count" data-testid="favorites-count"></span>
+          </div>
+
+          <div class="gifts-grid" id="gifts-grid" data-testid="gifts-grid">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="catalog-more-row" id="catalog-more-row"></div>
+        </div>
+      </section>
+
+      <!-- How It Works -->
+      <section class="section" id="how-it-works" aria-labelledby="how-heading">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-head-copy">
+              <p class="section-eyebrow" data-i18n="how.eyebrow">Простий маршрут</p>
+              <h2 class="section-title" id="how-heading" data-i18n="how.title">
+                Як працюють подарунки та Stars
+              </h2>
+            </div>
+          </div>
+          <div class="steps-strip">
+            <article class="step-item">
+              <span class="step-num">01.</span>
+              <h3 class="step-title" data-i18n="how.s1.title">Поповніть баланс Stars</h3>
+              <p class="step-desc" data-i18n="how.s1.desc">
+                Купуйте Telegram Stars напряму через офіційні магазини додатків або перевірений бот @PremiumBot з прозорим курсом.
+              </p>
+            </article>
+            <article class="step-item">
+              <span class="step-num">02.</span>
+              <h3 class="step-title" data-i18n="how.s2.title">Оберіть лімітований дроп</h3>
+              <p class="step-desc" data-i18n="how.s2.desc">
+                Надішліть подарунок другу публічно або анонімно. Кожен предмет має фіксований тираж і унікальну анімацію.
+              </p>
+            </article>
+            <article class="step-item">
+              <span class="step-num">03.</span>
+              <h3 class="step-title" data-i18n="how.s3.title">Оновіть до TON-колекції</h3>
+              <p class="step-desc" data-i18n="how.s3.desc">
+                Підходящі лімітовані подарунки можна апгрейдити до рідкісних варіантів із випадковим фоном, моделлю та символом у мережі TON.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features / Why TG Gifts -->
+      <section class="section" id="features" aria-labelledby="features-heading">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-head-copy">
+              <p class="section-eyebrow" data-i18n="features.eyebrow">Чому TG Gifts Hub</p>
+              <h2 class="section-title" id="features-heading" data-i18n="features.title">
+                Швидкість, прозорість і колекційна цінність
+              </h2>
+            </div>
+          </div>
+
+          <div class="features-grid">
+            <article class="glass-card feature-card feature-span-7">
+              <div class="feature-icon icon-blue" aria-hidden="true">
+                <i data-lucide="zap"></i>
+              </div>
+              <h3 class="feature-title" data-i18n="features.f1.title">Миттєва доставка в Telegram</h3>
+              <p class="feature-desc" data-i18n="features.f1.desc">
+                Подарунок з’являється у діалозі та на вкладці подарунків отримувача за лічені секунди — без сторонніх гаманців, складних сид-фраз або очікування підтверджень мережі.
+              </p>
+              <div class="feature-stat" data-i18n="features.f1.stat">
+                Середній час отримання · 1–3 секунди
+              </div>
+            </article>
+
+            <article class="glass-card feature-card feature-span-5">
+              <div class="feature-icon icon-violet" aria-hidden="true">
+                <i data-lucide="gem"></i>
+              </div>
+              <h3 class="feature-title" data-i18n="features.f2.title">Апгрейд до TON NFT</h3>
+              <p class="feature-desc" data-i18n="features.f2.desc">
+                Виводите покращений подарунок у блокчейн TON для справжнього володіння, вільної передачі та колекціонування поза платформою.
+              </p>
+              <div class="feature-stat" data-i18n="features.f2.stat">
+                Стандарт · On-chain TON Collectibles
+              </div>
+            </article>
+
+            <article class="glass-card feature-card feature-span-5">
+              <div class="feature-icon icon-gold" aria-hidden="true">
+                <i data-lucide="layers"></i>
+              </div>
+              <h3 class="feature-title" data-i18n="features.f3.title">Прозора механіка рідкісності</h3>
+              <p class="feature-desc" data-i18n="features.f3.desc">
+                Кожен колекційний предмет отримує комбінацію з трьох параметрів: моделі, кольору тла та символу з чітким відсотком випадіння.
+              </p>
+              <div class="feature-stat" data-i18n="features.f3.stat">
+                Категорії · Common / Rare / Legendary
+              </div>
+            </article>
+
+            <article class="glass-card feature-card feature-span-7">
+              <div class="feature-icon icon-blue" aria-hidden="true">
+                <i data-lucide="shield-check"></i>
+              </div>
+              <h3 class="feature-title" data-i18n="features.f4.title">Нуль прихованих комісій</h3>
+              <p class="feature-desc" data-i18n="features.f4.desc">
+                Ціна в Telegram Stars відображається до моменту відправлення. Ви точно бачите вартість подарунка, орієнтир у TON і фіксовану плату за покращення, якщо вирішите перевести його в колекційний формат.
+              </p>
+              <div class="feature-stat" data-i18n="features.f4.stat">
+                Розрахунок · 100% прозора вартість у Stars
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Accordion -->
+      <section class="section" id="faq" aria-labelledby="faq-heading">
+        <div class="container faq-wrap">
+          <div class="section-head-copy">
+            <p class="section-eyebrow" data-i18n="faq.eyebrow">Часті запитання</p>
+            <h2 class="section-title" id="faq-heading" data-i18n="faq.title">
+              Відповіді перед першим подарунком
+            </h2>
+            <p class="section-desc" data-i18n="faq.desc">
+              Усе ключове про купівлю Stars, анонімну доставку та перетворення подарунків у колекційні предмети на TON.
+            </p>
+          </div>
+
+          <div class="faq-list" id="faq-list">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="#top" class="brand">
+              <span class="brand-mark" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M12 2.5L14.8 8.3L21.2 9.2L16.6 13.7L17.7 20L12 17L6.3 20L7.4 13.7L2.8 9.2L9.2 8.3L12 2.5Z"
+                    fill="#FFB800"
+                  />
+                </svg>
+              </span>
+              <span>TG Gifts Hub</span>
+            </a>
+            <p class="footer-copy" data-i18n="footer.copy">
+              Незалежна вітрина та довідник про Telegram Gifts, Telegram Stars і лімітовані цифрові колекції в екосистемі TON.
+            </p>
+          </div>
+
+          <nav class="footer-links" aria-label="Footer navigation">
+            <a href="#gifts" data-i18n="nav.gifts">Подарунки</a>
+            <a href="#how-it-works" data-i18n="nav.how">Як це працює</a>
+            <a href="#features" data-i18n="nav.features">Переваги</a>
+            <a href="#faq" data-i18n="nav.faq">FAQ</a>
+            <a href="#top" data-open-stars data-i18n="nav.cta">Отримати Stars</a>
+          </nav>
+
+          <div class="social-links" aria-label="Social links">
+            <a class="social-link" href="#gifts" aria-label="Telegram" data-toast-key="toast.socialTg">
+              <i data-lucide="send"></i>
+            </a>
+            <a class="social-link" href="#features" aria-label="X / Twitter" data-toast-key="toast.socialX">
+              <i data-lucide="share-2"></i>
+            </a>
+            <a class="social-link" href="#faq" aria-label="TON Guide" data-toast-key="toast.socialTon">
+              <i data-lucide="globe"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span data-i18n="footer.copyright">© 2026 TG Gifts Hub. Всі права захищено.</span>
+          <span data-i18n="footer.disclaimer">
+            Відмова від відповідальності: цей сайт не є офіційно афілійованим із Telegram Messenger Inc. Усі ціни наведені в ознайомчих цілях.
+          </span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Gift Preview Modal -->
+    <div class="modal-backdrop" id="gift-modal" role="dialog" aria-modal="true" aria-labelledby="gift-modal-title">
+      <div class="modal-card">
+        <button type="button" class="modal-close" id="gift-modal-close" aria-label="Close preview" data-i18n-aria="modal.close">
+          <i data-lucide="x"></i>
+        </button>
+        <div id="gift-modal-content"></div>
+      </div>
+    </div>
+
+    <!-- Get Stars Estimator Modal -->
+    <div class="modal-backdrop" id="stars-modal" role="dialog" aria-modal="true" aria-labelledby="stars-modal-title">
+      <div class="modal-card compact">
+        <button type="button" class="modal-close" id="stars-modal-close" aria-label="Close dialog" data-i18n-aria="modal.close">
+          <i data-lucide="x"></i>
+        </button>
+        <p class="section-eyebrow" data-i18n="starsModal.eyebrow">Калькулятор балансу</p>
+        <h3 class="modal-title" id="stars-modal-title" data-i18n="starsModal.title">Отримати Telegram Stars</h3>
+        <p class="modal-desc" data-i18n="starsModal.desc">
+          Розрахуйте потрібний пакет Stars та підготуйте параметри відправлення подарунка.
+        </p>
+
+        <div class="pack-grid" id="stars-pack-grid">
+          <button type="button" class="pack-btn" data-stars-pack="500">500 ⭐</button>
+          <button type="button" class="pack-btn active" data-stars-pack="1500">1,500 ⭐</button>
+          <button type="button" class="pack-btn" data-stars-pack="3500">3,500 ⭐</button>
+          <button type="button" class="pack-btn" data-stars-pack="15000">15,000 ⭐</button>
+        </div>
+
+        <form id="stars-form" novalidate>
+          <div class="form-field">
+            <label class="form-label" for="stars-amount-input" data-i18n="starsModal.amountLabel">Кількість Stars</label>
+            <input
+              type="number"
+              id="stars-amount-input"
+              class="form-input"
+              min="50"
+              max="250000"
+              step="50"
+              value="1500"
+              required
+            />
+            <p class="form-error" id="stars-amount-error" hidden></p>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="stars-recipient-input" data-i18n="starsModal.recipientLabel">
+              Отримувач у Telegram (необов’язково)
+            </label>
+            <input
+              type="text"
+              id="stars-recipient-input"
+              class="form-input"
+              placeholder="@username"
+              data-i18n-placeholder="starsModal.recipientPlaceholder"
+              autocomplete="off"
+            />
+            <p class="form-error" id="stars-recipient-error" hidden></p>
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="stars-anon-check" />
+            <span data-i18n="starsModal.anonLabel">Надіслати подарунок анонімно</span>
+          </label>
+
+          <div class="estimate-summary">
+            <span data-i18n="starsModal.estLabel">Орієнтовна вартість</span>
+            <span class="estimate-val" id="stars-estimate-output">≈ $22.50 · 4.17 TON</span>
+          </div>
+
+          <button type="submit" class="btn btn-gold" style="width: 100%" data-i18n="starsModal.submit">
+            Підтвердити заявку
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast Region -->
+    <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+
+    <!-- Pure Logic & Interactive UI Script -->
+    <script>
+      (function () {
+        'use strict';
+
+        // Conversion rates (illustrative reference values)
+        const USD_PER_STAR = 0.015;
+        const TON_USD_RATE = 5.4;
+        const STORAGE_LANG_KEY = 'tg_gifts_lang_v1';
+        const STORAGE_FAVS_KEY = 'tg_gifts_favs_v1';
+
+        const TG_CDN = 'https://cdn.changes.tg/gifts';
+
+        const I18N = {
+          ua: {
+            'meta.title': 'TG Gifts Hub — Усі 125 Telegram Gifts, скіни та фони',
+            'nav.gifts': 'Подарунки',
+            'nav.how': 'Як це працює',
+            'nav.features': 'Переваги',
+            'nav.faq': 'FAQ',
+            'nav.cta': 'Отримати Stars',
+            'nav.langGroup': 'Перемикач мови',
+            'nav.menuOpen': 'Відкрити меню',
+            'hero.kicker1': 'Telegram Stars',
+            'hero.kicker2': 'Офіційний каталог TON',
+            'hero.title':
+              'Усі <span class="gradient-text">Telegram Gifts</span> та їхні справжні скіни',
+            'hero.subtitle':
+              'Переглядайте повний каталог із 125 офіційних подарунків Telegram, відкривайте всі моделі (скіни) з точним відсотком рідкісності, приміряйте 80 кольорових фонів та символи прямо в браузері.',
+            'hero.primaryCta': 'Переглянути подарунки',
+            'hero.secondaryCta': 'Як це працює',
+            'hero.stat1': 'Усіх TG подарунків',
+            'hero.stat2': 'Колекційних фонів',
+            'hero.stat3Val': '100%',
+            'hero.stat3': 'Реальні скіни (Models)',
+            'hero.stageHint': 'Рухайте курсор або скрольте, щоб розкрити призму',
+            'gifts.eyebrow': 'Повний каталог Telegram',
+            'gifts.title': 'Усі 125 Telegram Gifts та всі скіни',
+            'gifts.desc':
+              'Офіційні подарунки з Telegram із завантаженням усіх моделей (скінів), 80 кольорових фонів та символів рідкісності. Натисніть будь-який подарунок, щоб відкрити студію скінів.',
+            'gifts.filterAria': 'Фільтр подарунків за категорією',
+            'gifts.filter.all': 'Усі (125)',
+            'gifts.filter.iconic': 'Культові',
+            'gifts.filter.seasonal': 'Святкові',
+            'gifts.filter.classic': 'Класичні',
+            'gifts.filter.saved': 'Збережені',
+            'gifts.searchPlaceholder': "Пошук подарунка (Plush Pepe, Durov's Cap, Santa Hat...)",
+            'gifts.searchAria': 'Пошук подарунків',
+            'gifts.sortAria': 'Сортування подарунків',
+            'gifts.sort.popular': 'За популярністю',
+            'gifts.sort.az': 'За алфавітом (A–Z)',
+            'gifts.sort.za': 'За алфавітом (Z–A)',
+            'gifts.count': 'Показано {shown} із {total} знайдених',
+            'gifts.favCount': 'Збережено: {count}',
+            'gifts.skinsReady': '{count} скінів',
+            'gifts.openSkins': 'Усі скіни',
+            'gifts.loadMore': 'Показати ще {count}',
+            'gifts.showAll': 'Показати всі {total}',
+            'gifts.empty': 'Нічого не знайдено за вашим запитом.',
+            'cat.iconic': 'Культовий',
+            'cat.seasonal': 'Святковий',
+            'cat.classic': 'Класичний',
+            'how.eyebrow': 'Простий маршрут',
+            'how.title': 'Як працюють подарунки та Stars',
+            'how.s1.title': 'Поповніть баланс Stars',
+            'how.s1.desc':
+              'Купуйте Telegram Stars напряму через офіційні магазини додатків або перевірений бот @PremiumBot з прозорим курсом.',
+            'how.s2.title': 'Оберіть лімітований дроп',
+            'how.s2.desc':
+              'Надішліть подарунок другу публічно або анонімно. Кожен предмет має фіксований тираж і унікальну анімацію.',
+            'how.s3.title': 'Оновіть до TON-колекції',
+            'how.s3.desc':
+              'Підходящі лімітовані подарунки можна апгрейдити до рідкісних варіантів із випадковим фоном, моделлю та символом у мережі TON.',
+            'features.eyebrow': 'Чому TG Gifts Hub',
+            'features.title': 'Швидкість, прозорість і колекційна цінність',
+            'features.f1.title': 'Миттєва доставка в Telegram',
+            'features.f1.desc':
+              'Подарунок з’являється у діалозі та на вкладці подарунків отримувача за лічені секунди — без сторонніх гаманців, складних сид-фраз або очікування підтверджень мережі.',
+            'features.f1.stat': 'Середній час отримання · 1–3 секунди',
+            'features.f2.title': 'Апгрейд до TON NFT',
+            'features.f2.desc':
+              'Виводьте покращений подарунок у блокчейн TON для справжнього володіння, вільної передачі та колекціонування поза платформою.',
+            'features.f2.stat': 'Стандарт · On-chain TON Collectibles',
+            'features.f3.title': 'Прозора механіка рідкісності',
+            'features.f3.desc':
+              'Кожен колекційний предмет отримує комбінацію з трьох параметрів: моделі, кольору тла та символу з чітким відсотком випадіння.',
+            'features.f3.stat': 'Атрибути · Model / Backdrop / Symbol',
+            'features.f4.title': 'Нуль прихованих комісій',
+            'features.f4.desc':
+              'Ціна в Telegram Stars відображається до моменту відправлення. Ви точно бачите вартість подарунка, орієнтир у TON і фіксовану плату за покращення.',
+            'features.f4.stat': 'Розрахунок · 100% прозора вартість у Stars',
+            'faq.eyebrow': 'Часті запитання',
+            'faq.title': 'Відповіді перед першим подарунком',
+            'faq.desc':
+              'Усе ключове про купівлю Stars, анонімну доставку та перетворення подарунків у колекційні предмети на TON.',
+            'modal.close': 'Закрити вікно',
+            'modal.studioEyebrow': 'Студія скінів Telegram',
+            'modal.originalLabel': 'Оригінал',
+            'modal.randomCombo': 'Випадковий скін',
+            'modal.resetOriginal': 'Оригінал',
+            'modal.tabModels': 'Скіни ({count})',
+            'modal.tabBackdrops': 'Фони ({count})',
+            'modal.tabPatterns': 'Символи ({count})',
+            'modal.searchSkins': 'Фільтр за назвою...',
+            'modal.loadingSkins': 'Завантажуємо всі офіційні скіни та символи з Telegram CDN...',
+            'modal.errorSkins': 'Не вдалося завантажити скіни (перевірте інтернет-з’єднання).',
+            'modal.retry': 'Спробувати ще',
+            'modal.emptySkins': 'Скінів за цим запитом не знайдено.',
+            'modal.noneSymbol': 'Без символу',
+            'modal.trait.model': 'Модель (Скін)',
+            'modal.trait.backdrop': 'Фон',
+            'modal.trait.symbol': 'Символ',
+            'modal.trait.id': 'Telegram ID',
+            'modal.save': 'Зберегти',
+            'modal.saved': 'Збережено',
+            'modal.copy': 'Копіювати комбо',
+            'modal.send': 'Подарувати Stars',
+            'starsModal.eyebrow': 'Калькулятор балансу',
+            'starsModal.title': 'Отримати Telegram Stars',
+            'starsModal.desc':
+              'Розрахуйте потрібний пакет Stars та підготуйте параметри відправлення подарунка.',
+            'starsModal.amountLabel': 'Кількість Stars',
+            'starsModal.recipientLabel': 'Отримувач у Telegram (необов’язково)',
+            'starsModal.recipientPlaceholder': '@username',
+            'starsModal.anonLabel': 'Надіслати подарунок анонімно',
+            'starsModal.estLabel': 'Орієнтовна вартість',
+            'starsModal.submit': 'Підтвердити заявку',
+            'starsModal.errAmount': 'Введіть коректну кількість від 50 до 250 000 Stars.',
+            'starsModal.errUser': 'Вкажіть дійсний @username (5–32 латинських символи, цифри або _).',
+            'footer.copy':
+              'Незалежна вітрина та довідник про Telegram Gifts, Telegram Stars і лімітовані цифрові колекції в екосистемі TON.',
+            'footer.copyright': '© 2026 TG Gifts Hub. Всі права захищено.',
+            'footer.disclaimer':
+              'Відмова від відповідальності: цей сайт не є офіційно афілійованим із Telegram Messenger Inc. Офіційні прев’ю завантажуються з публічного архіву cdn.changes.tg.',
+            'toast.savedAdded': '«{name}» додано до збережених.',
+            'toast.savedRemoved': '«{name}» видалено зі збережених.',
+            'toast.linkCopied': 'Посилання на комбо «{name}» скопійовано.',
+            'toast.starsPrepared': 'Підготовлено заявку на {amount} Stars{recipient}{anon}.',
+            'toast.starsAnon': ' (анонімно)',
+            'toast.socialTg': 'Відкривайте офіційний розділ подарунків у налаштуваннях Telegram.',
+            'toast.socialX': 'Слідкуйте за новими дропами лімітованих колекцій.',
+            'toast.socialTon': 'Колекційні подарунки працюють у мережі TON.',
+          },
+          en: {
+            'meta.title': 'TG Gifts Hub — All 125 Telegram Gifts, Skins & Backdrops',
+            'nav.gifts': 'Gifts',
+            'nav.how': 'How It Works',
+            'nav.features': 'Features',
+            'nav.faq': 'FAQ',
+            'nav.cta': 'Get Stars',
+            'nav.langGroup': 'Language switcher',
+            'nav.menuOpen': 'Open menu',
+            'hero.kicker1': 'Telegram Stars',
+            'hero.kicker2': 'Official TON Catalog',
+            'hero.title':
+              'All <span class="gradient-text">Telegram Gifts</span> &amp; Every Official Skin',
+            'hero.subtitle':
+              'Browse all 125 official Telegram collectible gifts, explore every model skin with exact drop rarity percentages, and preview all 80 official backdrops and symbol patterns live.',
+            'hero.primaryCta': 'Explore Gifts',
+            'hero.secondaryCta': 'How it Works',
+            'hero.stat1': 'Official TG Gifts',
+            'hero.stat2': 'Official Backdrops',
+            'hero.stat3Val': '100%',
+            'hero.stat3': 'Real Gift Models',
+            'hero.stageHint': 'Move cursor or scroll to reveal the star prism',
+            'gifts.eyebrow': 'Full Telegram Catalog',
+            'gifts.title': 'All 125 Telegram Gifts & Every Skin',
+            'gifts.desc':
+              'Official Telegram gifts loaded with every upgraded model skin, all 80 backdrop colors, and rarity symbols. Click any gift to open the interactive Skin Studio.',
+            'gifts.filterAria': 'Filter gifts by category',
+            'gifts.filter.all': 'All (125)',
+            'gifts.filter.iconic': 'Iconic',
+            'gifts.filter.seasonal': 'Seasonal',
+            'gifts.filter.classic': 'Classic',
+            'gifts.filter.saved': 'Saved',
+            'gifts.searchPlaceholder': "Search gift (Plush Pepe, Durov's Cap, Santa Hat...)",
+            'gifts.searchAria': 'Search gifts',
+            'gifts.sortAria': 'Sort gifts',
+            'gifts.sort.popular': 'Popular',
+            'gifts.sort.az': 'Name (A–Z)',
+            'gifts.sort.za': 'Name (Z–A)',
+            'gifts.count': 'Showing {shown} of {total} gifts',
+            'gifts.favCount': 'Saved: {count}',
+            'gifts.skinsReady': '{count} skins',
+            'gifts.openSkins': 'All Skins',
+            'gifts.loadMore': 'Load {count} more',
+            'gifts.showAll': 'Show all {total}',
+            'gifts.empty': 'No gifts match your search.',
+            'cat.iconic': 'Iconic',
+            'cat.seasonal': 'Seasonal',
+            'cat.classic': 'Classic',
+            'how.eyebrow': 'Simple Flow',
+            'how.title': 'How Gifts & Stars Work',
+            'how.s1.title': 'Top Up Telegram Stars',
+            'how.s1.desc':
+              'Purchase Telegram Stars directly through official app stores or the verified @PremiumBot at a transparent rate.',
+            'how.s2.title': 'Pick a Limited Drop',
+            'how.s2.desc':
+              'Send a gift publicly or anonymously to any friend. Every limited gift carries a fixed supply cap and signature animation.',
+            'how.s3.title': 'Upgrade to TON Collectible',
+            'how.s3.desc':
+              'Eligible limited gifts can be upgraded into rare editions with randomized backdrop, model, and symbol traits on TON.',
+            'features.eyebrow': 'Why TG Gifts Hub',
+            'features.title': 'Speed, Transparency & Collectible Craft',
+            'features.f1.title': 'Instant Delivery in Telegram',
+            'features.f1.desc':
+              'Gifts arrive inside chats and recipient profile showcases within seconds—no external wallets, seed phrases, or slow network confirmations required.',
+            'features.f1.stat': 'Average delivery · 1–3 seconds',
+            'features.f2.title': 'NFT Upgrades on TON',
+            'features.f2.desc':
+              'Mint upgraded gifts onto the TON blockchain for verifiable ownership, seamless transfers, and external marketplace compatibility.',
+            'features.f2.stat': 'Standard · On-chain TON Collectibles',
+            'features.f3.title': 'Clear Rarity Mechanics',
+            'features.f3.desc':
+              'Each collectible rolls three distinct attributes—model finish, backdrop tint, and emblem symbol—with published drop weights.',
+            'features.f3.stat': 'Attributes · Model / Backdrop / Symbol',
+            'features.f4.title': 'Zero Hidden Fees',
+            'features.f4.desc':
+              'Telegram Stars prices are locked and visible before you send. See the exact Star cost, TON reference estimate, and optional upgrade fee upfront.',
+            'features.f4.stat': 'Pricing · 100% upfront in Stars',
+            'faq.eyebrow': 'FAQ',
+            'faq.title': 'Answers Before You Gift',
+            'faq.desc':
+              'Everything you need to know about buying Stars, sending gifts privately, and converting limited drops into TON collectibles.',
+            'modal.close': 'Close dialog',
+            'modal.studioEyebrow': 'Telegram Skin Studio',
+            'modal.originalLabel': 'Original',
+            'modal.randomCombo': 'Random Combo',
+            'modal.resetOriginal': 'Original',
+            'modal.tabModels': 'Skins ({count})',
+            'modal.tabBackdrops': 'Backdrops ({count})',
+            'modal.tabPatterns': 'Symbols ({count})',
+            'modal.searchSkins': 'Filter by name...',
+            'modal.loadingSkins': 'Loading all official skins and symbols from Telegram CDN...',
+            'modal.errorSkins': 'Could not load skins right now (check your connection).',
+            'modal.retry': 'Retry',
+            'modal.emptySkins': 'No matching skins found.',
+            'modal.noneSymbol': 'No symbol',
+            'modal.trait.model': 'Model (Skin)',
+            'modal.trait.backdrop': 'Backdrop',
+            'modal.trait.symbol': 'Symbol',
+            'modal.trait.id': 'Telegram ID',
+            'modal.save': 'Save',
+            'modal.saved': 'Saved',
+            'modal.copy': 'Copy Combo',
+            'modal.send': 'Gift with Stars',
+            'starsModal.eyebrow': 'Balance Estimator',
+            'starsModal.title': 'Get Telegram Stars',
+            'starsModal.desc':
+              'Estimate the Star bundle you need and prepare your gift delivery details.',
+            'starsModal.amountLabel': 'Stars Amount',
+            'starsModal.recipientLabel': 'Telegram Recipient (optional)',
+            'starsModal.recipientPlaceholder': '@username',
+            'starsModal.anonLabel': 'Send gift anonymously',
+            'starsModal.estLabel': 'Estimated total',
+            'starsModal.submit': 'Prepare Order',
+            'starsModal.errAmount': 'Enter a valid amount between 50 and 250,000 Stars.',
+            'starsModal.errUser': 'Enter a valid @username (5–32 letters, numbers, or _).',
+            'footer.copy':
+              'Independent showcase and guide for Telegram Gifts, Telegram Stars, and limited digital collectibles on the TON network.',
+            'footer.copyright': '© 2026 TG Gifts Hub. All rights reserved.',
+            'footer.disclaimer':
+              'Disclaimer: this site is not officially affiliated with Telegram Messenger Inc. Official previews load from the public cdn.changes.tg archive.',
+            'toast.savedAdded': 'Added "{name}" to saved gifts.',
+            'toast.savedRemoved': 'Removed "{name}" from saved gifts.',
+            'toast.linkCopied': 'Copied combo link for "{name}".',
+            'toast.starsPrepared': 'Prepared {amount} Stars request{recipient}{anon}.',
+            'toast.starsAnon': ' (anonymous)',
+            'toast.socialTg': 'Open the official Gifts tab inside your Telegram profile settings.',
+            'toast.socialX': 'Follow upcoming limited collectible drops.',
+            'toast.socialTon': 'Collectible gifts settle on the TON blockchain.',
+          },
+        };
+
+        const GIFTS = [{"id":"5936013938331222567","name":"Plush Pepe","category":"iconic","rank":0},{"id":"5915521180483191380","name":"Durov's Cap","category":"iconic","rank":1},{"id":"5933671725160989227","name":"Precious Peach","category":"iconic","rank":2},{"id":"5857140566201991735","name":"Vintage Cigar","category":"iconic","rank":3},{"id":"5868455043362980631","name":"Heart Locket","category":"iconic","rank":4},{"id":"5933629604416717361","name":"Astral Shard","category":"iconic","rank":5},{"id":"5895328365971244193","name":"Heroic Helmet","category":"iconic","rank":6},{"id":"5868503709637411929","name":"Diamond Ring","category":"iconic","rank":7},{"id":"5837059369300132790","name":"Scared Cat","category":"iconic","rank":8},{"id":"5936085638515261992","name":"Signet Ring","category":"iconic","rank":9},{"id":"5913517067138499193","name":"Perfume Bottle","category":"iconic","rank":10},{"id":"5936043693864651359","name":"Swiss Watch","category":"iconic","rank":11},{"id":"6014591077976114307","name":"Snoop Dogg","category":"iconic","rank":12},{"id":"5832279504491381684","name":"Resistance Dog","category":"iconic","rank":13},{"id":"5843762284240831056","name":"Ion Gem","category":"iconic","rank":14},{"id":"5879737836550226478","name":"Mini Oscar","category":"iconic","rank":15},{"id":"5846226946928673709","name":"Magic Potion","category":"iconic","rank":16},{"id":"5868659926187901653","name":"Loot Bag","category":"iconic","rank":17},{"id":"5846192273657692751","name":"Electric Skull","category":"iconic","rank":18},{"id":"5841336413697606412","name":"Crystal Ball","category":"iconic","rank":19},{"id":"5834651202612102354","name":"Durov's Glasses","category":"iconic","rank":20},{"id":"5845776576658015084","name":"Kissed Frog","category":"iconic","rank":21},{"id":"5933531623327795414","name":"Genie Lamp","category":"iconic","rank":22},{"id":"5870720080265871962","name":"Nail Bracelet","category":"iconic","rank":23},{"id":"6050827940390765935","name":"Algorithm Cup","category":"iconic","rank":24},{"id":"6046499901846586791","name":"Intelligence Cup","category":"iconic","rank":25},{"id":"5839094187366024301","name":"Khabib's Papakha","category":"iconic","rank":26},{"id":"5882260270843168924","name":"UFC Strike","category":"iconic","rank":27},{"id":"5983471780763796287","name":"Santa Hat","category":"seasonal","rank":28},{"id":"5782984811920491178","name":"B-Day Candle","category":"seasonal","rank":29},{"id":"5882125812596999035","name":"Eternal Rose","category":"classic","rank":30},{"id":"5167939598143193218","name":"Sakura Flower","category":"seasonal","rank":31},{"id":"5870661333703197240","name":"Bonded Ring","category":"iconic","rank":60},{"id":"5859442703032386168","name":"Gem Signet","category":"iconic","rank":60},{"id":"5825801628657124140","name":"Hex Pot","category":"iconic","rank":60},{"id":"5956308547863052791","name":"Hoarse Horse","category":"iconic","rank":60},{"id":"5999298447486747746","name":"Liberty Figure","category":"iconic","rank":60},{"id":"6014675319464657779","name":"Low Rider","category":"iconic","rank":60},{"id":"5872744075014177223","name":"Lucky Locket","category":"iconic","rank":60},{"id":"5895518353849582541","name":"Mighty Arm","category":"iconic","rank":60},{"id":"5913351908466098791","name":"Mirage Lamp","category":"iconic","rank":60},{"id":"5775966332847654507","name":"Myth Mask","category":"iconic","rank":60},{"id":"5999116401002939514","name":"Rare Bird","category":"iconic","rank":60},{"id":"5841689550203650524","name":"Sharp Tongue","category":"iconic","rank":60},{"id":"6012435906336654262","name":"Snoop Cigar","category":"iconic","rank":60},{"id":"6012607142387778152","name":"Swag Bag","category":"iconic","rank":60},{"id":"5830340739074097859","name":"Victory Medal","category":"iconic","rank":60},{"id":"6014697240977737490","name":"Westside Sign","category":"iconic","rank":60},{"id":"6028283532500009446","name":"Big Year","category":"seasonal","rank":90},{"id":"5935936766358847989","name":"Bunny Muffin","category":"seasonal","rank":90},{"id":"6003373314888696650","name":"Candy Cane","category":"seasonal","rank":90},{"id":"5868561433997870501","name":"Cupid Charm","category":"seasonal","rank":90},{"id":"5773668482394620318","name":"Easter Egg","category":"seasonal","rank":90},{"id":"5837063436634161765","name":"Flying Broom","category":"seasonal","rank":90},{"id":"5983484377902875708","name":"Ginger Cookie","category":"seasonal","rank":90},{"id":"5915733223018594841","name":"Hanging Star","category":"seasonal","rank":90},{"id":"6003735372041814769","name":"Holiday Drink","category":"seasonal","rank":90},{"id":"5783075783622787539","name":"Homemade Cake","category":"seasonal","rank":90},{"id":"6005659564635063386","name":"Jack-in-the-Box","category":"seasonal","rank":90},{"id":"5915502858152706668","name":"Jelly Bunny","category":"seasonal","rank":90},{"id":"6001473264306619020","name":"Jingle Bells","category":"seasonal","rank":90},{"id":"5915550639663874519","name":"Love Candle","category":"seasonal","rank":90},{"id":"5868348541058942091","name":"Love Potion","category":"seasonal","rank":90},{"id":"6028426950047957932","name":"Lunar Snake","category":"seasonal","rank":90},{"id":"5841632504448025405","name":"Mad Pumpkin","category":"seasonal","rank":90},{"id":"6003643167683903930","name":"Party Sparkler","category":"seasonal","rank":90},{"id":"5981026247860290310","name":"Sleigh Bell","category":"seasonal","rank":90},{"id":"5981132629905245483","name":"Snow Globe","category":"seasonal","rank":90},{"id":"5980789805615678057","name":"Snow Mittens","category":"seasonal","rank":90},{"id":"5913442287462908725","name":"Spiced Wine","category":"seasonal","rank":90},{"id":"5773725897517433693","name":"Spring Basket","category":"seasonal","rank":90},{"id":"5841391256135008713","name":"Trapped Heart","category":"seasonal","rank":90},{"id":"5868595669182186720","name":"Valentine Box","category":"seasonal","rank":90},{"id":"5836780359634649414","name":"Voodoo Doll","category":"seasonal","rank":90},{"id":"5983259145522906006","name":"Winter Wreath","category":"seasonal","rank":90},{"id":"5821384757304362229","name":"Witch Hat","category":"seasonal","rank":90},{"id":"6003767644426076664","name":"Xmas Stocking","category":"seasonal","rank":90},{"id":"6005797617768858105","name":"Artisan Brick","category":"classic","rank":120},{"id":"5882252952218894938","name":"Berry Box","category":"classic","rank":120},{"id":"5902339509239940491","name":"Bling Binky","category":"classic","rank":120},{"id":"5895544372761461960","name":"Bow Tie","category":"classic","rank":120},{"id":"5999277561060787166","name":"Chill Flame","category":"classic","rank":120},{"id":"5960747083030856414","name":"Clover Pin","category":"classic","rank":120},{"id":"6001538689543439169","name":"Cookie Heart","category":"classic","rank":120},{"id":"5782988952268964995","name":"Desk Calendar","category":"classic","rank":120},{"id":"5821205665758053411","name":"Eternal Candle","category":"classic","rank":120},{"id":"5825480571261813595","name":"Evil Eye","category":"classic","rank":120},{"id":"6003456431095808759","name":"Faith Amulet","category":"classic","rank":120},{"id":"5882129648002794519","name":"Fine Pen","category":"classic","rank":120},{"id":"5895603153683874485","name":"Fresh Socks","category":"classic","rank":120},{"id":"6006064678835323371","name":"Happy Brownie","category":"classic","rank":120},{"id":"5825895989088617224","name":"Hypno Lollipop","category":"classic","rank":120},{"id":"5900177027566142759","name":"Ice Cream","category":"classic","rank":120},{"id":"5870972044522291836","name":"Input Key","category":"classic","rank":120},{"id":"6005564615793050414","name":"Instant Ramen","category":"classic","rank":120},{"id":"5933937398953018107","name":"Ionic Dryer","category":"classic","rank":120},{"id":"5933590374185435592","name":"Jester Hat","category":"classic","rank":120},{"id":"6005880141270483700","name":"Jolly Chimp","category":"classic","rank":120},{"id":"5870862540036113469","name":"Joyful Bundle","category":"classic","rank":120},{"id":"5897581235231785485","name":"Light Sword","category":"classic","rank":120},{"id":"5170594532177215681","name":"Lol Pop","category":"classic","rank":120},{"id":"5871002671934079382","name":"Lush Bouquet","category":"classic","rank":120},{"id":"5963238670868677492","name":"Money Pot","category":"classic","rank":120},{"id":"5886756255493523118","name":"Mood Pack","category":"classic","rank":120},{"id":"5998981470310368313","name":"Moon Pendant","category":"classic","rank":120},{"id":"5935877878062253519","name":"Mousse Cake","category":"classic","rank":120},{"id":"5933793770951673155","name":"Neko Helmet","category":"classic","rank":120},{"id":"6023917088358269866","name":"Pet Snake","category":"classic","rank":120},{"id":"5832644211639321671","name":"Pool Float","category":"classic","rank":120},{"id":"5933737850477478635","name":"Pretty Posy","category":"classic","rank":120},{"id":"5856973938650776169","name":"Record Player","category":"classic","rank":120},{"id":"5870784783948186838","name":"Restless Jar","category":"classic","rank":120},{"id":"5839038009193792264","name":"Skull Flower","category":"classic","rank":120},{"id":"5870947077877400011","name":"Sky Stilettos","category":"classic","rank":120},{"id":"6023679164349940429","name":"Snake Box","category":"classic","rank":120},{"id":"5821261908354794038","name":"Spy Agaric","category":"classic","rank":120},{"id":"5936017773737018241","name":"Star Notepad","category":"classic","rank":120},{"id":"6042113507581755979","name":"Stellar Rocket","category":"classic","rank":120},{"id":"5832497899283415733","name":"Surge Board","category":"classic","rank":120},{"id":"6023752243218481939","name":"Tama Gadget","category":"classic","rank":120},{"id":"5886387158889005864","name":"Timeless Book","category":"classic","rank":120},{"id":"5897593557492957738","name":"Top Hat","category":"classic","rank":120},{"id":"5868220813026526561","name":"Toy Bear","category":"classic","rank":120},{"id":"5898012527257715797","name":"Vice Cream","category":"classic","rank":120},{"id":"5933543975653737112","name":"Whip Cupcake","category":"classic","rank":120}];
+
+        const BACKDROPS = [{"name":"Black","center":"#363738","edge":"#0e0f0f","pattern":"#6c6868"},{"name":"Electric Purple","center":"#ca70c6","edge":"#9662d4","pattern":"#620fb4"},{"name":"Lavender","center":"#b789e4","edge":"#8a5abc","pattern":"#5b10ab"},{"name":"Cyberpunk","center":"#858ff3","edge":"#865fd3","pattern":"#4318a6"},{"name":"Electric Indigo","center":"#a980f3","edge":"#5b62d8","pattern":"#3722ab"},{"name":"Neon Blue","center":"#7596f9","edge":"#6862e4","pattern":"#2828bc"},{"name":"Navy Blue","center":"#6c9edd","edge":"#5c6ec9","pattern":"#1239a2"},{"name":"Sapphire","center":"#58a3c8","edge":"#5379c2","pattern":"#0d45b6"},{"name":"Sky Blue","center":"#58b4c8","edge":"#538bc2","pattern":"#07609b"},{"name":"Azure Blue","center":"#5db1cb","edge":"#448bab","pattern":"#025074"},{"name":"Pacific Cyan","center":"#5abea6","edge":"#3d95ba","pattern":"#02648d"},{"name":"Aquamarine","center":"#60b195","edge":"#46abb4","pattern":"#035f67"},{"name":"Pacific Green","center":"#6fc793","edge":"#3b9c84","pattern":"#006149"},{"name":"Emerald","center":"#78c585","edge":"#42a171","pattern":"#006532"},{"name":"Mint Green","center":"#7ecb82","edge":"#459e5a","pattern":"#026b22"},{"name":"Malachite","center":"#95b457","edge":"#3d9755","pattern":"#046b06"},{"name":"Shamrock Green","center":"#8ab163","edge":"#559345","pattern":"#126b00"},{"name":"Lemongrass","center":"#aeb85a","edge":"#559345","pattern":"#466a07"},{"name":"Light Olive","center":"#c2af64","edge":"#887e45","pattern":"#594c04"},{"name":"Satin Gold","center":"#bf9b47","edge":"#8d7739","pattern":"#5d3b00"},{"name":"Pure Gold","center":"#ccab41","edge":"#987b32","pattern":"#703c00"},{"name":"Amber","center":"#dab345","edge":"#b1802a","pattern":"#7a3100"},{"name":"Caramel","center":"#d09932","edge":"#b77431","pattern":"#7d3600"},{"name":"Orange","center":"#d19a3a","edge":"#c06f47","pattern":"#9d3907"},{"name":"Carrot Juice","center":"#db9867","edge":"#c76f4f","pattern":"#8e2100"},{"name":"Coral Red","center":"#da896b","edge":"#c4654f","pattern":"#891200"},{"name":"Persimmon","center":"#e7a75a","edge":"#c5675f","pattern":"#ad0e00"},{"name":"Strawberry","center":"#dd8e6f","edge":"#b75a60","pattern":"#a90c0c"},{"name":"Raspberry","center":"#e07b85","edge":"#b65980","pattern":"#890638"},{"name":"Mystic Pearl","center":"#d08b6d","edge":"#b05770","pattern":"#9b0526"},{"name":"Fandango","center":"#e28ab6","edge":"#a4588b","pattern":"#8e054e"},{"name":"Dark Lilac","center":"#b17da5","edge":"#8c577a","pattern":"#652852"},{"name":"English Violet","center":"#b186bb","edge":"#875a91","pattern":"#54225f"},{"name":"Moonstone","center":"#7eb1b4","edge":"#588390","pattern":"#164552"},{"name":"Pine Green","center":"#6ba97c","edge":"#3e7970","pattern":"#0b4833"},{"name":"Hunter Green","center":"#8fae78","edge":"#4b825b","pattern":"#1c491f"},{"name":"Pistachio","center":"#97b07c","edge":"#5c814c","pattern":"#28471b"},{"name":"Khaki Green","center":"#adb070","edge":"#6b7d54","pattern":"#39501b"},{"name":"Desert Sand","center":"#b39f82","edge":"#7e735b","pattern":"#504429"},{"name":"Cappuccino","center":"#b1907e","edge":"#7c6356","pattern":"#4a3226"},{"name":"Rosewood","center":"#b77a77","edge":"#814c52","pattern":"#551c22"},{"name":"Ivory White","center":"#bab6b1","edge":"#a19d97","pattern":"#665f52"},{"name":"Platinum","center":"#b2aea7","edge":"#88847e","pattern":"#3d382d"},{"name":"Roman Silver","center":"#a3a8b5","edge":"#7c808a","pattern":"#3f4550"},{"name":"Steel Grey","center":"#97a2ac","edge":"#63727c","pattern":"#334552"},{"name":"Silver Blue","center":"#80a4b8","edge":"#607c91","pattern":"#15374b"},{"name":"Burgundy","center":"#a35e66","edge":"#6d414a","pattern":"#340307"},{"name":"Indigo Dye","center":"#537991","edge":"#416479","pattern":"#031b29"},{"name":"Midnight Blue","center":"#5c6985","edge":"#354057","pattern":"#030a18"},{"name":"Onyx Black","center":"#4d5254","edge":"#313638","pattern":"#000000"},{"name":"Battleship Grey","center":"#8c8c85","edge":"#6c6c66","pattern":"#2b2a20"},{"name":"Purple","center":"#ae6cae","edge":"#844784","pattern":"#470c47"},{"name":"Grape","center":"#9d74c1","edge":"#794da0","pattern":"#3e0a6b"},{"name":"Cobalt Blue","center":"#6088cf","edge":"#5162b8","pattern":"#13247c"},{"name":"French Blue","center":"#5c9bc4","edge":"#37739a","pattern":"#073b5c"},{"name":"Turquoise","center":"#5ec0b8","edge":"#3d928e","pattern":"#11534c"},{"name":"Jade Green","center":"#55c49c","edge":"#3b9977","pattern":"#044931"},{"name":"Copper","center":"#d08656","edge":"#9d6531","pattern":"#602901"},{"name":"Chestnut","center":"#be6f54","edge":"#994838","pattern":"#601508"},{"name":"Chocolate","center":"#a46e58","edge":"#74443b","pattern":"#3e0a02"},{"name":"Marine Blue","center":"#4e689c","edge":"#3b4b7a","pattern":"#010821"},{"name":"Tactical Pine","center":"#44826b","edge":"#2f6369","pattern":"#002624"},{"name":"Gunship Green","center":"#558a65","edge":"#3d6657","pattern":"#07261d"},{"name":"Dark Green","center":"#516341","edge":"#2b452f","pattern":"#000501"},{"name":"Seal Brown","center":"#664d45","edge":"#47362e","pattern":"#0a0605"},{"name":"Rifle Green","center":"#64695c","edge":"#4b5241","pattern":"#0f120b"},{"name":"Ranger Green","center":"#5f7849","edge":"#3c4f3b","pattern":"#102209"},{"name":"Camo Green","center":"#75944d","edge":"#547341","pattern":"#163701"},{"name":"Feldgrau","center":"#899288","edge":"#5e6b63","pattern":"#1c261f"},{"name":"Gunmetal","center":"#4c5d63","edge":"#2f3b42","pattern":"#04080a"},{"name":"Deep Cyan","center":"#31b5aa","edge":"#189599","pattern":"#004f4f"},{"name":"Mexican Pink","center":"#e36692","edge":"#c9497c","pattern":"#750230"},{"name":"Tomato","center":"#e6793e","edge":"#d44e3f","pattern":"#800b00"},{"name":"Fire Engine","center":"#f05f4f","edge":"#c43949","pattern":"#690009"},{"name":"Celtic Blue","center":"#45b8ed","edge":"#3886d9","pattern":"#003e85"},{"name":"Old Gold","center":"#b58d38","edge":"#946925","pattern":"#4f3302"},{"name":"Burnt Sienna","center":"#d66f3c","edge":"#b54b2d","pattern":"#6b0902"},{"name":"Carmine","center":"#e0574a","edge":"#a8383b","pattern":"#4f0100"},{"name":"Mustard","center":"#d4980d","edge":"#c47712","pattern":"#7a2500"},{"name":"French Violet","center":"#c260e6","edge":"#914ed9","pattern":"#4a018a"}];
+
+        const FAQ_ITEMS = [
+          {
+            q: {
+              ua: 'Як придбати Telegram Stars?',
+              en: 'How do I buy Telegram Stars?',
+            },
+            a: {
+              ua: 'Ви можете поповнити баланс Stars прямо всередині Telegram через App Store або Google Play, а також дешевше через офіційний @PremiumBot або Fragment. Після покупки зірки миттєво доступні для надсилання подарунків.',
+              en: 'You can purchase Telegram Stars directly inside the app via Apple App Store or Google Play, or often at a lower rate through the official @PremiumBot and Fragment. Stars are credited instantly for gifting.',
+            },
+          },
+          {
+            q: {
+              ua: 'Чи можна надіслати подарунок анонімно?',
+              en: 'Can I send a gift anonymously?',
+            },
+            a: {
+              ua: 'Так. Перед підтвердженням відправлення увімкніть опцію приховування імені. Отримувач побачить сам подарунок і ваше повідомлення, але ваше ім’я та профіль залишаться невидимими для інших користувачів.',
+              en: 'Yes. Toggle the hide-sender option before confirming delivery. The recipient will see the gift and optional message, while your name and account remain hidden from profile visitors.',
+            },
+          },
+          {
+            q: {
+              ua: 'Як перетворити подарунок на колекційний NFT у мережі TON?',
+              en: 'How does converting gifts to TON collectibles work?',
+            },
+            a: {
+              ua: 'Лімітовані подарунки з підтримкою покращення мають кнопку «Оновити» у вашому профілі Telegram. Після оплати фіксованої вартості апгрейду предмет отримує унікальний номер, модель, тло та символ, а згодом може бути виведений у гаманець TON.',
+              en: 'Eligible limited gifts display an Upgrade button inside your Telegram profile. After paying the small upgrade fee in Stars, the item mints unique backdrop, model, and symbol traits and can be transferred to a TON wallet.',
+            },
+          },
+          {
+            q: {
+              ua: 'Що визначає рідкісність та цінність подарунка?',
+              en: 'What determines a gift’s rarity and value?',
+            },
+            a: {
+              ua: 'Цінність формують три чинники: загальний фіксований тираж (чим менше екземплярів — тим вищий попит), рідкісність комбінації моделі й фону після апгрейду, а також красивий серійний номер випуску.',
+              en: 'Rarity depends on three factors: the fixed original supply cap (smaller editions carry stronger scarcity), the drop probability of its upgraded model and backdrop combo, and desirable edition numbers.',
+            },
+          },
+        ];
+
+        // Pure testable helper functions
+        function formatNumber(num) {
+          return Number(num).toLocaleString('en-US');
+        }
+
+        function formatRarityPercent(permille) {
+          const val = Number(permille);
+          if (!Number.isFinite(val) || val <= 0) return '';
+          const pct = val / 10;
+          return (pct % 1 === 0 ? pct.toFixed(0) : pct.toFixed(1)) + '%';
+        }
+
+        function estimateUsd(stars) {
+          return (Math.max(0, Number(stars) || 0) * USD_PER_STAR).toFixed(2);
+        }
+
+        function estimateTon(stars) {
+          const usd = Math.max(0, Number(stars) || 0) * USD_PER_STAR;
+          return (usd / TON_USD_RATE).toFixed(2);
+        }
+
+        function buildGiftOriginalUrl(id) {
+          return TG_CDN + '/originals/' + encodeURIComponent(id) + '/Original.png';
+        }
+
+        function buildModelPngUrl(giftName, modelName) {
+          return TG_CDN + '/models/' + encodeURIComponent(giftName) + '/png/' + encodeURIComponent(modelName) + '.png';
+        }
+
+        function buildModelsJsonUrl(giftName) {
+          return TG_CDN + '/models/' + encodeURIComponent(giftName) + '/models.json';
+        }
+
+        function buildPatternsJsonUrl(giftName) {
+          return TG_CDN + '/patterns/' + encodeURIComponent(giftName) + '/patterns.json';
+        }
+
+        function buildPatternPngUrl(giftName, patternName) {
+          return TG_CDN + '/patterns/' + encodeURIComponent(giftName) + '/png/' + encodeURIComponent(patternName) + '.png';
+        }
+
+        function filterAndSortGifts(list, opts) {
+          const category = (opts && opts.category) || 'all';
+          const query = String((opts && opts.query) || '').trim().toLowerCase();
+          const sort = (opts && opts.sort) || 'popular';
+          const favorites = (opts && opts.favorites) || [];
+          const favSet = new Set(favorites);
+
+          const filtered = list.filter((g) => {
+            if (category === 'saved' && !favSet.has(g.id)) return false;
+            if (category !== 'all' && category !== 'saved' && g.category !== category) return false;
+            if (query && !g.name.toLowerCase().includes(query) && !String(g.id).includes(query)) return false;
+            return true;
+          });
+
+          if (sort === 'az') filtered.sort((a, b) => a.name.localeCompare(b.name));
+          else if (sort === 'za') filtered.sort((a, b) => b.name.localeCompare(a.name));
+          else filtered.sort((a, b) => (a.rank || 999) - (b.rank || 999) || a.name.localeCompare(b.name));
+
+          return filtered;
+        }
+
+        function sortModelsByRarity(models) {
+          return models
+            .slice()
+            .filter((m) => m && m.name && m.name !== 'Original')
+            .sort((a, b) => (a.rarityPermille || 999) - (b.rarityPermille || 999) || a.name.localeCompare(b.name));
+        }
+
+        function toggleFavorite(favs, id) {
+          const set = new Set(favs);
+          if (set.has(id)) {
+            set.delete(id);
+            return { list: Array.from(set), added: false };
+          }
+          set.add(id);
+          return { list: Array.from(set), added: true };
+        }
+
+        function validateStarsAmount(value) {
+          const num = Number(value);
+          return Number.isFinite(num) && num >= 50 && num <= 250000;
+        }
+
+        function validateUsername(value) {
+          const trimmed = String(value || '').trim();
+          if (!trimmed) return true;
+          return /^@?[A-Za-z][A-Za-z0-9_]{4,31}$/.test(trimmed);
+        }
+
+        // App State
+        const giftDataCache = new Map(); // giftName -> { status, models, patterns }
+        const state = {
+          lang: 'ua',
+          category: 'all',
+          query: '',
+          sort: 'popular',
+          visibleCount: 16,
+          openFaq: 0,
+          favorites: [],
+          activeGiftId: null,
+          lastFocused: null,
+          studio: {
+            tab: 'models',
+            search: '',
+            model: 'Original',
+            modelRarity: 0,
+            backdropIdx: 6, // Navy Blue
+            pattern: '',
+            patternRarity: 0,
+          },
+        };
+
+        try {
+          const savedLang = localStorage.getItem(STORAGE_LANG_KEY);
+          if (savedLang === 'ua' || savedLang === 'en') state.lang = savedLang;
+          const savedFavs = JSON.parse(localStorage.getItem(STORAGE_FAVS_KEY) || '[]');
+          if (Array.isArray(savedFavs)) {
+            state.favorites = savedFavs.filter((id) => GIFTS.some((g) => g.id === id));
+          }
+        } catch (_e) {}
+
+        function t(key, vars) {
+          const dict = I18N[state.lang] || I18N.ua;
+          let text = dict[key] !== undefined ? dict[key] : key;
+          if (vars) {
+            Object.keys(vars).forEach((k) => {
+              text = text.replace(new RegExp('\\{' + k + '\\}', 'g'), String(vars[k]));
+            });
+          }
+          return text;
+        }
+
+        function escapeAttr(str) {
+          return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;');
+        }
+
+        function refreshIcons() {
+          if (window.lucide && typeof window.lucide.createIcons === 'function') {
+            window.lucide.createIcons();
+          }
+        }
+
+        function showToast(message) {
+          const region = document.getElementById('toast-region');
+          if (!region) return;
+          const el = document.createElement('div');
+          el.className = 'toast';
+          el.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#24A1DE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span></span>';
+          el.querySelector('span').textContent = message;
+          region.appendChild(el);
+          window.setTimeout(() => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(8px)';
+            el.style.transition = 'opacity 180ms ease, transform 180ms ease';
+            window.setTimeout(() => el.remove(), 220);
+          }, 3200);
+        }
+
+        function applyStaticTranslations() {
+          document.documentElement.lang = state.lang === 'ua' ? 'uk' : 'en';
+          document.documentElement.dataset.lang = state.lang;
+          document.body.dataset.lang = state.lang;
+          document.title = t('meta.title');
+
+          document.querySelectorAll('[data-i18n]').forEach((el) => {
+            el.textContent = t(el.getAttribute('data-i18n'));
+          });
+          document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+            el.innerHTML = t(el.getAttribute('data-i18n-html'));
+          });
+          document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+            el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
+          });
+          document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+            el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder')));
+          });
+          document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+            const active = btn.getAttribute('data-lang-btn') === state.lang;
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+        }
+
+        function renderFilters() {
+          const bar = document.getElementById('rarity-filters');
+          if (!bar) return;
+          const options = ['all', 'iconic', 'seasonal', 'classic', 'saved'];
+          bar.innerHTML = options
+            .map((opt) => {
+              const pressed = state.category === opt ? 'true' : 'false';
+              const label = opt === 'saved' ? t('gifts.filter.saved') + ' (' + state.favorites.length + ')' : t('gifts.filter.' + opt);
+              return '<button type="button" class="filter-btn" data-filter="' + opt + '" aria-pressed="' + pressed + '">' + escapeAttr(label) + '</button>';
+            })
+            .join('');
+
+          bar.querySelectorAll('[data-filter]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              state.category = btn.getAttribute('data-filter');
+              state.visibleCount = state.category === 'all' ? 16 : 200;
+              renderFilters();
+              renderGifts();
+            });
+          });
+        }
+
+        function handleImgFallback(imgEl, label) {
+          if (!imgEl || imgEl.dataset.fallbackApplied) return;
+          imgEl.dataset.fallbackApplied = '1';
+          const wrap = document.createElement('div');
+          wrap.className = 'gift-art-fallback';
+          wrap.textContent = label || 'Telegram Gift';
+          imgEl.replaceWith(wrap);
+        }
+
+        function renderGifts() {
+          const grid = document.getElementById('gifts-grid');
+          const countEl = document.getElementById('gifts-count');
+          const favEl = document.getElementById('favorites-count');
+          const moreRow = document.getElementById('catalog-more-row');
+          if (!grid) return;
+
+          const allMatches = filterAndSortGifts(GIFTS, {
+            category: state.category,
+            query: state.query,
+            sort: state.sort,
+            favorites: state.favorites,
+          });
+
+          const limit = state.query ? allMatches.length : Math.min(state.visibleCount, allMatches.length);
+          const shown = allMatches.slice(0, limit);
+
+          if (countEl) countEl.textContent = t('gifts.count', { shown: shown.length, total: allMatches.length });
+          if (favEl) favEl.textContent = t('gifts.favCount', { count: state.favorites.length });
+
+          if (!shown.length) {
+            grid.innerHTML = '<div class="glass-card empty-state">' + escapeAttr(t('gifts.empty')) + '</div>';
+            if (moreRow) moreRow.innerHTML = '';
+            return;
+          }
+
+          grid.innerHTML = shown
+            .map((gift, idx) => {
+              const bd = BACKDROPS[(idx * 5 + 6) % BACKDROPS.length];
+              const saved = state.favorites.includes(gift.id);
+              const cached = giftDataCache.get(gift.name);
+              const skinBadge = cached && cached.status === 'ready'
+                ? t('gifts.skinsReady', { count: cached.models.length })
+                : '#' + gift.id.slice(-4);
+              const rarityStyle = gift.category === 'iconic' ? 'legendary' : gift.category === 'seasonal' ? 'rare' : 'common';
+
+              return (
+                '<button type="button" class="glass-card gift-card" data-gift-id="' + escapeAttr(gift.id) + '" data-rarity="' + rarityStyle + '" aria-label="' + escapeAttr(gift.name) + ', ' + escapeAttr(t('cat.' + gift.category)) + '">' +
+                  '<div class="gift-art" style="background: radial-gradient(circle at 50% 42%, ' + bd.center + '55 0%, #0d1424 100%);">' +
+                    '<img src="' + buildGiftOriginalUrl(gift.id) + '" alt="' + escapeAttr(gift.name) + '" loading="lazy" referrerpolicy="no-referrer" data-fallback-name="' + escapeAttr(gift.name) + '" />' +
+                  '</div>' +
+                  '<div class="gift-body">' +
+                    '<div class="gift-meta">' +
+                      '<span class="rarity-label rarity-' + rarityStyle + '">' + escapeAttr(t('cat.' + gift.category)) + '</span>' +
+                      '<span class="gift-supply">' + escapeAttr(skinBadge) + (saved ? ' · ★' : '') + '</span>' +
+                    '</div>' +
+                    '<h3 class="gift-name">' + escapeAttr(gift.name) + '</h3>' +
+                    '<div class="gift-footer">' +
+                      '<span class="skin-count-tag">TG Official</span>' +
+                      '<span class="preview-hint">' + escapeAttr(t('gifts.openSkins')) +
+                        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>' +
+                      '</span>' +
+                    '</div>' +
+                  '</div>' +
+                '</button>'
+              );
+            })
+            .join('');
+
+          grid.querySelectorAll('img[data-fallback-name]').forEach((img) => {
+            img.addEventListener('error', () => handleImgFallback(img, img.getAttribute('data-fallback-name')), { once: true });
+          });
+
+          grid.querySelectorAll('[data-gift-id]').forEach((card) => {
+            card.addEventListener('click', () => {
+              openGiftModal(card.getAttribute('data-gift-id'), card);
+            });
+          });
+
+          if (moreRow) {
+            const remaining = allMatches.length - shown.length;
+            if (remaining > 0 && !state.query) {
+              const nextBatch = Math.min(24, remaining);
+              moreRow.innerHTML =
+                '<button type="button" class="btn btn-secondary" id="load-more-gifts">' + escapeAttr(t('gifts.loadMore', { count: nextBatch })) + '</button>' +
+                '<button type="button" class="btn btn-primary" id="show-all-gifts">' + escapeAttr(t('gifts.showAll', { total: allMatches.length })) + '</button>';
+              document.getElementById('load-more-gifts').addEventListener('click', () => {
+                state.visibleCount += 24;
+                renderGifts();
+              });
+              document.getElementById('show-all-gifts').addEventListener('click', () => {
+                state.visibleCount = allMatches.length;
+                renderGifts();
+              });
+            } else {
+              moreRow.innerHTML = '';
+            }
+          }
+        }
+
+        function renderFaq() {
+          const list = document.getElementById('faq-list');
+          if (!list) return;
+          list.innerHTML = FAQ_ITEMS.map((item, idx) => {
+            const isOpen = state.openFaq === idx;
+            const panelId = 'faq-panel-' + idx;
+            return (
+              '<div class="faq-item ' + (isOpen ? 'open' : '') + '">' +
+                '<button type="button" class="faq-trigger" aria-expanded="' + (isOpen ? 'true' : 'false') + '" aria-controls="' + panelId + '" data-faq-idx="' + idx + '">' +
+                  '<span>' + escapeAttr(item.q[state.lang]) + '</span>' +
+                  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>' +
+                '</button>' +
+                '<div class="faq-panel" id="' + panelId + '" role="region"><div class="faq-panel-inner"><p class="faq-answer">' + escapeAttr(item.a[state.lang]) + '</p></div></div>' +
+              '</div>'
+            );
+          }).join('');
+
+          list.querySelectorAll('[data-faq-idx]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const idx = Number(btn.getAttribute('data-faq-idx'));
+              state.openFaq = state.openFaq === idx ? -1 : idx;
+              renderFaq();
+            });
+          });
+        }
+
+        async function loadGiftSkins(gift) {
+          const existing = giftDataCache.get(gift.name);
+          if (existing && (existing.status === 'ready' || existing.status === 'loading')) return existing;
+
+          const entry = { status: 'loading', models: [], patterns: [] };
+          giftDataCache.set(gift.name, entry);
+
+          try {
+            const [modelsRes, patternsRes] = await Promise.all([
+              fetch(buildModelsJsonUrl(gift.name)),
+              fetch(buildPatternsJsonUrl(gift.name)).catch(() => null),
+            ]);
+            if (!modelsRes.ok) throw new Error('HTTP ' + modelsRes.status);
+            const modelsJson = await modelsRes.json();
+            const patternsJson = patternsRes && patternsRes.ok ? await patternsRes.json() : [];
+
+            entry.models = sortModelsByRarity(Array.isArray(modelsJson) ? modelsJson : []);
+            entry.patterns = sortModelsByRarity(Array.isArray(patternsJson) ? patternsJson : []);
+            entry.status = 'ready';
+          } catch (_err) {
+            entry.status = 'error';
+          }
+
+          if (state.activeGiftId === gift.id) {
+            renderGiftModalBody(gift);
+          }
+          renderGifts();
+          return entry;
+        }
+
+        function renderGiftModalBody(gift) {
+          const container = document.getElementById('gift-modal-content');
+          if (!container || !gift) return;
+          const prevGrid = document.getElementById('skins-scroll-grid');
+          const prevTab = container.dataset.renderedTab || '';
+          const prevGift = container.dataset.renderedGift || '';
+          const prevScrollTop = prevGrid && prevTab === state.studio.tab && prevGift === gift.id ? prevGrid.scrollTop : 0;
+
+          const cache = giftDataCache.get(gift.name) || { status: 'loading', models: [], patterns: [] };
+          const isSaved = state.favorites.includes(gift.id);
+          const bd = BACKDROPS[state.studio.backdropIdx] || BACKDROPS[0];
+          const isOriginal = state.studio.model === 'Original';
+          const mainImgUrl = isOriginal ? buildGiftOriginalUrl(gift.id) : buildModelPngUrl(gift.name, state.studio.model);
+          const patternBg = state.studio.pattern
+            ? 'url("' + buildPatternPngUrl(gift.name, state.studio.pattern).replace(/"/g, '%22') + '")'
+            : 'none';
+          const rarityBadge = isOriginal
+            ? t('modal.originalLabel')
+            : formatRarityPercent(state.studio.modelRarity) || t('modal.originalLabel');
+
+          const q = state.studio.search.trim().toLowerCase();
+          let gridHtml = '';
+
+          if (state.studio.tab === 'models') {
+            if (cache.status === 'loading') {
+              gridHtml = '<div class="skins-status-box">' + escapeAttr(t('modal.loadingSkins')) + '</div>';
+            } else if (cache.status === 'error') {
+              gridHtml =
+                '<div class="skins-status-box">' +
+                  '<p style="margin:0 0 12px;">' + escapeAttr(t('modal.errorSkins')) + '</p>' +
+                  '<button type="button" class="btn btn-secondary btn-compact" id="retry-skins-btn">' + escapeAttr(t('modal.retry')) + '</button>' +
+                '</div>';
+            } else {
+              const list = cache.models.filter((m) => !q || m.name.toLowerCase().includes(q));
+              const origTile = !q || 'original'.includes(q)
+                ? '<button type="button" class="skin-tile ' + (isOriginal ? 'active' : '') + '" data-pick-model="Original" data-pick-rarity="0">' +
+                    '<img src="' + buildGiftOriginalUrl(gift.id) + '" alt="Original" loading="lazy" referrerpolicy="no-referrer" />' +
+                    '<span class="skin-tile-name">' + escapeAttr(t('modal.originalLabel')) + '</span>' +
+                    '<span class="skin-tile-rarity">Base</span>' +
+                  '</button>'
+                : '';
+              const modelTiles = list.map((m) => {
+                const active = state.studio.model === m.name;
+                return (
+                  '<button type="button" class="skin-tile ' + (active ? 'active' : '') + '" data-pick-model="' + escapeAttr(m.name) + '" data-pick-rarity="' + (m.rarityPermille || 0) + '">' +
+                    '<img src="' + buildModelPngUrl(gift.name, m.name) + '" alt="' + escapeAttr(m.name) + '" loading="lazy" referrerpolicy="no-referrer" />' +
+                    '<span class="skin-tile-name">' + escapeAttr(m.name) + '</span>' +
+                    '<span class="skin-tile-rarity">' + escapeAttr(formatRarityPercent(m.rarityPermille)) + '</span>' +
+                  '</button>'
+                );
+              }).join('');
+              gridHtml = origTile + modelTiles || '<div class="skins-status-box">' + escapeAttr(t('modal.emptySkins')) + '</div>';
+            }
+          } else if (state.studio.tab === 'backdrops') {
+            const list = BACKDROPS
+              .map((b, idx) => ({ b, idx }))
+              .filter(({ b }) => !q || b.name.toLowerCase().includes(q));
+            gridHtml = list.map(({ b, idx }) => {
+              const active = state.studio.backdropIdx === idx;
+              return (
+                '<button type="button" class="skin-tile ' + (active ? 'active' : '') + '" data-pick-backdrop="' + idx + '">' +
+                  '<div class="backdrop-swatch" style="background: radial-gradient(circle at 50% 42%, ' + b.center + ' 0%, ' + b.edge + ' 100%);"></div>' +
+                  '<span class="skin-tile-name">' + escapeAttr(b.name) + '</span>' +
+                  '<span class="skin-tile-rarity">' + escapeAttr(b.center) + '</span>' +
+                '</button>'
+              );
+            }).join('') || '<div class="skins-status-box">' + escapeAttr(t('modal.emptySkins')) + '</div>';
+          } else {
+            if (cache.status === 'loading') {
+              gridHtml = '<div class="skins-status-box">' + escapeAttr(t('modal.loadingSkins')) + '</div>';
+            } else {
+              const noneTile = !q
+                ? '<button type="button" class="skin-tile ' + (!state.studio.pattern ? 'active' : '') + '" data-pick-pattern="" data-pick-prarity="0">' +
+                    '<div class="pattern-thumb">—</div>' +
+                    '<span class="skin-tile-name">' + escapeAttr(t('modal.noneSymbol')) + '</span>' +
+                  '</button>'
+                : '';
+              const list = cache.patterns.filter((p) => !q || p.name.toLowerCase().includes(q));
+              const patTiles = list.map((p) => {
+                const active = state.studio.pattern === p.name;
+                return (
+                  '<button type="button" class="skin-tile ' + (active ? 'active' : '') + '" data-pick-pattern="' + escapeAttr(p.name) + '" data-pick-prarity="' + (p.rarityPermille || 0) + '">' +
+                    '<div class="pattern-thumb"><img src="' + buildPatternPngUrl(gift.name, p.name) + '" alt="' + escapeAttr(p.name) + '" loading="lazy" referrerpolicy="no-referrer" /></div>' +
+                    '<span class="skin-tile-name">' + escapeAttr(p.name) + '</span>' +
+                    '<span class="skin-tile-rarity">' + escapeAttr(formatRarityPercent(p.rarityPermille)) + '</span>' +
+                  '</button>'
+                );
+              }).join('');
+              gridHtml = noneTile + patTiles || '<div class="skins-status-box">' + escapeAttr(t('modal.emptySkins')) + '</div>';
+            }
+          }
+
+          container.innerHTML =
+            '<div class="gift-modal-grid">' +
+              '<div class="studio-preview-col">' +
+                '<div class="modal-art-frame" style="background: radial-gradient(circle at 50% 42%, ' + bd.center + ' 0%, ' + bd.edge + ' 100%);">' +
+                  '<div class="pattern-layer" style="background-image: ' + patternBg + ';"></div>' +
+                  '<span class="studio-preview-badge">' + escapeAttr(rarityBadge) + '</span>' +
+                  '<img class="studio-main-img" src="' + mainImgUrl + '" alt="' + escapeAttr(gift.name + ' - ' + state.studio.model) + '" referrerpolicy="no-referrer" />' +
+                '</div>' +
+                '<div class="trait-list" style="margin:0;">' +
+                  '<div class="trait-row"><span class="trait-label">' + escapeAttr(t('modal.trait.model')) + '</span><span class="trait-val">' + escapeAttr(state.studio.model) + '</span></div>' +
+                  '<div class="trait-row"><span class="trait-label">' + escapeAttr(t('modal.trait.backdrop')) + '</span><span class="trait-val">' + escapeAttr(bd.name) + '</span></div>' +
+                  '<div class="trait-row"><span class="trait-label">' + escapeAttr(t('modal.trait.symbol')) + '</span><span class="trait-val">' + escapeAttr(state.studio.pattern || '—') + '</span></div>' +
+                  '<div class="trait-row"><span class="trait-label">' + escapeAttr(t('modal.trait.id')) + '</span><span class="trait-val">' + escapeAttr(gift.id.slice(-8)) + '</span></div>' +
+                '</div>' +
+                '<div class="studio-controls-row">' +
+                  '<button type="button" class="btn btn-gold btn-compact" id="studio-random-btn">' + escapeAttr(t('modal.randomCombo')) + '</button>' +
+                  '<button type="button" class="btn btn-secondary btn-compact" id="studio-reset-btn">' + escapeAttr(t('modal.resetOriginal')) + '</button>' +
+                '</div>' +
+                '<div class="modal-actions">' +
+                  '<button type="button" class="btn btn-primary btn-compact" id="modal-send-btn">' + escapeAttr(t('modal.send')) + '</button>' +
+                  '<button type="button" class="btn btn-secondary btn-compact" id="modal-save-btn">' + (isSaved ? '★ ' + escapeAttr(t('modal.saved')) : '☆ ' + escapeAttr(t('modal.save'))) + '</button>' +
+                  '<button type="button" class="btn btn-secondary btn-compact" id="modal-copy-btn">' + escapeAttr(t('modal.copy')) + '</button>' +
+                '</div>' +
+              '</div>' +
+              '<div>' +
+                '<p class="section-eyebrow" style="margin:0 0 4px;">' + escapeAttr(t('modal.studioEyebrow')) + '</p>' +
+                '<h3 class="modal-title" id="gift-modal-title" style="margin-top:0;">' + escapeAttr(gift.name) + '</h3>' +
+                '<div class="studio-tabs" role="tablist">' +
+                  '<button type="button" class="studio-tab ' + (state.studio.tab === 'models' ? 'active' : '') + '" data-studio-tab="models" role="tab">' + escapeAttr(t('modal.tabModels', { count: cache.status === 'ready' ? cache.models.length : '…' })) + '</button>' +
+                  '<button type="button" class="studio-tab ' + (state.studio.tab === 'backdrops' ? 'active' : '') + '" data-studio-tab="backdrops" role="tab">' + escapeAttr(t('modal.tabBackdrops', { count: BACKDROPS.length })) + '</button>' +
+                  '<button type="button" class="studio-tab ' + (state.studio.tab === 'patterns' ? 'active' : '') + '" data-studio-tab="patterns" role="tab">' + escapeAttr(t('modal.tabPatterns', { count: cache.status === 'ready' ? cache.patterns.length : '…' })) + '</button>' +
+                '</div>' +
+                '<div class="skin-search-row">' +
+                  '<input type="search" id="skin-search-input" value="' + escapeAttr(state.studio.search) + '" placeholder="' + escapeAttr(t('modal.searchSkins')) + '" aria-label="' + escapeAttr(t('modal.searchSkins')) + '" />' +
+                '</div>' +
+                '<div class="skins-scroll-grid" id="skins-scroll-grid" data-testid="skins-scroll-grid">' + gridHtml + '</div>' +
+              '</div>' +
+            '</div>';
+
+          container.dataset.renderedTab = state.studio.tab;
+          container.dataset.renderedGift = gift.id;
+          const nextGrid = document.getElementById('skins-scroll-grid');
+          if (nextGrid && prevScrollTop > 0) {
+            nextGrid.scrollTop = prevScrollTop;
+          }
+          container.querySelectorAll('img').forEach((img) => {
+            img.addEventListener('error', () => {
+              if (img.classList.contains('studio-main-img')) {
+                img.src = buildGiftOriginalUrl(gift.id);
+              } else {
+                img.style.visibility = 'hidden';
+              }
+            }, { once: true });
+          });
+
+          // Bind studio events
+          const retryBtn = document.getElementById('retry-skins-btn');
+          if (retryBtn) {
+            retryBtn.addEventListener('click', () => {
+              giftDataCache.delete(gift.name);
+              renderGiftModalBody(gift);
+              loadGiftSkins(gift);
+            });
+          }
+
+          container.querySelectorAll('[data-studio-tab]').forEach((tabBtn) => {
+            tabBtn.addEventListener('click', () => {
+              state.studio.tab = tabBtn.getAttribute('data-studio-tab');
+              state.studio.search = '';
+              renderGiftModalBody(gift);
+            });
+          });
+
+          const skinSearch = document.getElementById('skin-search-input');
+          if (skinSearch) {
+            skinSearch.addEventListener('input', () => {
+              const pos = skinSearch.selectionStart;
+              state.studio.search = skinSearch.value;
+              renderGiftModalBody(gift);
+              const nextInput = document.getElementById('skin-search-input');
+              if (nextInput) {
+                nextInput.focus();
+                try { nextInput.setSelectionRange(pos, pos); } catch (_e) {}
+              }
+            });
+          }
+
+          container.querySelectorAll('[data-pick-model]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              state.studio.model = btn.getAttribute('data-pick-model');
+              state.studio.modelRarity = Number(btn.getAttribute('data-pick-rarity')) || 0;
+              renderGiftModalBody(gift);
+            });
+          });
+
+          container.querySelectorAll('[data-pick-backdrop]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              state.studio.backdropIdx = Number(btn.getAttribute('data-pick-backdrop')) || 0;
+              renderGiftModalBody(gift);
+            });
+          });
+
+          container.querySelectorAll('[data-pick-pattern]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              state.studio.pattern = btn.getAttribute('data-pick-pattern') || '';
+              state.studio.patternRarity = Number(btn.getAttribute('data-pick-prarity')) || 0;
+              renderGiftModalBody(gift);
+            });
+          });
+
+          document.getElementById('studio-random-btn').addEventListener('click', () => {
+            if (cache.models.length) {
+              const m = cache.models[Math.floor(Math.random() * cache.models.length)];
+              state.studio.model = m.name;
+              state.studio.modelRarity = m.rarityPermille || 0;
+            }
+            state.studio.backdropIdx = Math.floor(Math.random() * BACKDROPS.length);
+            if (cache.patterns.length) {
+              const p = cache.patterns[Math.floor(Math.random() * cache.patterns.length)];
+              state.studio.pattern = p.name;
+              state.studio.patternRarity = p.rarityPermille || 0;
+            }
+            renderGiftModalBody(gift);
+          });
+
+          document.getElementById('studio-reset-btn').addEventListener('click', () => {
+            state.studio.model = 'Original';
+            state.studio.modelRarity = 0;
+            state.studio.pattern = '';
+            state.studio.patternRarity = 0;
+            renderGiftModalBody(gift);
+          });
+
+          document.getElementById('modal-save-btn').addEventListener('click', () => {
+            const res = toggleFavorite(state.favorites, gift.id);
+            state.favorites = res.list;
+            try { localStorage.setItem(STORAGE_FAVS_KEY, JSON.stringify(state.favorites)); } catch (_e) {}
+            renderFilters();
+            renderGifts();
+            renderGiftModalBody(gift);
+            showToast(t(res.added ? 'toast.savedAdded' : 'toast.savedRemoved', { name: gift.name }));
+          });
+
+          document.getElementById('modal-copy-btn').addEventListener('click', () => {
+            const shareUrl =
+              window.location.origin +
+              window.location.pathname +
+              '#gift=' + encodeURIComponent(gift.name) +
+              '&model=' + encodeURIComponent(state.studio.model) +
+              '&backdrop=' + encodeURIComponent(bd.name);
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(shareUrl).catch(() => {});
+            }
+            showToast(t('toast.linkCopied', { name: gift.name + ' · ' + state.studio.model }));
+          });
+
+          document.getElementById('modal-send-btn').addEventListener('click', () => {
+            closeModals();
+            openStarsModal(1500);
+          });
+        }
+
+        function openGiftModal(id, triggerEl) {
+          const gift = GIFTS.find((g) => g.id === id);
+          if (!gift) return;
+          state.activeGiftId = id;
+          state.lastFocused = triggerEl || document.activeElement;
+          state.studio = {
+            tab: 'models',
+            search: '',
+            model: 'Original',
+            modelRarity: 0,
+            backdropIdx: Math.max(0, BACKDROPS.findIndex((b) => b.name === 'Sapphire')),
+            pattern: '',
+            patternRarity: 0,
+          };
+          renderGiftModalBody(gift);
+          document.getElementById('gift-modal').classList.add('open');
+          document.body.classList.add('modal-open');
+          document.getElementById('gift-modal-close').focus();
+          loadGiftSkins(gift);
+        }
+
+        function updateStarsEstimate() {
+          const input = document.getElementById('stars-amount-input');
+          const output = document.getElementById('stars-estimate-output');
+          const err = document.getElementById('stars-amount-error');
+          if (!input || !output) return;
+          const val = Number(input.value);
+          if (!validateStarsAmount(val)) {
+            output.textContent = '—';
+            return;
+          }
+          if (err) err.hidden = true;
+          output.textContent = '≈ $' + estimateUsd(val) + ' · ' + estimateTon(val) + ' TON';
+          document.querySelectorAll('[data-stars-pack]').forEach((b) => {
+            b.classList.toggle('active', Number(b.getAttribute('data-stars-pack')) === val);
+          });
+        }
+
+        function openStarsModal(presetAmount) {
+          state.lastFocused = document.activeElement;
+          const input = document.getElementById('stars-amount-input');
+          const amountErr = document.getElementById('stars-amount-error');
+          const userErr = document.getElementById('stars-recipient-error');
+          if (amountErr) amountErr.hidden = true;
+          if (userErr) userErr.hidden = true;
+          if (presetAmount && input) input.value = String(presetAmount);
+          updateStarsEstimate();
+          document.getElementById('stars-modal').classList.add('open');
+          document.body.classList.add('modal-open');
+          document.getElementById('stars-modal-close').focus();
+        }
+
+        function closeModals() {
+          document.querySelectorAll('.modal-backdrop.open').forEach((m) => m.classList.remove('open'));
+          document.body.classList.remove('modal-open');
+          state.activeGiftId = null;
+          if (state.lastFocused && typeof state.lastFocused.focus === 'function') {
+            state.lastFocused.focus();
+            state.lastFocused = null;
+          }
+        }
+
+        function setLanguage(lang) {
+          if (lang !== 'ua' && lang !== 'en') return;
+          state.lang = lang;
+          try { localStorage.setItem(STORAGE_LANG_KEY, lang); } catch (_e) {}
+          applyStaticTranslations();
+          renderFilters();
+          renderGifts();
+          renderFaq();
+          if (state.activeGiftId) {
+            const gift = GIFTS.find((g) => g.id === state.activeGiftId);
+            if (gift) renderGiftModalBody(gift);
+          }
+          updateStarsEstimate();
+          refreshIcons();
+        }
+
+        // Bind events
+        document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
+          btn.addEventListener('click', () => setLanguage(btn.getAttribute('data-lang-btn')));
+        });
+        document.getElementById('gift-search-input').addEventListener('input', (e) => {
+          state.query = e.target.value;
+          renderGifts();
+        });
+        document.getElementById('gift-sort-select').addEventListener('change', (e) => {
+          state.sort = e.target.value;
+          renderGifts();
+        });
+        document.querySelectorAll('[data-open-stars]').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            if (btn.tagName === 'A') e.preventDefault();
+            openStarsModal();
+          });
+        });
+
+        document.getElementById('gift-modal-close').addEventListener('click', closeModals);
+        document.getElementById('stars-modal-close').addEventListener('click', closeModals);
+        document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
+          backdrop.addEventListener('click', (e) => { if (e.target === backdrop) closeModals(); });
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            closeModals();
+            const drawer = document.getElementById('mobile-drawer');
+            if (drawer && drawer.classList.contains('open')) {
+              drawer.classList.remove('open');
+              document.getElementById('mobile-menu-btn').setAttribute('aria-expanded', 'false');
+            }
+          }
+        });
+
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileDrawer = document.getElementById('mobile-drawer');
+        menuBtn.addEventListener('click', () => {
+          const open = mobileDrawer.classList.toggle('open');
+          menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        document.querySelectorAll('[data-mobile-link]').forEach((link) => {
+          link.addEventListener('click', () => {
+            mobileDrawer.classList.remove('open');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+
+        document.querySelectorAll('[data-stars-pack]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            document.getElementById('stars-amount-input').value = btn.getAttribute('data-stars-pack');
+            updateStarsEstimate();
+          });
+        });
+        document.getElementById('stars-amount-input').addEventListener('input', updateStarsEstimate);
+
+        document.getElementById('stars-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const amountInput = document.getElementById('stars-amount-input');
+          const recipientInput = document.getElementById('stars-recipient-input');
+          const anonCheck = document.getElementById('stars-anon-check');
+          const amountErr = document.getElementById('stars-amount-error');
+          const userErr = document.getElementById('stars-recipient-error');
+
+          let valid = true;
+          if (!validateStarsAmount(amountInput.value)) {
+            amountErr.textContent = t('starsModal.errAmount');
+            amountErr.hidden = false;
+            valid = false;
+          } else {
+            amountErr.hidden = true;
+          }
+          if (!validateUsername(recipientInput.value)) {
+            userErr.textContent = t('starsModal.errUser');
+            userErr.hidden = false;
+            valid = false;
+          } else {
+            userErr.hidden = true;
+          }
+          if (!valid) return;
+
+          const cleanUser = recipientInput.value.trim();
+          const formattedUser = cleanUser ? ' → ' + (cleanUser.startsWith('@') ? cleanUser : '@' + cleanUser) : '';
+          const anonText = anonCheck.checked ? t('toast.starsAnon') : '';
+          showToast(t('toast.starsPrepared', {
+            amount: formatNumber(Number(amountInput.value)),
+            recipient: formattedUser,
+            anon: anonText,
+          }));
+          closeModals();
+        });
+
+        document.querySelectorAll('[data-toast-key]').forEach((el) => {
+          el.addEventListener('click', (e) => {
+            e.preventDefault();
+            showToast(t(el.getAttribute('data-toast-key')));
+          });
+        });
+
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+          navbar.classList.toggle('scrolled', window.scrollY > 18);
+        }, { passive: true });
+
+        // Initial Render
+        applyStaticTranslations();
+        renderFilters();
+        renderGifts();
+        renderFaq();
+        updateStarsEstimate();
+        window.addEventListener('DOMContentLoaded', refreshIcons);
+        refreshIcons();
+      })();
+    </script>
+
+    <!-- Interactive 3D Three.js Background Scene (loaded via inline module to preserve single-file index.html & importmap) -->
+    <script type="text/plain" id="three-scene-code">
+      try {
+        const threeMod = 'three';
+        const envMod = 'three/addons/environments/RoomEnvironment.js';
+        const THREE = await import(threeMod);
+        const { RoomEnvironment } = await import(envMod);
+
+        const canvas = document.getElementById('bg-canvas');
+        if (!canvas) throw new Error('Canvas not found');
+
+        // Detect software WebGL (headless SwiftShader / llvmpipe / WARP)
+        const isSoftwareGl = (() => {
+          const probe = document.createElement('canvas');
+          const gl = probe.getContext('webgl2') || probe.getContext('webgl');
+          if (!gl) return true;
+          const ext = gl.getExtension('WEBGL_debug_renderer_info');
+          const param = ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER;
+          const gpu = String(gl.getParameter(param) || '');
+          const lose = gl.getExtension('WEBGL_lose_context');
+          if (lose) lose.loseContext();
+          return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
+        })();
+
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        const renderer = new THREE.WebGLRenderer({
+          canvas,
+          antialias: !isSoftwareGl,
+          alpha: true,
+          powerPreference: 'high-performance',
+        });
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.15;
+        renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(window.innerWidth, window.innerHeight, false);
+
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x0b0f19, 0.035);
+
+        // Procedural Studio Environment Reflections
+        const pmremGenerator = new THREE.PMREMGenerator(renderer);
+        const envTex = pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
+        scene.environment = envTex;
+        pmremGenerator.dispose();
+
+        const camera = new THREE.PerspectiveCamera(
+          42,
+          window.innerWidth / window.innerHeight,
+          0.1,
+          80
+        );
+        camera.position.set(0, 0.45, 9.2);
+
+        // Balanced 3-Point Warm/Cool Lighting Rig
+        const hemiLight = new THREE.HemisphereLight(0x88cfff, 0x201538, 0.72);
+        scene.add(hemiLight);
+
+        const keyLight = new THREE.DirectionalLight(0xffe19c, 2.2);
+        keyLight.position.set(6, 7, 6);
+        scene.add(keyLight);
+
+        const rimBlue = new THREE.DirectionalLight(0x24a1de, 2.0);
+        rimBlue.position.set(-7, 2, -4);
+        scene.add(rimBlue);
+
+        const violetFill = new THREE.PointLight(0x8a2be2, 16, 22, 1.8);
+        violetFill.position.set(-3.5, -2.5, 4);
+        scene.add(violetFill);
+
+        const coreGlowLight = new THREE.PointLight(0xffb800, 11, 10, 2);
+        coreGlowLight.position.set(0, 0.1, 0);
+
+        // Materials Library (clear roughness/metalness contrast)
+        const crystalWallMat = new THREE.MeshPhysicalMaterial({
+          color: 0x3ec6ff,
+          metalness: 0.08,
+          roughness: 0.08,
+          transmission: isSoftwareGl ? 0 : 0.78,
+          transparent: true,
+          opacity: isSoftwareGl ? 0.34 : 0.9,
+          thickness: 0.9,
+          ior: 1.52,
+          clearcoat: 1.0,
+          clearcoatRoughness: 0.06,
+          attenuationColor: new THREE.Color(0x1b6ca8),
+          attenuationDistance: 3.0,
+          depthWrite: false,
+        });
+
+        const frameMat = new THREE.MeshStandardMaterial({
+          color: 0x24a1de,
+          metalness: 0.72,
+          roughness: 0.24,
+          emissive: 0x0b4c73,
+          emissiveIntensity: 0.45,
+        });
+
+        const goldRibbonMat = new THREE.MeshPhysicalMaterial({
+          color: 0xffc224,
+          metalness: 0.94,
+          roughness: 0.2,
+          clearcoat: 0.7,
+          emissive: 0x4d3000,
+          emissiveIntensity: 0.28,
+        });
+
+        const starPrismMat = new THREE.MeshPhysicalMaterial({
+          color: 0xffd24c,
+          metalness: 0.88,
+          roughness: 0.12,
+          clearcoat: 1.0,
+          emissive: 0xff9f00,
+          emissiveIntensity: 0.55,
+        });
+
+        const violetRingMat = new THREE.MeshStandardMaterial({
+          color: 0xa663ff,
+          metalness: 0.75,
+          roughness: 0.25,
+          emissive: 0x5c19ad,
+          emissiveIntensity: 0.65,
+        });
+
+        const cyanRingMat = new THREE.MeshStandardMaterial({
+          color: 0x3dc4ff,
+          metalness: 0.7,
+          roughness: 0.22,
+          emissive: 0x0f6a99,
+          emissiveIntensity: 0.55,
+        });
+
+        // Root Hero Group (Composite Multi-Part Crystalline Gift Box & Star Prism)
+        const heroGroup = new THREE.Group();
+        scene.add(heroGroup);
+
+        // 1. Gift Box Base Group
+        const boxSize = 2.15;
+        const baseGroup = new THREE.Group();
+        heroGroup.add(baseGroup);
+
+        const baseBody = new THREE.Mesh(
+          new THREE.BoxGeometry(boxSize, boxSize * 0.86, boxSize),
+          crystalWallMat
+        );
+        baseBody.position.y = -0.14;
+        baseBody.renderOrder = 2;
+        baseGroup.add(baseBody);
+
+        // Subtle glowing wireframe edge frame
+        const edgeGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(boxSize + 0.02, boxSize * 0.86 + 0.02, boxSize + 0.02));
+        const edgeLine = new THREE.LineSegments(
+          edgeGeo,
+          new THREE.LineBasicMaterial({ color: 0x67d2ff, transparent: true, opacity: 0.78 })
+        );
+        edgeLine.position.y = -0.14;
+        baseGroup.add(edgeLine);
+
+        // Corner bevel pillars for crisp structural silhouette
+        const pillarGeo = new THREE.CylinderGeometry(0.055, 0.055, boxSize * 0.88, 12);
+        const half = boxSize / 2;
+        [
+          [-half, -half],
+          [half, -half],
+          [-half, half],
+          [half, half],
+        ].forEach(([px, pz]) => {
+          const pillar = new THREE.Mesh(pillarGeo, frameMat);
+          pillar.position.set(px, -0.14, pz);
+          baseGroup.add(pillar);
+        });
+
+        // Crossed satin-gold ribbons around base
+        const ribV1 = new THREE.Mesh(
+          new THREE.BoxGeometry(0.28, boxSize * 0.89, boxSize + 0.08),
+          goldRibbonMat
+        );
+        ribV1.position.y = -0.14;
+        baseGroup.add(ribV1);
+
+        const ribV2 = new THREE.Mesh(
+          new THREE.BoxGeometry(boxSize + 0.08, boxSize * 0.89, 0.28),
+          goldRibbonMat
+        );
+        ribV2.position.y = -0.14;
+        baseGroup.add(ribV2);
+
+        // 2. Animated Lid Group (lifts open as user scrolls)
+        const lidGroup = new THREE.Group();
+        lidGroup.position.set(0, boxSize * 0.38, 0);
+        heroGroup.add(lidGroup);
+
+        const lidMesh = new THREE.Mesh(
+          new THREE.BoxGeometry(boxSize + 0.16, 0.32, boxSize + 0.16),
+          crystalWallMat
+        );
+        lidMesh.renderOrder = 3;
+        lidGroup.add(lidMesh);
+
+        const lidEdges = new THREE.LineSegments(
+          new THREE.EdgesGeometry(new THREE.BoxGeometry(boxSize + 0.18, 0.34, boxSize + 0.18)),
+          new THREE.LineBasicMaterial({ color: 0xffcf4d, transparent: true, opacity: 0.72 })
+        );
+        lidGroup.add(lidEdges);
+
+        const lidRib1 = new THREE.Mesh(
+          new THREE.BoxGeometry(0.3, 0.36, boxSize + 0.22),
+          goldRibbonMat
+        );
+        lidGroup.add(lidRib1);
+
+        const lidRib2 = new THREE.Mesh(
+          new THREE.BoxGeometry(boxSize + 0.22, 0.36, 0.3),
+          goldRibbonMat
+        );
+        lidGroup.add(lidRib2);
+
+        // Sculpted 4-loop Gold Ribbon Bow on Lid
+        const bowGroup = new THREE.Group();
+        bowGroup.position.y = 0.24;
+        lidGroup.add(bowGroup);
+
+        const loopGeo = new THREE.TorusGeometry(0.34, 0.075, 14, 28, Math.PI * 1.65);
+        for (let i = 0; i < 4; i++) {
+          const loop = new THREE.Mesh(loopGeo, goldRibbonMat);
+          const angle = (i * Math.PI) / 2 + Math.PI / 4;
+          loop.rotation.y = angle;
+          loop.rotation.x = Math.PI * 0.32;
+          loop.position.set(Math.sin(angle) * 0.24, 0.22, Math.cos(angle) * 0.24);
+          bowGroup.add(loop);
+        }
+        const bowKnot = new THREE.Mesh(new THREE.OctahedronGeometry(0.16, 1), starPrismMat);
+        bowKnot.position.y = 0.08;
+        bowGroup.add(bowKnot);
+
+        // 3. Centerpiece Beveled 5-Point Star Prism (inside & rises on scroll)
+        const starShape = new THREE.Shape();
+        const spikes = 5;
+        const outerR = 0.68;
+        const innerR = 0.31;
+        for (let i = 0; i < spikes * 2; i++) {
+          const r = i % 2 === 0 ? outerR : innerR;
+          const a = (i * Math.PI) / spikes - Math.PI / 2;
+          const x = Math.cos(a) * r;
+          const y = Math.sin(a) * r;
+          if (i === 0) starShape.moveTo(x, y);
+          else starShape.lineTo(x, y);
+        }
+        starShape.closePath();
+
+        const starGeo = new THREE.ExtrudeGeometry(starShape, {
+          depth: 0.22,
+          bevelEnabled: true,
+          bevelThickness: 0.11,
+          bevelSize: 0.06,
+          bevelSegments: 3,
+        });
+        starGeo.center();
+
+        const starPrism = new THREE.Mesh(starGeo, starPrismMat);
+        starPrism.rotation.z = Math.PI;
+        starPrism.position.y = 0.02;
+        starPrism.add(coreGlowLight);
+        heroGroup.add(starPrism);
+
+        // 4. Interconnected Orbital Rings
+        const ringOuter = new THREE.Mesh(
+          new THREE.TorusGeometry(2.36, 0.022, 12, 96),
+          cyanRingMat
+        );
+        ringOuter.rotation.x = Math.PI * 0.38;
+        ringOuter.rotation.y = 0.28;
+        heroGroup.add(ringOuter);
+
+        const ringInner = new THREE.Mesh(
+          new THREE.TorusGeometry(2.08, 0.018, 12, 84),
+          violetRingMat
+        );
+        ringInner.rotation.x = -Math.PI * 0.32;
+        ringInner.rotation.z = 0.55;
+        heroGroup.add(ringInner);
+
+        // 5. Orbiting Faceted Crystal Shards
+        const shardGroup = new THREE.Group();
+        heroGroup.add(shardGroup);
+        const shardGeo = new THREE.OctahedronGeometry(0.14, 0);
+        const shardData = [];
+        for (let i = 0; i < 8; i++) {
+          const mat = i % 3 === 0 ? goldRibbonMat : i % 3 === 1 ? cyanRingMat : violetRingMat;
+          const shard = new THREE.Mesh(shardGeo, mat);
+          const angle = (i / 8) * Math.PI * 2;
+          const radius = 2.48 + (i % 2) * 0.35;
+          const yOff = ((i % 3) - 1) * 0.72;
+          const scale = 0.65 + (i % 3) * 0.32;
+          shard.scale.setScalar(scale);
+          shardGroup.add(shard);
+          shardData.push({ mesh: shard, angle, radius, yOff, speed: 0.22 + (i % 3) * 0.08 });
+        }
+
+        // 6. Procedural Radial Soft-Glow Star Dust Particle Field
+        const particleCount = 150;
+        const positions = new Float32Array(particleCount * 3);
+        const colors = new Float32Array(particleCount * 3);
+        const palette = [
+          new THREE.Color(0x24a1de),
+          new THREE.Color(0xffb800),
+          new THREE.Color(0xa663ff),
+          new THREE.Color(0xdbeafe),
+        ];
+
+        for (let i = 0; i < particleCount; i++) {
+          positions[i * 3] = (Math.random() - 0.5) * 20;
+          positions[i * 3 + 1] = (Math.random() - 0.5) * 14;
+          positions[i * 3 + 2] = (Math.random() - 0.5) * 12 - 2;
+          const col = palette[i % palette.length];
+          colors[i * 3] = col.r;
+          colors[i * 3 + 1] = col.g;
+          colors[i * 3 + 2] = col.b;
+        }
+
+        const dotCanvas = document.createElement('canvas');
+        dotCanvas.width = 64;
+        dotCanvas.height = 64;
+        const ctx = dotCanvas.getContext('2d');
+        const grad = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+        grad.addColorStop(0, 'rgba(255,255,255,1)');
+        grad.addColorStop(0.35, 'rgba(255,255,255,0.55)');
+        grad.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 64, 64);
+
+        const dotTex = new THREE.CanvasTexture(dotCanvas);
+        dotTex.colorSpace = THREE.SRGBColorSpace;
+
+        const pGeo = new THREE.BufferGeometry();
+        pGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        pGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+        const pMat = new THREE.PointsMaterial({
+          size: 0.14,
+          map: dotTex,
+          vertexColors: true,
+          transparent: true,
+          opacity: 0.85,
+          depthWrite: false,
+          blending: THREE.AdditiveBlending,
+        });
+        const particles = new THREE.Points(pGeo, pMat);
+        scene.add(particles);
+
+        // Mouse & Scroll Parallax Targets (exponentially damped, zero GC)
+        let targetMouseX = 0;
+        let targetMouseY = 0;
+        let smoothMouseX = 0;
+        let smoothMouseY = 0;
+        let targetScroll = 0;
+        let smoothScroll = 0;
+
+        window.addEventListener(
+          'pointermove',
+          (e) => {
+            targetMouseX = (e.clientX / window.innerWidth) * 2 - 1;
+            targetMouseY = -((e.clientY / window.innerHeight) * 2 - 1);
+          },
+          { passive: true }
+        );
+
+        const updateScrollTarget = () => {
+          const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          targetScroll = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+        };
+        window.addEventListener('scroll', updateScrollTarget, { passive: true });
+        updateScrollTarget();
+
+        const onResize = () => {
+          const w = window.innerWidth;
+          const h = window.innerHeight;
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+          renderer.setSize(w, h, false);
+        };
+        window.addEventListener('resize', onResize, { passive: true });
+
+        // Frame loop with software-WebGL pacing
+        let frameId = 0;
+        let lastTime = performance.now();
+        let elapsed = 0;
+        let disposed = false;
+
+        function afterDraw(cb) {
+          const gl = renderer.getContext();
+          if (gl && typeof gl.fenceSync === 'function') {
+            const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+            gl.flush();
+            const poll = () => {
+              if (disposed) return;
+              const status = sync && gl.getSyncParameter(sync, gl.SYNC_STATUS);
+              if (status === gl.UNSIGNALED) {
+                frameId = window.setTimeout(poll, 5);
+              } else {
+                if (sync) gl.deleteSync(sync);
+                frameId = window.setTimeout(cb, 80);
+              }
+            };
+            frameId = window.setTimeout(poll, 5);
+          } else {
+            frameId = window.setTimeout(cb, 80);
+          }
+        }
+
+        function tick() {
+          if (disposed) return;
+          const now = performance.now();
+          const dt = Math.min(0.05, (now - lastTime) / 1000);
+          lastTime = now;
+          elapsed += reducedMotion ? dt * 0.15 : dt;
+
+          const damp = 1 - Math.exp(-5.0 * dt);
+          smoothMouseX += (targetMouseX - smoothMouseX) * damp;
+          smoothMouseY += (targetMouseY - smoothMouseY) * damp;
+          smoothScroll += (targetScroll - smoothScroll) * damp;
+
+          const isNarrow = window.innerWidth < 900;
+          const heroBaseX = isNarrow ? 0 : 2.9;
+          const targetX = heroBaseX * (1 - smoothScroll * 0.65);
+          const floatY = Math.sin(elapsed * 0.9) * 0.16;
+          const targetY = floatY + (isNarrow ? -0.1 : 0.1) - smoothScroll * 0.42;
+          const scaleFactor = isNarrow ? 0.6 : 0.92 - smoothScroll * 0.12;
+
+          heroGroup.position.set(targetX, targetY, -smoothScroll * 1.4);
+          heroGroup.scale.setScalar(scaleFactor);
+
+          heroGroup.rotation.y = elapsed * 0.36 + smoothMouseX * 0.42 + smoothScroll * Math.PI * 1.1;
+          heroGroup.rotation.x = 0.24 - smoothMouseY * 0.26 + Math.sin(elapsed * 0.45) * 0.06;
+
+          const openAmt = Math.min(1, smoothScroll * 1.9);
+          lidGroup.position.y = boxSize * 0.38 + openAmt * 0.92;
+          lidGroup.rotation.z = -openAmt * 0.28;
+          lidGroup.rotation.x = -openAmt * 0.14;
+
+          starPrism.position.y = 0.02 + openAmt * 0.85 + Math.sin(elapsed * 1.6) * 0.08;
+          starPrism.rotation.y = -elapsed * 0.95;
+
+          ringOuter.rotation.z = elapsed * 0.28;
+          ringInner.rotation.y = -elapsed * 0.34;
+
+          for (let i = 0; i < shardData.length; i++) {
+            const s = shardData[i];
+            const a = s.angle + elapsed * s.speed;
+            s.mesh.position.set(
+              Math.cos(a) * s.radius,
+              s.yOff + Math.sin(elapsed * 1.4 + i) * 0.18,
+              Math.sin(a) * s.radius
+            );
+            s.mesh.rotation.x = elapsed * 0.8 + i;
+            s.mesh.rotation.y = elapsed * 0.6 + i;
+          }
+
+          particles.rotation.y = elapsed * 0.03 + smoothMouseX * 0.06;
+          particles.rotation.x = smoothMouseY * 0.04;
+
+          renderer.render(scene, camera);
+
+          if (isSoftwareGl) {
+            afterDraw(tick);
+          } else {
+            frameId = window.requestAnimationFrame(tick);
+          }
+        }
+
+        document.body.dataset.webgl = 'ready';
+        tick();
+
+        window.addEventListener('beforeunload', () => {
+          disposed = true;
+          window.cancelAnimationFrame(frameId);
+          window.clearTimeout(frameId);
+          envTex.dispose();
+          dotTex.dispose();
+          renderer.dispose();
+        });
+      } catch (_err) {
+        document.body.dataset.webgl = 'fallback';
+      }
+    </script>
+    <script>
+      (function () {
+        var source = document.getElementById('three-scene-code');
+        if (!source) return;
+        var mod = document.createElement('script');
+        mod.type = 'module';
+        mod.textContent = source.textContent;
+        document.body.appendChild(mod);
+      })();
+    </script>
+  </body>
+</html>

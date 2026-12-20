@@ -1,0 +1,6 @@
+{
+  "name": "TG Gifts Hub",
+  "description": "Interactive bilingual landing page for Telegram Gifts, Telegram Stars, and exclusive TON digital collectibles with a live 3D crystalline gift background.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
