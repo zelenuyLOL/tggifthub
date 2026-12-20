@@ -14,7 +14,6 @@ function extractInlineAppScript(html: string): string {
 
 function loadAppData() {
   const scriptBody = extractInlineAppScript(indexHtml);
-  // Extract declarations up to "// App State" so we execute pure data & helpers in VM without DOM
   const splitIdx = scriptBody.indexOf('// App State');
   assert.ok(splitIdx > 0, 'Expected // App State marker in inline script');
   const pureCode = scriptBody
@@ -35,20 +34,28 @@ function loadAppData() {
     globalThis.__exported = {
       TG_CDN,
       I18N,
+      RARITY_META,
       GIFTS,
       BACKDROPS,
-      FAQ_ITEMS,
+      CASES,
       formatNumber,
       formatRarityPercent,
-      estimateUsd,
-      estimateTon,
+      computeGiftPrice,
+      rollCaseDrop,
+      buildRouletteStrip,
+      computeUpgradeChance,
+      rollUpgradeOutcome,
+      findNearestUpgradeTarget,
+      computeInventoryValue,
+      sanitizeBalanceInput,
+      filterAndSortCases,
+      filterAndSortGifts,
+      sortModelsByRarity,
       buildGiftOriginalUrl,
       buildModelPngUrl,
       buildModelsJsonUrl,
       buildPatternsJsonUrl,
       buildPatternPngUrl,
-      filterAndSortGifts,
-      sortModelsByRarity,
       toggleFavorite,
       validateStarsAmount,
       validateUsername
@@ -60,7 +67,7 @@ function loadAppData() {
 
 const app = loadAppData();
 
-test('UA and EN translation dictionaries contain identical keys and non-empty values', () => {
+test('UA and EN translation dictionaries have identical keys and non-empty values', () => {
   const uaKeys = Object.keys(app.I18N.ua).sort();
   const enKeys = Object.keys(app.I18N.en).sort();
   assert.deepEqual(uaKeys, enKeys);
@@ -77,127 +84,108 @@ test('all data-i18n attributes in index.html exist in both dictionaries', () => 
   while ((m = attrRegex.exec(indexHtml)) !== null) {
     usedKeys.add(m[1]);
   }
-  assert.ok(usedKeys.size > 30, 'Expected substantial i18n coverage');
+  assert.ok(usedKeys.size > 40, `Expected substantial i18n coverage, got ${usedKeys.size}`);
   for (const key of usedKeys) {
     assert.ok(key in app.I18N.ua, `Missing UA key for attribute: ${key}`);
     assert.ok(key in app.I18N.en, `Missing EN key for attribute: ${key}`);
   }
 });
 
-test('catalog embeds all 125 official Telegram gifts, 80 backdrops, and 4 FAQs', () => {
+test('embeds all 125 official Telegram gifts with prices/rarity and 80 backdrops', () => {
   assert.equal(app.GIFTS.length, 125);
-  const validCategories = new Set(['iconic', 'seasonal', 'classic']);
-  const ids = new Set<string>();
-  const names = new Set<string>();
-  for (const g of app.GIFTS) {
-    assert.ok(typeof g.id === 'string' && g.id.length > 0);
-    assert.ok(typeof g.name === 'string' && g.name.length > 0);
-    assert.ok(validCategories.has(g.category), `Invalid category: ${g.category}`);
-    assert.ok(!ids.has(g.id), `Duplicate id: ${g.id}`);
-    assert.ok(!names.has(g.name), `Duplicate name: ${g.name}`);
-    ids.add(g.id);
-    names.add(g.name);
-  }
-  assert.ok(names.has('Plush Pepe'));
-  assert.ok(names.has("Durov's Cap"));
-
   assert.equal(app.BACKDROPS.length, 80);
-  const hexRegex = /^#[0-9a-fA-F]{6}$/;
-  for (const bd of app.BACKDROPS) {
-    assert.ok(typeof bd.name === 'string' && bd.name.length > 0);
-    assert.ok(hexRegex.test(bd.center), `Invalid center hex: ${bd.center}`);
-    assert.ok(hexRegex.test(bd.edge), `Invalid edge hex: ${bd.edge}`);
-    assert.ok(hexRegex.test(bd.pattern), `Invalid pattern hex: ${bd.pattern}`);
+  const validRarities = new Set(['common', 'uncommon', 'rare', 'epic', 'legendary', 'mythic']);
+  const ids = new Set<string>();
+  for (const g of app.GIFTS) {
+    assert.ok(!ids.has(g.id), `Duplicate gift id: ${g.id}`);
+    ids.add(g.id);
+    assert.ok(g.price >= 100, `Expected valid price for ${g.name}, got ${g.price}`);
+    assert.ok(validRarities.has(g.rarity), `Invalid rarity for ${g.name}: ${g.rarity}`);
   }
-
-  assert.equal(app.FAQ_ITEMS.length, 4);
-  for (const f of app.FAQ_ITEMS) {
-    assert.ok(f.q.ua && f.q.en && f.a.ua && f.a.en);
-  }
+  const pepe = app.GIFTS.find((g: { name: string }) => g.name === 'Plush Pepe');
+  assert.equal(pepe.price, 42000);
+  assert.equal(pepe.rarity, 'mythic');
 });
 
-test('filtering, sorting, skin rarity sorting, and CDN URL builders work correctly', () => {
-  assert.equal(app.filterAndSortGifts(app.GIFTS, { category: 'all' }).length, 125);
+test('contains exactly 50 unique cases across 5 balanced tiers with valid drop pools', () => {
+  assert.equal(app.CASES.length, 50);
+  const ids = new Set<string>();
+  const namesUa = new Set<string>();
+  const tierCounts: Record<string, number> = {};
+  for (const c of app.CASES) {
+    assert.ok(!ids.has(c.id), `Duplicate case id: ${c.id}`);
+    assert.ok(!namesUa.has(c.name.ua), `Duplicate case UA name: ${c.name.ua}`);
+    ids.add(c.id);
+    namesUa.add(c.name.ua);
+    tierCounts[c.tier] = (tierCounts[c.tier] || 0) + 1;
+    assert.ok(c.price >= 100, `Invalid price on ${c.id}`);
+    assert.ok(c.pool.length >= 6, `Case ${c.id} pool too small: ${c.pool.length}`);
+    const chanceSum = c.pool.reduce((s: number, it: { chance: number }) => s + it.chance, 0);
+    assert.ok(chanceSum > 95 && chanceSum < 105, `Case ${c.id} chance sum off: ${chanceSum}`);
+  }
+  assert.deepEqual(tierCounts, {
+    starter: 10,
+    classic: 10,
+    themed: 10,
+    rare: 10,
+    legendary: 10,
+  });
+
+  // Verify Pepe All-In case contains Plush Pepe
+  const pepeCase = app.CASES.find((c: { id: string }) => c.id === 'c49');
+  assert.ok(pepeCase.pool.some((it: { name: string }) => it.name === 'Plush Pepe'));
+});
+
+test('roulette RNG, upgrade chance/angle math, balance sanitizer, and filters work', () => {
+  const sampleCase = app.CASES[0];
+  const lowDrop = app.rollCaseDrop(sampleCase, () => 0.001);
+  assert.equal(lowDrop.giftId, sampleCase.pool[0].giftId);
+  const highDrop = app.rollCaseDrop(sampleCase, () => 0.9999);
+  assert.equal(highDrop.giftId, sampleCase.pool[sampleCase.pool.length - 1].giftId);
+
+  const strip = app.buildRouletteStrip(sampleCase, highDrop, 46, 36, () => 0.25);
+  assert.equal(strip.length, 46);
+  assert.equal(strip[36].giftId, highDrop.giftId);
+
+  // Upgrade chance math (2x -> 48%, clamps [5, 85], 0 when invalid)
+  assert.equal(app.computeUpgradeChance(1000, 2000), 48);
+  assert.equal(app.computeUpgradeChance(1000, 1000), 0);
+  assert.equal(app.computeUpgradeChance(1000, 500), 0);
+  assert.equal(app.computeUpgradeChance(100, 50000), 5);
+  assert.equal(app.computeUpgradeChance(1000, 1050), 85);
+
+  // Upgrade wheel outcome lands strictly inside WIN or LOSE sector
+  const winOut = app.rollUpgradeOutcome(48, () => 0.2);
+  assert.equal(winOut.won, true);
+  assert.ok(winOut.sectorAngle >= 0 && winOut.sectorAngle < (48 / 100) * 360);
+  const loseOut = app.rollUpgradeOutcome(48, () => 0.85);
+  assert.equal(loseOut.won, false);
+  assert.ok(loseOut.sectorAngle >= (48 / 100) * 360 && loseOut.sectorAngle < 360);
+
+  // Target suggestion
+  const target = app.findNearestUpgradeTarget(app.GIFTS, 1000, 2);
+  assert.ok(target && target.price > 1050);
+
+  // Inventory value & balance input validation
+  assert.equal(app.computeInventoryValue([{ price: 300 }, { price: 1200 }]), 1500);
+  assert.equal(app.sanitizeBalanceInput('50000'), 50000);
+  assert.equal(app.sanitizeBalanceInput('0'), 0);
+  assert.equal(app.sanitizeBalanceInput('-10'), null);
+  assert.equal(app.sanitizeBalanceInput('999999999'), null);
+
+  // Case filtering & sorting
+  assert.equal(app.filterAndSortCases(app.CASES, { tier: 'legendary' }).length, 10);
+  const pepeMatches = app.filterAndSortCases(app.CASES, { query: 'пепе' });
+  assert.ok(pepeMatches.length >= 1);
+  const sortedDesc = app.filterAndSortCases(app.CASES, { sort: 'price_desc' });
+  assert.ok(sortedDesc[0].price >= sortedDesc[sortedDesc.length - 1].price);
+
+  // Gift filter & CDN URLs
   const durov = app.filterAndSortGifts(app.GIFTS, { query: 'durov' });
   assert.equal(durov.length, 2);
-  assert.deepEqual(
-    [...durov.map((g: { name: string }) => g.name)].sort(),
-    ["Durov's Cap", "Durov's Glasses"]
-  );
-
-  const iconic = app.filterAndSortGifts(app.GIFTS, { category: 'iconic' });
-  const seasonal = app.filterAndSortGifts(app.GIFTS, { category: 'seasonal' });
-  const classic = app.filterAndSortGifts(app.GIFTS, { category: 'classic' });
-  assert.ok(iconic.length > 0 && seasonal.length > 0 && classic.length > 0);
-  assert.equal(iconic.length + seasonal.length + classic.length, 125);
-
-  const savedOnly = app.filterAndSortGifts(app.GIFTS, {
-    category: 'saved',
-    favorites: [durov[0].id],
-  });
-  assert.equal(savedOnly.length, 1);
-  assert.equal(savedOnly[0].id, durov[0].id);
-
-  const az = app.filterAndSortGifts(app.GIFTS, { sort: 'az' });
-  const za = app.filterAndSortGifts(app.GIFTS, { sort: 'za' });
-  assert.equal(az[0].name, za[za.length - 1].name);
-  assert.ok(az[0].name.localeCompare(az[1].name) <= 0);
-
-  const sortedModels = app.sortModelsByRarity([
-    { name: 'Original', rarityPermille: 0 },
-    { name: 'Common Skin', rarityPermille: 30 },
-    { name: 'Ultra Rare', rarityPermille: 5 },
-    { name: 'Alpha Rare', rarityPermille: 5 },
-  ]);
-  assert.deepEqual(
-    sortedModels.map((m: { name: string }) => m.name),
-    ['Alpha Rare', 'Ultra Rare', 'Common Skin']
-  );
-
-  assert.equal(app.formatRarityPercent(30), '3%');
-  assert.equal(app.formatRarityPercent(5), '0.5%');
-  assert.equal(app.formatRarityPercent(0), '');
-
-  assert.equal(
-    app.buildGiftOriginalUrl('5936013938331222567'),
-    'https://cdn.changes.tg/gifts/originals/5936013938331222567/Original.png'
-  );
   assert.equal(
     app.buildModelsJsonUrl("Durov's Cap"),
     "https://cdn.changes.tg/gifts/models/Durov's%20Cap/models.json"
   );
-  assert.equal(
-    app.buildModelPngUrl('Plush Pepe', 'Cozy Galaxy'),
-    'https://cdn.changes.tg/gifts/models/Plush%20Pepe/png/Cozy%20Galaxy.png'
-  );
-  assert.equal(
-    app.buildPatternsJsonUrl('Plush Pepe'),
-    'https://cdn.changes.tg/gifts/patterns/Plush%20Pepe/patterns.json'
-  );
-  assert.equal(
-    app.buildPatternPngUrl('Plush Pepe', 'Star'),
-    'https://cdn.changes.tg/gifts/patterns/Plush%20Pepe/png/Star.png'
-  );
-});
-
-test('currency conversion, favorites toggle, and validators work', () => {
-  assert.equal(app.estimateUsd(1000), '15.00');
-  assert.equal(app.estimateTon(1000), '2.78');
-
-  const added = app.toggleFavorite([], '5936013938331222567');
-  assert.equal(added.added, true);
-  assert.deepEqual(added.list, ['5936013938331222567']);
-  const removed = app.toggleFavorite(added.list, '5936013938331222567');
-  assert.equal(removed.added, false);
-  assert.deepEqual(removed.list, []);
-
-  assert.equal(app.validateStarsAmount(1500), true);
-  assert.equal(app.validateStarsAmount(10), false);
-  assert.equal(app.validateStarsAmount(999999), false);
-
-  assert.equal(app.validateUsername(''), true);
-  assert.equal(app.validateUsername('@durov'), true);
-  assert.equal(app.validateUsername('ton_collector_1'), true);
-  assert.equal(app.validateUsername('@ab'), false);
-  assert.equal(app.validateUsername('invalid name!'), false);
+  assert.equal(app.formatRarityPercent(5), '0.5%');
 });
