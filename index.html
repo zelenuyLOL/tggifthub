@@ -3,15 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>TG Gifts Hub — Telegram Gifts, Stars &amp; Digital Collectibles</title>
+    <title>StarVault — Telegram Gifts, Roulette &amp; Skin Studio</title>
     <meta
       name="description"
-      content="Відправляйте, колекціонуйте та покращуйте рідкісні Telegram Gifts і Stars у цифрові колекційні активи на TON. Інтерактивна 3D-вітрина подарунків."
+      content="StarVault: колекціонуйте, крутіть кейси та покращуйте рідкісні Telegram Gifts і Stars із реальними скінами та 3D-сценою."
     />
-    <meta property="og:title" content="TG Gifts Hub — Telegram Gifts, Stars &amp; Collectibles" />
+    <meta property="og:title" content="StarVault — Telegram Gifts, Roulette &amp; Collectibles" />
     <meta
       property="og:description"
-      content="Discover, gift, and upgrade rare Telegram Gifts using Telegram Stars with transparent rarity mechanics and TON collectible upgrades."
+      content="StarVault: spin animated cases, collect real Telegram Gifts and skins, customize your balance, and try 2× upgrades."
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -48,10 +48,10 @@
 
     <style>
       :root {
-        --bg: #0b0f19;
-        --bg-elevated: rgba(16, 23, 40, 0.62);
-        --bg-glass-strong: rgba(13, 19, 34, 0.84);
-        --bg-glass-hover: rgba(24, 34, 58, 0.76);
+        --bg: #070b14;
+        --bg-elevated: rgba(11, 16, 30, 0.84);
+        --bg-glass-strong: rgba(10, 15, 28, 0.94);
+        --bg-glass-hover: rgba(19, 28, 49, 0.9);
         --border: rgba(255, 255, 255, 0.1);
         --border-strong: rgba(255, 255, 255, 0.18);
         --text: #f3f6fc;
@@ -118,10 +118,10 @@
         z-index: -3;
         pointer-events: none;
         background:
-          radial-gradient(60% 54% at 76% 36%, rgba(36, 161, 222, 0.22) 0%, rgba(11, 15, 25, 0) 68%),
-          radial-gradient(52% 48% at 14% 72%, rgba(138, 43, 226, 0.2) 0%, rgba(11, 15, 25, 0) 72%),
-          radial-gradient(40% 38% at 62% 84%, rgba(255, 184, 0, 0.1) 0%, rgba(11, 15, 25, 0) 68%),
-          var(--bg);
+          radial-gradient(62% 56% at 78% 24%, rgba(36, 161, 222, 0.14) 0%, rgba(7, 11, 20, 0) 68%),
+          radial-gradient(54% 50% at 14% 74%, rgba(138, 43, 226, 0.13) 0%, rgba(7, 11, 20, 0) 72%),
+          radial-gradient(42% 38% at 62% 86%, rgba(255, 184, 0, 0.06) 0%, rgba(7, 11, 20, 0) 68%),
+          linear-gradient(180deg, #080d18 0%, #070b14 50%, #050811 100%);
       }
 
       .bg-grid-vignette {
@@ -129,12 +129,11 @@
         inset: 0;
         z-index: -2;
         pointer-events: none;
-        background-image:
-          linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-        background-size: 64px 64px;
-        mask-image: radial-gradient(ellipse 84% 72% at 52% 28%, rgba(0, 0, 0, 0.55) 0%, transparent 78%);
-        -webkit-mask-image: radial-gradient(ellipse 84% 72% at 52% 28%, rgba(0, 0, 0, 0.55) 0%, transparent 78%);
+        background:
+          radial-gradient(ellipse 92% 82% at 50% 42%, rgba(7, 11, 20, 0.16) 0%, rgba(7, 11, 20, 0.72) 100%),
+          linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+        background-size: 100% 100%, 64px 64px, 64px 64px;
       }
 
       #bg-canvas {
@@ -143,6 +142,7 @@
         width: 100vw;
         height: 100vh;
         z-index: -1;
+        opacity: 0.42;
         pointer-events: none;
         display: block;
       }
@@ -699,7 +699,7 @@
         padding: 10px 14px 10px 40px;
         border-radius: 12px;
         border: 1px solid var(--border-strong);
-        background: rgba(14, 20, 36, 0.72);
+        background: rgba(10, 15, 28, 0.9);
         backdrop-filter: blur(16px);
         -webkit-backdrop-filter: blur(16px);
         color: var(--text);
@@ -720,15 +720,26 @@
 
       .sort-select {
         min-height: 44px;
-        padding: 8px 14px;
+        padding: 8px 36px 8px 14px;
         border-radius: 12px;
         border: 1px solid var(--border-strong);
-        background: rgba(14, 20, 36, 0.78);
-        color: var(--text);
+        background-color: rgba(10, 15, 28, 0.94);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 12px center;
+        appearance: none;
+        -webkit-appearance: none;
+        color: #f8fafc;
         font-family: var(--font-body);
         font-size: 0.88rem;
         font-weight: 600;
         cursor: pointer;
+        color-scheme: dark;
+      }
+
+      .sort-select option {
+        background-color: #0e1526;
+        color: #f8fafc;
       }
 
       .gifts-meta-row {
@@ -853,6 +864,7 @@
         background: #0d1424;
         display: grid;
         place-items: center;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.11), inset 0 20px 36px rgba(255, 255, 255, 0.06);
       }
 
       .gift-art svg {
@@ -2031,8 +2043,8 @@
       .hub-stats-card {
         padding: 18px 20px;
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 14px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px 18px;
       }
       .hub-stat-item {
         display: flex;
@@ -2051,7 +2063,7 @@
         color: var(--text-muted);
       }
 
-      /* Live Drops Ribbon */
+      /* Live Drops Ribbon + Online Counter */
       .live-drops-bar {
         margin: 4px 0 18px;
         padding: 9px 14px;
@@ -2060,18 +2072,54 @@
         gap: 14px;
         overflow: hidden;
       }
+      .live-drops-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        flex-shrink: 0;
+        padding-right: 12px;
+        border-right: 1px solid rgba(255,255,255,0.1);
+        min-width: 112px;
+      }
+      .online-indicator {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: #4ade80;
+        line-height: 1.2;
+      }
+      .online-text {
+        font-family: var(--font-body);
+        font-weight: 600;
+        font-size: 0.72rem;
+        color: var(--text-secondary);
+      }
+      .live-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #22c55e;
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+        animation: livePulse 2s ease-out infinite;
+        flex-shrink: 0;
+      }
+      @keyframes livePulse {
+        0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.65); }
+        70% { box-shadow: 0 0 0 7px rgba(34, 197, 94, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+      }
       .live-drops-label {
-        font-size: 0.78rem;
+        font-size: 0.76rem;
         font-weight: 700;
         color: var(--text-secondary);
         white-space: nowrap;
-        flex-shrink: 0;
-        padding-right: 10px;
-        border-right: 1px solid rgba(255,255,255,0.1);
       }
       .live-drops-track {
         display: flex;
-        gap: 10px;
+        gap: 9px;
         overflow-x: auto;
         scrollbar-width: none;
         flex: 1;
@@ -2079,22 +2127,53 @@
       }
       .live-drops-track::-webkit-scrollbar { display: none; }
       .drop-chip {
+        appearance: none;
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
         display: flex;
         align-items: center;
-        gap: 8px;
+        gap: 9px;
         padding: 5px 10px 5px 6px;
         border-radius: 10px;
         background: rgba(255,255,255,0.04);
         border: 1px solid rgba(255,255,255,0.08);
         border-bottom: 2px solid var(--tier-color, var(--tg-blue));
         flex-shrink: 0;
-        min-width: 146px;
+        min-width: 162px;
+        color: inherit;
+        transition: background 150ms var(--ease), transform 150ms var(--ease), border-color 150ms var(--ease);
       }
-      .drop-chip img {
-        width: 32px;
-        height: 32px;
-        object-fit: contain;
+      .drop-chip:hover {
+        background: rgba(255,255,255,0.09);
+        transform: translateY(-1px);
+        border-color: rgba(255,255,255,0.2);
+      }
+      .drop-chip.is-new {
+        animation: dropSlideIn 420ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .drop-chip.is-self {
+        border-color: rgba(255, 184, 0, 0.48);
+        background: rgba(255, 184, 0, 0.09);
+      }
+      @keyframes dropSlideIn {
+        from { opacity: 0; transform: translateX(-20px) scale(0.94); }
+        to { opacity: 1; transform: translateX(0) scale(1); }
+      }
+      .drop-chip-art {
+        width: 38px;
+        height: 38px;
+        border-radius: 8px;
+        display: grid;
+        place-items: center;
         flex-shrink: 0;
+        border: 1px solid rgba(255,255,255,0.14);
+        box-shadow: inset 0 8px 14px rgba(255,255,255,0.08);
+      }
+      .drop-chip-art img {
+        width: 31px;
+        height: 31px;
+        object-fit: contain;
       }
       .drop-chip-info {
         display: flex;
@@ -2102,18 +2181,30 @@
         line-height: 1.2;
         min-width: 0;
       }
+      .drop-chip-user {
+        font-size: 0.66rem;
+        font-weight: 700;
+        color: #7dd3fc;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 112px;
+      }
+      .drop-chip.is-self .drop-chip-user {
+        color: #ffe380;
+      }
       .drop-chip-name {
-        font-size: 0.76rem;
+        font-size: 0.74rem;
         font-weight: 700;
         color: #f1f5f9;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
-        max-width: 106px;
+        max-width: 112px;
       }
       .drop-chip-price {
         font-family: var(--font-mono);
-        font-size: 0.7rem;
+        font-size: 0.68rem;
         color: var(--star-gold);
       }
 
@@ -2151,24 +2242,41 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        border: 1px solid rgba(255,255,255,0.1);
+        border: 1px solid rgba(255,255,255,0.12);
+        box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06), inset 0 22px 38px rgba(255,255,255,0.08), inset 0 -18px 28px rgba(4,7,14,0.42);
+      }
+      .case-art-crest {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0.34;
+        mix-blend-mode: screen;
+      }
+      .case-art-crest svg {
+        width: 100%;
+        height: 100%;
       }
       .case-art-main {
         position: relative;
-        z-index: 2;
+        z-index: 3;
         width: 58%;
         height: 78%;
         object-fit: contain;
-        filter: drop-shadow(0 10px 18px rgba(0,0,0,0.5));
+        filter: drop-shadow(0 12px 20px rgba(0,0,0,0.55));
         transition: transform 240ms var(--ease);
       }
       .case-art-side {
         position: absolute;
-        width: 34%;
-        height: 52%;
+        z-index: 2;
+        width: 31%;
+        height: 48%;
         object-fit: contain;
-        opacity: 0.72;
-        filter: drop-shadow(0 6px 12px rgba(0,0,0,0.45));
+        opacity: 0.68;
+        filter: drop-shadow(0 6px 12px rgba(0,0,0,0.48));
         transition: transform 260ms var(--ease);
       }
       .case-art-side.left { left: 6%; bottom: 10%; transform: rotate(-11deg); }
@@ -2249,6 +2357,31 @@
       }
       .case-modal-title-group {
         display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .case-modal-thumb {
+        width: 60px;
+        height: 46px;
+        border-radius: 10px;
+        position: relative;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        flex-shrink: 0;
+        border: 1px solid rgba(255,255,255,0.18);
+        box-shadow: inset 0 12px 20px rgba(255,255,255,0.08);
+      }
+      .case-modal-thumb img {
+        position: relative;
+        z-index: 2;
+        width: 78%;
+        height: 82%;
+        object-fit: contain;
+        filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5));
+      }
+      .case-modal-title-text {
+        display: flex;
         flex-direction: column;
         gap: 4px;
       }
@@ -2319,44 +2452,70 @@
         will-change: transform;
       }
       .roulette-card {
-        width: 138px;
-        height: 158px;
+        width: 142px;
+        height: 168px;
         flex-shrink: 0;
         border-radius: 14px;
-        padding: 10px 8px;
+        padding: 8px 8px 9px;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: space-between;
-        border: 1px solid rgba(255,255,255,0.1);
+        border: 1px solid rgba(255,255,255,0.12);
         border-bottom: 3px solid var(--tier-color, #94a3b8);
         background: linear-gradient(180deg, rgba(19, 27, 46, 0.92), rgba(10, 14, 24, 0.96));
         position: relative;
         overflow: hidden;
       }
+      .roulette-skin-tag {
+        position: absolute;
+        top: 5px;
+        right: 6px;
+        font-family: var(--font-mono);
+        font-size: 0.62rem;
+        font-weight: 700;
+        color: rgba(255,255,255,0.92);
+        background: rgba(7, 10, 19, 0.65);
+        padding: 1px 5px;
+        border-radius: 5px;
+        z-index: 2;
+      }
       .roulette-card img {
         width: 82px;
         height: 82px;
         object-fit: contain;
-        filter: drop-shadow(0 8px 14px rgba(0,0,0,0.5));
+        filter: drop-shadow(0 8px 14px rgba(0,0,0,0.52));
+        margin-top: 4px;
       }
       .roulette-card-name {
-        font-size: 0.74rem;
+        font-size: 0.73rem;
         font-weight: 700;
         color: #f8fafc;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
         max-width: 100%;
+        line-height: 1.15;
+      }
+      .roulette-card-skin {
+        font-size: 0.64rem;
+        font-weight: 600;
+        color: rgba(241, 245, 249, 0.78);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+        line-height: 1.1;
       }
       .roulette-card-price {
         font-family: var(--font-mono);
-        font-size: 0.72rem;
-        color: var(--star-gold);
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: #ffe380;
       }
       .roulette-card.winner-glow {
         border-color: var(--star-gold);
-        box-shadow: 0 0 32px color-mix(in srgb, var(--tier-color, #ffb800) 55%, transparent);
+        box-shadow: 0 0 32px color-mix(in srgb, var(--tier-color, #ffb800) 60%, transparent);
         transform: scale(1.04);
       }
 
@@ -2374,7 +2533,7 @@
         animation: popIn 280ms var(--ease);
       }
       @keyframes popIn {
-        from { opacity: 0; transform: scale(0.95); }
+        from { opacity: 0.72; transform: scale(0.97); }
         to { opacity: 1; transform: scale(1); }
       }
       .win-reveal-art {
@@ -2383,6 +2542,7 @@
         display: grid;
         place-items: center;
         border: 1px solid rgba(255,255,255,0.16);
+        box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08), inset 0 22px 38px rgba(255,255,255,0.08);
       }
       .win-reveal-art img {
         width: 78%;
@@ -2396,11 +2556,41 @@
         margin: 4px 0 6px;
         color: #fff;
       }
+      .win-reveal-skin-line {
+        font-size: 0.84rem;
+        color: #bae6fd;
+        margin: 0 0 8px;
+        font-weight: 600;
+      }
       .win-reveal-meta {
         font-family: var(--font-mono);
         font-size: 0.9rem;
         color: #ffe380;
         margin-bottom: 14px;
+      }
+      .skin-bonus-tag {
+        display: inline-block;
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: #4ade80;
+        margin-left: 6px;
+      }
+      .inv-skin-line {
+        font-size: 0.72rem;
+        color: #93c5fd;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        margin: -4px 0 2px;
+      }
+      .picker-tile-skin {
+        font-size: 0.62rem;
+        color: #93c5fd;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
       }
       .profit-pos { color: #4ade80; }
       .profit-neg { color: #f87171; }
@@ -2411,13 +2601,81 @@
         align-items: center;
         justify-content: space-between;
         gap: 12px;
-        margin-bottom: 20px;
+        margin-bottom: 12px;
       }
       .case-controls-left {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         gap: 10px;
+      }
+      .auto-spin-panel {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px 14px;
+        padding: 11px 14px;
+        border-radius: 14px;
+        background: rgba(255,255,255,0.035);
+        border: 1px solid rgba(255,255,255,0.09);
+        margin-bottom: 16px;
+      }
+      .auto-spin-group {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+      .auto-count-btns {
+        display: inline-flex;
+        border: 1px solid rgba(255,255,255,0.12);
+        border-radius: 9px;
+        overflow: hidden;
+      }
+      .auto-count-btn {
+        appearance: none;
+        border: 0;
+        border-right: 1px solid rgba(255,255,255,0.08);
+        background: rgba(255,255,255,0.03);
+        color: var(--text-secondary);
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 700;
+        padding: 6px 10px;
+        cursor: pointer;
+        transition: background 140ms var(--ease), color 140ms var(--ease);
+      }
+      .auto-count-btn:last-child { border-right: 0; }
+      .auto-count-btn:hover { background: rgba(255,255,255,0.09); color: #fff; }
+      .auto-count-btn.active {
+        background: rgba(36, 161, 222, 0.25);
+        color: #7dd3fc;
+      }
+      .btn-danger-pulse {
+        background: linear-gradient(135deg, #ef4444, #dc2626);
+        color: #fff;
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55);
+        animation: stopPulse 1.6s ease-out infinite;
+      }
+      @keyframes stopPulse {
+        0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
+        70% { box-shadow: 0 0 0 9px rgba(239, 68, 68, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+      }
+      .auto-stats-strip {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px 18px;
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        color: var(--text-secondary);
+        padding: 7px 12px;
+        border-radius: 10px;
+        background: rgba(15, 23, 42, 0.7);
+        border: 1px solid rgba(255,255,255,0.07);
+        margin-bottom: 14px;
       }
       .case-contents-heading {
         font-size: 0.88rem;
@@ -2510,7 +2768,8 @@
         border-radius: 12px;
         display: grid;
         place-items: center;
-        border: 1px solid rgba(255,255,255,0.1);
+        border: 1px solid rgba(255,255,255,0.12);
+        box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06), inset 0 18px 32px rgba(255,255,255,0.07);
         overflow: hidden;
       }
       .inv-art img {
@@ -2601,6 +2860,7 @@
       .upgrade-slot-art.filled {
         border-style: solid;
         border-color: rgba(255,255,255,0.18);
+        box-shadow: inset 0 0 0 1px rgba(255,255,255,0.07), inset 0 22px 36px rgba(255,255,255,0.08);
       }
       .upgrade-slot-art img {
         width: 78%;
@@ -2866,13 +3126,17 @@
         .cases-grid, .inv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
         .upgrade-pickers-grid { grid-template-columns: 1fr; }
         .hub-hero { padding: 18px 0 14px; }
-        .hub-stats-card { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 14px; gap: 8px; }
+        .hub-stats-card { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 14px; gap: 10px 12px; }
         .hub-stat-num { font-size: 1.05rem; }
+        .live-drops-bar { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 12px; }
+        .live-drops-meta { flex-direction: row; align-items: center; justify-content: space-between; border-right: 0; border-bottom: 1px solid rgba(255,255,255,0.09); padding: 0 0 6px; min-width: 0; }
+        .auto-spin-panel { flex-direction: column; align-items: stretch; }
+        .auto-spin-group { justify-content: space-between; }
         .win-reveal-box { grid-template-columns: 1fr; text-align: center; }
         .win-reveal-art { width: 130px; margin: 0 auto; }
-        .roulette-stage { height: 170px; }
-        .roulette-card { width: 116px; height: 138px; }
-        .roulette-card img { width: 66px; height: 66px; }
+        .roulette-stage { height: 182px; }
+        .roulette-card { width: 118px; height: 148px; }
+        .roulette-card img { width: 64px; height: 64px; }
         .balance-btn { font-size: 0.78rem; padding: 5px 8px; gap: 5px; }
         .case-art-main { width: 62%; height: 82%; }
         .case-card { padding: 10px; gap: 8px; }
@@ -2901,7 +3165,7 @@
     <!-- Sticky Glassmorphism Navigation (3 clean zones) -->
     <header class="navbar" id="navbar">
       <div class="container nav-inner">
-        <a href="#top" class="brand" id="brand-home-link" aria-label="TG Gifts Hub Home">
+        <a href="#top" class="brand" id="brand-home-link" aria-label="StarVault Home">
           <span class="brand-mark" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
               <path d="M12 2.5L14.8 8.3L21.2 9.2L16.6 13.7L17.7 20L12 17L6.3 20L7.4 13.7L2.8 9.2L9.2 8.3L12 2.5Z" fill="url(#brand-star-grad)" />
@@ -2914,7 +3178,7 @@
               </defs>
             </svg>
           </span>
-          <span>TG Gifts Hub</span>
+          <span>StarVault</span>
         </a>
 
         <nav aria-label="Primary navigation">
@@ -2977,7 +3241,7 @@
             <div class="hub-hero-grid">
               <div>
                 <p class="section-eyebrow" data-i18n="hero.eyebrow">Telegram Gifts · Рулетка кейсів та Апгрейд 2×</p>
-                <h1 class="hub-hero-title" id="cases-main-heading" data-i18n="hero.title">50 кейсів із реальними Telegram Gifts</h1>
+                <h1 class="hub-hero-title" id="cases-main-heading" data-i18n="hero.title">StarVault — Світ Telegram Gifts</h1>
                 <p class="hub-hero-sub" data-i18n="hero.subtitle">
                   Крутіть рулетку з анімаціями та звуком, збирайте колекцію в інвентарі, продавайте й купуйте подарунки, налаштовуйте власний баланс і ризикуйте в апгрейді 2×.
                 </p>
@@ -2997,6 +3261,10 @@
                   <span class="hub-stat-label" data-i18n="hero.stat2">TG подарунків</span>
                 </div>
                 <div class="hub-stat-item">
+                  <span class="hub-stat-num" id="hero-skins-count">1,236</span>
+                  <span class="hub-stat-label" data-i18n="hero.stat4">Реальних скінів</span>
+                </div>
+                <div class="hub-stat-item">
                   <span class="hub-stat-num" id="hero-opened-count">0</span>
                   <span class="hub-stat-label" data-i18n="hero.stat3">Відкрито кейсів</span>
                 </div>
@@ -3005,13 +3273,20 @@
           </div>
 
           <div class="glass-card live-drops-bar" aria-label="Recent drops">
-            <span class="live-drops-label" data-i18n="drops.label">Останні дропи</span>
+            <div class="live-drops-meta">
+              <div class="online-indicator" data-testid="online-indicator">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span id="online-count-val" data-testid="online-count-val">1,342</span>
+                <span class="online-text" data-i18n="drops.online">онлайн</span>
+              </div>
+              <span class="live-drops-label" data-i18n="drops.label">Останні дропи</span>
+            </div>
             <div class="live-drops-track" id="live-drops-track" data-testid="live-drops-track"></div>
           </div>
 
           <div class="section-header" style="margin-bottom: 18px;">
             <div>
-              <h2 class="section-title" style="font-size: clamp(1.4rem, 2.4vw, 2rem); margin:0;" data-i18n="cases.heading">Усі 50 кейсів</h2>
+              <h2 class="section-title" style="font-size: clamp(1.4rem, 2.4vw, 2rem); margin:0;" data-i18n="cases.heading">Колекція кейсів</h2>
             </div>
             <div class="filter-bar" id="case-tier-filters" role="group" aria-label="Filter cases by tier"></div>
           </div>
@@ -3211,7 +3486,7 @@
                   <path d="M12 2.5L14.8 8.3L21.2 9.2L16.6 13.7L17.7 20L12 17L6.3 20L7.4 13.7L2.8 9.2L9.2 8.3L12 2.5Z" fill="#FFB800" />
                 </svg>
               </span>
-              <span>TG Gifts Hub</span>
+              <span>StarVault</span>
             </a>
             <p class="footer-copy" data-i18n="footer.copy">
               Ігровий симулятор кейсів, інвентаря та апгрейдів з реальними зображеннями Telegram Gifts і студією скінів.
@@ -3228,7 +3503,7 @@
           </div>
         </div>
         <div class="footer-bottom">
-          <span data-i18n="footer.copyright">© 2026 TG Gifts Hub. Симулятор на віртуальні Stars.</span>
+          <span data-i18n="footer.copyright">© 2026 StarVault. Симулятор на віртуальні Stars.</span>
           <span data-i18n="footer.disclaimer">Відмова від відповідальності: сайт є розважальним симулятором і не афілійований із Telegram Messenger Inc. Зображення: cdn.changes.tg.</span>
         </div>
       </div>
@@ -3328,7 +3603,7 @@
 
         const I18N = {
           ua: {
-            'meta.title': 'TG Gifts Hub — 50 кейсів, рулетка, інвентар та апгрейд 2×',
+            'meta.title': 'StarVault — Кейси Telegram Gifts, рулетка, інвентар та апгрейд 2×',
             'nav.cases': 'Кейси',
             'nav.inventory': 'Інвентар',
             'nav.upgrade': 'Апгрейд 2×',
@@ -3338,7 +3613,7 @@
             'nav.balanceAria': 'Керувати балансом Stars',
             'nav.soundAria': 'Увімкнути або вимкнути звук',
             'hero.eyebrow': 'Telegram Gifts · Рулетка кейсів та Апгрейд 2×',
-            'hero.title': '50 кейсів із реальними Telegram Gifts',
+            'hero.title': 'StarVault — Світ Telegram Gifts',
             'hero.subtitle': 'Крутіть рулетку з анімаціями та звуком, збирайте колекцію в інвентарі, продавайте й купуйте подарунки, налаштовуйте власний баланс і ризикуйте в апгрейді 2×.',
             'hero.ctaCases': 'Відкрити кейс дня',
             'hero.ctaUpgrade': 'Апгрейд 2×',
@@ -3346,19 +3621,22 @@
             'hero.stat1': 'Унікальних кейсів',
             'hero.stat2': 'TG подарунків',
             'hero.stat3': 'Відкрито кейсів',
+            'hero.stat4': 'Реальних скінів',
             'drops.label': 'Останні дропи',
-            'cases.heading': 'Усі 50 кейсів',
+            'drops.online': 'онлайн',
+            'drops.you': 'Ви',
+            'cases.heading': 'Колекція кейсів',
             'cases.searchPh': 'Пошук...',
             'cases.searchAria': 'Пошук кейсів',
             'cases.sortAria': 'Сортування кейсів',
             'cases.sort.priceAsc': 'За ціною (↑)',
             'cases.sort.priceDesc': 'За ціною (↓)',
             'cases.sort.name': 'За назвою (A–Z)',
-            'cases.count': 'Показано {shown} із {total} кейсів',
+            'cases.count': 'Показано {shown} із {total}',
             'cases.balanceHint': 'Ваш баланс: {bal} ⭐',
             'cases.open': 'Відкрити',
             'cases.empty': 'Кейсів не знайдено.',
-            'tier.all': 'Усі (50)',
+            'tier.all': 'Усі',
             'tier.starter': 'Стартові',
             'tier.classic': 'Класичні',
             'tier.themed': 'Тематичні',
@@ -3367,10 +3645,18 @@
             'caseModal.spin': 'Крутити за {price} ⭐',
             'caseModal.spinning': 'Крутимо…',
             'caseModal.fastMode': 'Швидко',
+            'caseModal.autoBtn': 'Авто-крутка',
+            'caseModal.autoStop': 'Стоп ({done}/{target})',
+            'caseModal.autoStopInf': 'Стоп ({done})',
+            'caseModal.autoSell': 'Авто-продаж',
+            'caseModal.autoCountLabel': 'Спінів:',
+            'caseModal.autoDoneToast': 'Авто-крутку завершено: {count} спінів ({delta} ⭐)',
+            'caseModal.autoStats': 'Спінів: {done} · Витрачено: {spent} ⭐ · Випало: {earned} ⭐ · {delta}',
+            'caseModal.skinLine': 'Скін: {model} ({rarity}) · Фон: {backdrop}',
             'caseModal.keep': 'Забрати в інвентар',
             'caseModal.sellNow': 'Продати за {price} ⭐',
             'caseModal.again': 'Крутити ще',
-            'caseModal.contentsTitle': 'Що всередині ({count} предметів)',
+            'caseModal.contentsTitle': 'Що всередині ({count} подарунків · рандомні скіни)',
             'caseModal.wonLabel': 'Вітаємо з дропом!',
             'caseModal.noFunds': 'Недостатньо Stars — поповніть баланс.',
             'caseModal.topUpBtn': 'Поповнити',
@@ -3389,7 +3675,7 @@
             'inv.sort.priceDesc': 'Найдорожчі',
             'inv.sort.priceAsc': 'Найдешевші',
             'inv.emptyTitle': 'Інвентар поки порожній',
-            'inv.emptyDesc': 'Відкрийте один із 50 кейсів або купіть подарунок напряму в магазині.',
+            'inv.emptyDesc': 'Відкрийте кейс у колекції StarVault або купіть подарунок напряму в магазині.',
             'inv.emptyBtnCases': 'Перейти до кейсів',
             'inv.emptyBtnMarket': 'Перейти до магазину',
             'inv.btnUpgrade': 'Апгрейд',
@@ -3426,6 +3712,7 @@
             'gifts.filter.iconic': 'Культові',
             'gifts.filter.seasonal': 'Святкові',
             'gifts.filter.classic': 'Класичні',
+            'gifts.filter.skins': 'Колекційні скіни',
             'gifts.filter.saved': 'Збережені',
             'gifts.favCount': 'Збережено: {count}',
             'gifts.loadMore': 'Показати ще {count}',
@@ -3485,11 +3772,11 @@
             'toast.savedRemoved': '«{name}» прибрано зі збережених.',
             'toast.linkCopied': 'Посилання на «{name}» скопійовано.',
             'footer.copy': 'Ігровий симулятор кейсів, інвентаря та апгрейдів з реальними зображеннями Telegram Gifts і студією скінів.',
-            'footer.copyright': '© 2026 TG Gifts Hub. Симулятор на віртуальні Stars.',
+            'footer.copyright': '© 2026 StarVault. Симулятор на віртуальні Stars.',
             'footer.disclaimer': 'Відмова від відповідальності: сайт є розважальним симулятором і не афілійований із Telegram Messenger Inc. Зображення: cdn.changes.tg.',
           },
           en: {
-            'meta.title': 'TG Gifts Hub — 50 Cases, Roulette, Inventory & 2× Upgrade',
+            'meta.title': 'StarVault — Telegram Gifts Cases, Roulette, Inventory & 2× Upgrade',
             'nav.cases': 'Cases',
             'nav.inventory': 'Inventory',
             'nav.upgrade': 'Upgrade 2×',
@@ -3499,7 +3786,7 @@
             'nav.balanceAria': 'Manage Stars balance',
             'nav.soundAria': 'Toggle sound effects',
             'hero.eyebrow': 'Telegram Gifts · Case Roulette & 2× Upgrade',
-            'hero.title': '50 Cases with Real Telegram Gifts',
+            'hero.title': 'StarVault — World of Telegram Gifts',
             'hero.subtitle': 'Spin the animated roulette with sound FX, build your gift inventory, buy & sell any gift, customize your own balance, and risk it all on 2× upgrades.',
             'hero.ctaCases': 'Open Featured Case',
             'hero.ctaUpgrade': 'Upgrade 2×',
@@ -3507,19 +3794,22 @@
             'hero.stat1': 'Unique Cases',
             'hero.stat2': 'TG Gifts',
             'hero.stat3': 'Cases Opened',
-            'drops.label': 'Recent Drops',
-            'cases.heading': 'All 50 Cases',
+            'hero.stat4': 'Real Skins',
+            'drops.label': 'Live Drops',
+            'drops.online': 'online',
+            'drops.you': 'You',
+            'cases.heading': 'Case Collection',
             'cases.searchPh': 'Search...',
             'cases.searchAria': 'Search cases',
             'cases.sortAria': 'Sort cases',
             'cases.sort.priceAsc': 'Price (Low–High)',
             'cases.sort.priceDesc': 'Price (High–Low)',
             'cases.sort.name': 'Name (A–Z)',
-            'cases.count': 'Showing {shown} of {total} cases',
+            'cases.count': 'Showing {shown} of {total}',
             'cases.balanceHint': 'Balance: {bal} ⭐',
             'cases.open': 'Open',
             'cases.empty': 'No cases matched your search.',
-            'tier.all': 'All (50)',
+            'tier.all': 'All',
             'tier.starter': 'Starter',
             'tier.classic': 'Classic',
             'tier.themed': 'Themed',
@@ -3528,10 +3818,18 @@
             'caseModal.spin': 'Spin for {price} ⭐',
             'caseModal.spinning': 'Spinning…',
             'caseModal.fastMode': 'Fast',
+            'caseModal.autoBtn': 'Auto-Spin',
+            'caseModal.autoStop': 'Stop ({done}/{target})',
+            'caseModal.autoStopInf': 'Stop ({done})',
+            'caseModal.autoSell': 'Auto-sell',
+            'caseModal.autoCountLabel': 'Spins:',
+            'caseModal.autoDoneToast': 'Auto-spin finished: {count} spins ({delta} ⭐)',
+            'caseModal.autoStats': 'Spins: {done} · Spent: {spent} ⭐ · Dropped: {earned} ⭐ · {delta}',
+            'caseModal.skinLine': 'Skin: {model} ({rarity}) · Backdrop: {backdrop}',
             'caseModal.keep': 'Keep in Inventory',
             'caseModal.sellNow': 'Sell for {price} ⭐',
             'caseModal.again': 'Spin Again',
-            'caseModal.contentsTitle': 'Inside this case ({count} items)',
+            'caseModal.contentsTitle': 'Inside this case ({count} gifts · random skins)',
             'caseModal.wonLabel': 'You unboxed!',
             'caseModal.noFunds': 'Not enough Stars — top up your balance.',
             'caseModal.topUpBtn': 'Top Up',
@@ -3550,7 +3848,7 @@
             'inv.sort.priceDesc': 'Highest Value',
             'inv.sort.priceAsc': 'Lowest Value',
             'inv.emptyTitle': 'Your inventory is empty',
-            'inv.emptyDesc': 'Open one of the 50 cases or buy any Telegram gift directly from the market.',
+            'inv.emptyDesc': 'Open a case in StarVault or buy any Telegram gift directly from the market.',
             'inv.emptyBtnCases': 'Browse Cases',
             'inv.emptyBtnMarket': 'Open Market',
             'inv.btnUpgrade': 'Upgrade',
@@ -3587,6 +3885,7 @@
             'gifts.filter.iconic': 'Iconic',
             'gifts.filter.seasonal': 'Seasonal',
             'gifts.filter.classic': 'Classic',
+            'gifts.filter.skins': 'Collectible Skins',
             'gifts.filter.saved': 'Saved',
             'gifts.favCount': 'Saved: {count}',
             'gifts.loadMore': 'Show {count} more',
@@ -3646,7 +3945,7 @@
             'toast.savedRemoved': '"{name}" removed from saved.',
             'toast.linkCopied': 'Share link for "{name}" copied.',
             'footer.copy': 'Interactive case opening, inventory, and upgrade simulator featuring real Telegram Gifts artwork and Skin Studio.',
-            'footer.copyright': '© 2026 TG Gifts Hub. Virtual Stars simulator.',
+            'footer.copyright': '© 2026 StarVault. Virtual Stars simulator.',
             'footer.disclaimer': 'Disclaimer: entertainment simulator not officially affiliated with Telegram Messenger Inc. Artwork: cdn.changes.tg.',
           },
         };
@@ -3814,10 +4113,10 @@
             }
           };
 
-          pickFrom(lows, sorted.slice(0, 20), 4, idx * 5).forEach((g, i) => pushUnique(g, 24 - i * 3));
-          pickFrom(mids, sorted.slice(20, 70), 3, idx * 7).forEach((g, i) => pushUnique(g, 11 - i * 2));
-          pickFrom(highs, sorted.slice(70), 2, idx * 3).forEach((g, i) => pushUnique(g, 3.2 - i * 1.1));
-          const jpPool = jackpots.length ? jackpots : sorted.slice(-10);
+          pickFrom(lows, sorted.slice(0, 24), 5, idx * 5).forEach((g, i) => pushUnique(g, Math.max(8, 24 - i * 3)));
+          pickFrom(mids, sorted.slice(20, 75), 4, idx * 7).forEach((g, i) => pushUnique(g, Math.max(4, 11 - i * 2)));
+          pickFrom(highs, sorted.slice(68), 3, idx * 3).forEach((g, i) => pushUnique(g, Math.max(1.2, 3.6 - i * 0.9)));
+          const jpPool = jackpots.length ? jackpots : sorted.slice(-12);
           // Signature chase drops on top legendary cases
           if (caseDef.id === 'c49') {
             pushUnique(allGifts.find((g) => g.name === 'Plush Pepe'), 1.8);
@@ -3862,6 +4161,16 @@
           pool: buildCasePool(d, idx, GIFTS),
         }));
 
+        // Real Official Telegram Model Skins Dictionary (125 gifts, 1,236 curated real skins from cdn.changes.tg)
+        const GIFT_SKINS = {"5857140566201991735":[["The Gentleman",10],["Spectral Smoke",3],["Psychonaut",5],["Blue Ghoul",30],["Ashtray",10],["Saturn V",3],["Foundry",20],["Short Fuse",3],["Pink Plume",5],["Secret Santa",20]],"5936013938331222567":[["Red Menace",30],["Yellow Hug",30],["Steel Frog",10],["Toading...",10],["Birmingham",20],["Pepemint",30],["Princess",20],["Cozy Galaxy",10],["Magnate",10],["Pepe La Rana",20]],"5915521180483191380":[["Frosted Brew",20],["Sunrise",20],["Dipper",20],["Apple Slice",20],["Pink Pop",20],["Night Ivy",20],["Bluebird",20],["Voltage",15],["Aurora",20],["Patriot",20]],"5832279504491381684":[["Imposter",1],["Dominant",6],["Squid Guard",9],["Titan Slayer",7],["Road Devil",8],["Samurai Onna",12],["To The Moon",16],["Bruce Lee",10],["Yin Yang",15],["Black Diamond",15]],"5868455043362980631":[["Heartwood",20],["Casino Bugs",15],["Lunar Grail",15],["Gem Shards",15],["White Wolf",10],["Saturn",15],["Hell Rise",20],["Royal Flush",25],["Nightclub",25],["Synthwave",15]],"5837059369300132790":[["Salem",10],["Caramel",10],["Garfield",5],["Instacat",35],["Vice Kitty",10],["Fern",5],["Chili Whisk",10],["Cookie",10],["Niko",25],["Vapurr",40]],"5933671725160989227":[["Soap Bubble",15],["Pink Cupid",10],["Impeached",5],["Yin Yang",10],["Malachite",15],["Xmas Lights",5],["Caramel Red",2],["999 Karat",10],["Honey Gold",15],["Juicy Orange",15]],"5895328365971244193":[["Gladiator",25],["Son of Ares",20],["Watermelon",20],["Centurion",25],["Galea Alba",20],["Desert Camo",30],["Neon Legion",15],["Aphrodite",25],["Black Thorn",20],["Unicorn",15]],"5933629604416717361":[["Labradorite",23],["Citrine",24],["Moonlit",24],["Elven Might",8],["Emerald",24],["Nectarite",13],["Aquamarine",24],["Red Ruby",24],["Sunstone",24],["Gramite",20]],"5936085638515261992":[["Platinum",40],["Blue Gold",30],["Emerald",20],["Star Platinum",15],["Candy Cane",20],["Hearts",20],["Ice Queen",10],["Ring of Power",10],["Good Boy",10],["Tony Stark",10]],"5843762284240831056":[["Shocking Pink",20],["Chaos Emerald",20],["Color Drain",30],["Solarium",30],["Noir Manga",15],["Prismatic",10],["Solar Flare",20],["Limestone",30],["Honey Gold",30],["Star Forge",30]],"5913517067138499193":[["Madmoiselle",15],["Venom Mist",10],["Sunny Doodle",20],["Twilight Bliss",30],["Serene Mist",30],["Flame Kiss",3],["Silver Essence",5],["Noir",15],["LoveSpritz",10],["Misty Smoke",5]],"5868503709637411929":[["Graffiti",5],["Bubble Burst",5],["Doodle",5],["Citrus Shift",15],["Sunrise",15],["Ocean Agate",5],["Pure Love",5],["Diamond",5],["Cold Fusion",5],["Princess Cut",15]],"6014591077976114307":[["Funky Homie",25],["Afro Disco",15],["Shower Cap",25],["Bollywood",20],["Purple Hoodie",25],["Barks Lightyear",25],["Cold Topaz",20],["Doberman",10],["Plastic Beach",10],["Iconic Dude",30]],"5936043693864651359":[["Royal Purple",30],["Full Tint",25],["Day-Date",25],["Zenith",25],["El Dorado",20],["Iced Out",15],["Salvador",15],["Patrician",25],["Cherry Time",15],["Patriot",20]],"5870720080265871962":[["X-Ray",25],["Rose Thorn",35],["Skyline",35],["Neon Tube",25],["Pug Royale",20],["Rainbow Pills",20],["Red Fang",35],["Ultramarine",35],["Market Rally",15],["Mantis",30]],"6050827940390765935":[["Gold",170],["Silver",330],["Bronze",500]],"6046499901846586791":[["Gold",167],["Silver",333],["Bronze",500]],"5846192273657692751":[["Polka Dead",15],["Neon Green",40],["Deadly Sweet",30],["Chromatic",30],["Cactus",15],["Smiley",5],["Happy End",15],["Starman",5],["Tangerine",40],["Bubblegum",20]],"5868659926187901653":[["Boulevard",10],["Secret Toys",5],["Tressage",20],["Cortado",20],["Black Ascot",20],["Matte Mint",20],["Contour",10],["Crypto Byte",5],["Grizzly",15],["Instabag",5]],"5879737836550226478":[["Boulevard",5],["Nightmare",5],["Makeup",5],["Laser Scan",20],["Cold Feet",5],["Silver Screen",5],["Skeleton",10],["Welder",15],["Cobalt",5],["Leopard",5]],"5933531623327795414":[["Mystic Aura",30],["Persian Dawn",35],["White Sprite",30],["Sweet Desire",10],["Sunshine",30],["Copper Pot",30],["Meowgical",20],["Enigma",30],["Lime Art",30],["Herbal Wind",10]],"5841336413697606412":[["Death Wish",30],["Fuschia",30],["Rainbow",20],["Wednesday",5],["Refreshing",30],["Disco",5],["Vitamin C",20],["Cartoon",20],["Inkwell",20],["Skullberry",10]],"5983471780763796287":[["The Grinch",20],["Zesty",15],["Sweet Cane",2],["Panda Puff",15],["Night Sky",15],["Let It Go",2],["Sleepy Claus",15],["Blueberry Mint",15],["80s TV",15],["Minted Rose",20]],"5846226946928673709":[["Mad Magenta",30],["Moonlight",15],["Starsurge",20],["Wicked Melon",25],["Dimensional",25],["Unicorn Blood",15],["Pink Poultice",30],["Gold Medal",10],["Saltwater",25],["Dark Side",25]],"5845776576658015084":[["Lily Pond",40],["Toadberry",40],["Melon",30],["Frogtart",30],["Melty Butter",5],["Boingo",15],["Cranberry",40],["Ms. Toad",15],["Count Croakula",5],["Prince Ribbit",15]],"5882260270843168924":[["Gold Topuria",5],["Gold UFC Octagon",10],["Classic Red",40],["I. Topuria",40],["Keychain Red",20],["UFC BMF",15],["Classic Blue",40],["Ult Fighting",5],["Keychain Blue",20],["Dumbbell",30]],"5782984811920491178":[["Blue Caramel",12],["Confetti",15],["Happy Meows",5],["Wicked",12],["Old Cartoon",10],["Final Boss",2],["Anniversary",8],["Broadway",6],["Jelly Bubble",8],["Winter Noon",15]],"5839094187366024301":[["Tradition",29],["Magic Carpet",29],["Jade Black",5],["Modesty",3],["The Eagle",2],["Champion Belt",2],["Summer",20],["Highland Bard",20],["Madridista",10],["Chokha",29]],"5834651202612102354":[["Thug Life",5],["Face Shield",10],["Candy Baron",15],["The Seeker",15],["Disguise",20],["Synthwave",20],["Chrome Punk",20],["Cyberpunk",25],["Butterfly",30],["Aliens",30]],"5841689550203650524":[["Sour Bite",25],["Glamour",25],["Femme Fatale",25],["Pop Art",15],["Glossy Hot",25],["Frostbite",15],["Vegan Snake",25],["Acid Witch",15],["Golden Girl",20],["Lizard",20]],"6014675319464657779":[["Green DeVille",20],["Helicopter",15],["Malibu",30],["Mothership",15],["Speedboat",30],["War Rig",15],["Doggyland Bus",15],["Bass Drop",30],["Alpine Gold",20],["DeVille 1968",30]],"5870661333703197240":[["Spectrum",35],["Hamster Wheel",18],["Moon Dust",12],["Runewood",21],["Frostband",35],["Lime Factory",35],["Leopard",35],["Thunder Bolt",12],["Fireball",12],["Goldsmith",4]],"5859442703032386168":[["Helios",50],["Pink Quartz",40],["Jet Black",30],["Malibu Pink",40],["Eternal Life",2],["Molten Core",1],["Snake Ruby",40],["Event Horizon",5],["Paper Topaz",3],["Arc Reactor",12]],"5872744075014177223":[["TG Couple",5],["Inferno",10],["Fairy Tale",15],["Oceanus",15],["Jingle",15],["Immortal",15],["Zeus",20],["Narcissus",25],["Creepy Clown",30],["Fortune Cookie",30]],"5882125812596999035":[["Jade Bloom",25],["Purple Bloom",25],["Ink Blaze",19],["Moonstone",22],["3D Glow",19],["Aurora Veil",22],["Phantom Glow",22],["Bronze Sparkle",19],["Gilded Petal",25],["Fallout",25]],"5167939598143193218":[["Noctivis",15],["Marigold",15],["Meadowlyn",15],["Goldensia",8],["Lemon Queen",12],["Savanna",7],["Fire Bloom",4],["Lunaris",15],["Yellow Poppy",8],["Hawaii",15]],"6012435906336654262":[["The King",30],["Royalty",25],["Triple Shot",20],["California",10],["Smoke Dogg",25],["Infinity Stoned",5],["Cabbage Roll",25],["Vinyl Vibes",25],["Mushizzle",25],["Charmed Roll",10]],"5913351908466098791":[["Warm Pixel",5],["Crimson Dusk",10],["Golden Filament",15],["Sacred Love",15],["Viridian Fire",15],["Starlight",20],["Verdant Gold",20],["Ivory Veil",25],["Silver Chalice",25],["Mystic Purple",30]],"5956308547863052791":[["Deadline",7],["Hellfire",12],["Dynasty",15],["Akhal-Teke",20],["Brick Steed",21],["Astral Strider",15],["Urban Rebel",15],["Nightbreaker",15],["Lightning Star",15],["Stained Glass",15]],"5895518353849582541":[["Frankenstein",30],["Werewolf",25],["Knockout",30],["Poor Yorick",30],["Gymhotep",15],["T800",30],["Paladin",20],["Liberator",20],["Body Builder",25],["Snake Charmer",30]],"5775966332847654507":[["Dark Knight",1],["Plague Doctor",2],["Sapphire Kiss",5],["Twisted Jester",9],["Lucky Rabbit",7],["Brick Face",11],["Mad Package",12],["Cyber Knight",16],["Frontman",15],["Sun God",15]],"5999298447486747746":[["Marilyn",5],["Astronaut",10],["King of Rock",10],["Moonwalker",10],["Pumpkin",15],["Ford",15],["Deputy",20],["Treant",20],["Pitcher",25],["Diamond",30]],"5825801628657124140":[["Halloween Brew",8],["Witchy",30],["Rusty",26],["Pikabrew",3],["Malibu",8],["Golden Glow",13],["Inky",8],["Citrus",25],["Amethyst",26],["Full Moon",25]],"5999116401002939514":[["Zombie Rider",5],["Gilded Heron",15],["Pelican",35],["Necromancer",20],["Garnet Koel",25],["Prehistoric",20],["Noble Puffin",35],["Dragon",15],["Fiscal Hawk",5],["Golden Falcon",15]],"6028283532500009446":[["Van Gogh",18],["Columbus",23],["Fallout",23],["Industrial",23],["Telegram",12],["Wizard Boy",23],["Pavel Durov",23],["Big Brother",18],["First Flight",18],["Jelly Year",5]],"6005659564635063386":[["Cat House",7],["Teddy Bear",25],["Thinking Foot",5],["Trickster",30],["Toasted",5],["Christmas",25],["Knockdown",30],["Top Prize",7],["Wonderland",30],["Money Safe",7]],"5837063436634161765":[["Colorless",25],["Finish Line",20],["Yellowtail",25],["Hextech",25],["Sub-Zero",15],["Tokyo Torch",25],["Emergency",15],["Visionary",15],["Bunny Broom",20],["Color Shift",25]],"6014697240977737490":[["Dogg",20],["Organic Height",20],["DeVille",15],["Doggfather",15],["Legal Crime",20],["Still D.R.E.",20],["Green Slime",30],["Gin and Juice",10],["Big Fan",20],["Groupie Luv",25]],"5773668482394620318":[["Eggmoji",15],["Ice Cream",15],["Early Bird",5],["Brick Wall",25],["Gzhel",25],["Eggsecutive",20],["Dogel Mogel",10],["Ladybird",20],["Little Doge",5],["Creeper",20]],"5915733223018594841":[["Сarambola",15],["Eclipse",14],["Spotlight",4],["Cucumber",11],["Play Button",11],["Scarlet Joy",14],["Flicker",14],["Sea Glass",14],["Greench",14],["Playlist",11]],"5783075783622787539":[["Choco Dream",15],["Sweet Bite",15],["Midsummer",10],["Luigi Cake",5],["Best Wishes",5],["Jellycious",5],["Sweet  Lilac",5],["French Yogurt",15],["Lil Princess",15],["Cream Dream",15]],"6003373314888696650":[["Silver Frost",26],["Pink Mango",26],["Weasley",6],["Final Offer",26],["Argento",20],["Bronzy",26],["Discount",10],["Short Circuit",10],["Goldium",10],["Sticky Sweet",20]],"5868561433997870501":[["Obsidian",30],["Starlight",25],["Pink Glass",30],["Comics",20],["Jewels",15],["Ice Glass",5],["Blood Gem",30],["Cheetah",25],["Emerald",25],["Antique",5]],"6003735372041814769":[["Kiwi Box",19],["Mango Blast",49],["Fish Basket",6],["Apple Mousse",50],["Matcha",32],["Emo Drip",9],["Flaming B-52",14],["Citrus",37],["Fire Chariot",14],["Lavender Tea",34]],"6012607142387778152":[["Platinum Drip",30],["Lollipops",30],["Choco Doggs",30],["Gin & Jewels",5],["Leopard",10],["Crook To Cook",25],["Walk Of Fame",20],["Serious Dude",25],["Gin and Juice",30],["Darkness",10]],"5935936766358847989":[["Mr. Souffle",4],["Grandma’s Pie",8],["Lu Crystal",4],["Valentine",9],["Green Tea",8],["Blueberry",14],["Brave Tiger",8],["Classic",20],["Lollipop",8],["Electric",4]],"5830340739074097859":[["Nice Try",30],["Lifesaver",30],["Racing Champ",30],["Crystal Trophy",30],["Crown Jewel",25],["Master Gamer",5],["Good Boy",10],["King Troll",2],["Veteran",30],["Inventor",30]],"5915502858152706668":[["Sticky Red",5],["Indigo Fruit",5],["Barbie",5],["Dr. Jelly",15],["Auburn",5],["Ninjell",15],["Zombie",15],["Spooky",20],["Artificial",5],["Orchid",5]],"5983484377902875708":[["Pink Molasses",12],["Toblerone",12],["Headless",3],["Lil Ginger",9],["Adam",6],["Template",15],["Moon Dust",16],["Pistachio",17],["Cardamom",16],["Ginger Geek",7]],"5868348541058942091":[["Juliet",25],["Ice Queen",5],["Astral Guide",5],["Gothic Cola",10],["White Ink",15],["Pickle Rick",5],["Hearts",10],["Rusty Water",25],["No Signal",5],["Milkshake",20]],"5980789805615678057":[["Alpine Fern",13],["Currant",13],["Star Power",8],["Polaris",4],["Mocha",13],["Tartan Flake",8],["Astronaut",4],["Candy Cane",8],["Daydream",13],["Cute Bunnies",8]],"5913442287462908725":[["Greenwein",13],["Cool Water",13],["Turquoise",13],["Green Glitter",8],["South Pacific",13],["Golden Glow",13],["Kalamansi",13],["Brass Monkey",13],["Hot Cold",13],["Scuba Dive",8]],"5773725897517433693":[["Sushi Neko",25],["Marmot",25],["Meme God",1],["Beer Festival",15],["Wonderland",10],["Pudel Lux",10],["Strong Doge",15],["Monkey Boss",25],["Bull Market",25],["Chihuahua",30]],"5981132629905245483":[["Baobab",15],["Orange Tale",30],["Sea Whisper",30],["Mango Lodge",30],["Green Villa",30],["Bronze Temple",15],["Spring",15],["Pink Dreams",30],["Bikini Bottom",15],["Cherry Duck",5]],"5981026247860290310":[["Poké Bell",15],["Bronze",40],["Fireball",15],["Purple Gold",40],["Dark Orb",10],["Pistachio",25],["Iron Mint",20],["Truffle",40],["Beehive",10],["Moon Ride",15]],"5841391256135008713":[["Silver",20],["Abyss Heart",26],["Phantom",26],["Toxic Love",20],["Grey Ember",26],["Silver Luxe",20],["Patched Up",26],["Blood Stains",26],["Blue Whisper",26],["Stardust",6]],"5915550639663874519":[["Midnight Rose",30],["Gray Smoke",30],["Arabian Night",30],["Vibrant Trio",20],["Nectarine",30],["Pure Lavender",5],["Silverstone",10],["Coral Reef",30],["Serenity",30],["Cyberpunk",5]],"5836780359634649414":[["Emo Curse",20],["Shrek",10],["Bubbles",10],["Mocha Man",25],["Birthday Cake",10],["Vengeance",35],["En Passant",20],["Jellousy",5],["Pink Needle",15],["Malachite",35]],"6003643167683903930":[["Inverted",13],["Neon Pink",14],["Sailor Moon",9],["Violet Rave",13],["Blueshift",13],["Dryad Wand",4],["Tutti Frutti",13],["Birthday",9],["Carapace",9],["Tri-Nitro",4]],"5841632504448025405":[["Ha-Harvest",30],["Red Demon",20],["Mummy Troll",10],["Daredevil",20],["Oh-Laa-Laa",5],["Solaris",20],["Laugh Potion",10],["Squashbuckler",20],["Let It Snow",30],["Watermelon",30]],"6028426950047957932":[["Blizzard",15],["Tropicool",8],["Diamondback",5],["Hissium",13],["Spring Burst",13],["Copperhead",15],["Red Cheddar",8],["Red Amethyst",5],["Cherry Glitch",13],["Arctic Viper",10]],"5868595669182186720":[["Infinity",20],["Blue Suede",30],["Knitting Kit",20],["Sakura",20],["Snow White",30],["First Aid",20],["Polka Dots",25],["Silver Blue",30],["Kitten",10],["Snow Queen",15]],"6001473264306619020":[["Fire and Ice",4],["Woodland",12],["Jeweler",8],["Fish Bowl",5],["Purple Horns",8],["Pale Moss",12],["White Gold",13],["Krampus",15],["Cash Machine",15],["Red Lotus",15]],"5983259145522906006":[["Chocolate",20],["Honey Dew",20],["Sunny Bunny",20],["Festivity",20],["Fluffy",5],["Butterfly",9],["Lemon Cake",20],["Black Kitty",3],["Evergreen",20],["Spirit",20]],"5782988952268964995":[["June",5],["Heartbreak",6],["Going Green",13],["Balloon Face",2],["Monday",5],["Newsprint",10],["Sunshine",13],["Aphrodite",15],["Frog Day",15],["Cyberpunk",15]],"5882129648002794519":[["Survivalist",5],["Neuralyzer",10],["Nesting Doll",10],["Big Iron",15],["Dragon Dynasty",15],["Aether",20],["Lotus Lines",20],["Berserker",20],["Unbreakable",20],["Mesh Maker",25]],"5821384757304362229":[["Bat Swarm",5],["Hex Taxi",10],["Color Spray",15],["Holiday",5],["Sorting Cat",5],["Ember Touch",15],["Lemon Aid",15],["Aeromancy",15],["Confetti",5],["Black Magic",5]],"6001538689543439169":[["Chilled",15],["Meadow",15],["The Circle",10],["Diamond",5],["Soap Opera",10],["Cupid’s Arrow",5],["Strawberry-1",5],["Dark Rainbow",15],["For You",10],["Winterfell",15]],"5821205665758053411":[["Carnation",15],["Citrus Burst",15],["Purple Wave",15],["Rose Tea",10],["Cult Candle",10],["Supernova",15],["Thick Honey",15],["Unicorn",15],["Blue Beam",15],["Baphomet",10]],"5882252952218894938":[["Purple Ribbon",20],["Rawberry",15],["Manga",20],["Canis Major",10],["Lemon Lime",15],["Eiffel 95",20],["Strobe",10],["Sweet Star",20],["Tuxedo",15],["Magenta",20]],"6003456431095808759":[["Bronze Tower",30],["Stained Glass",20],["Secret Bloom",10],["Mystic Tide",30],["Starry Eve",15],["Moon Gem",20],["Constellation",30],["Dark Night",10],["Silver Gold",25],["Silver Charm",25]],"5999277561060787166":[["Satis-fire",1],["Molotov",5],["Terraria",5],["Pixel Art",10],["Sea Horse",15],["Carousel",20],["Bull Run",30],["Lego",30],["Royal Goblet",30],["Paper Lantern",30]],"6005797617768858105":[["Retro Player",20],["Molten Core",20],["Delicate Wash",25],["Grass Block",15],["Sardines",20],["Escher’s Cube",15],["Fifth Element",10],["Fight Club",15],["Buzzy Bee",20],["Cherry Ruby",10]],"5895544372761461960":[["Squid Tie",25],["Classic",50],["Eggplants",35],["Cherries",35],["Tortuga",15],["Vampire",15],["Mistletoe",25],["Despicable",20],["Spider Sense",20],["Red Rose",40]],"5960747083030856414":[["Ice Cream",20],["Kelly Green",5],["Red Tartan",30],["Vinyl Record",20],["Nebula",30],["Pinwheel",20],["Top Student",30],["Balloon",20],["Stained Glass",20],["Golden Ale",20]],"6003767644426076664":[["Little Mouse",10],["Retro Disco",10],["Shine On!",10],["Translucent",15],["Morgenstern",5],["Gold Mine",5],["Kindergarten",30],["Electric Sock",10],["Pink Ink",15],["Overdose",5]],"5902339509239940491":[["Illuminati",30],["Violetta",30],["Tribal Skull",10],["Black Metal",20],["Silver Spoon",10],["Poison Apple",15],["Bloodsucker",30],["Event Horizon",20],["Royal Heir",30],["Crystal Sky",25]],"5825480571261813595":[["Bloodshot",30],["Dragonborn",30],["Hypnosis",15],["Cirrus",30],["Succubus",30],["Eye Bone",15],["Silver Glass",15],["Golden Gleam",10],["Event Horizon",5],["Baltic Amber",30]],"5895603153683874485":[["Goldfinger",10],["Monsters",15],["SquareSocks",15],["Puppet Master",5],["Barry Allen",20],["Intellect",30],["Ballerina",20],["Drumsticks",30],["Adventure",20],["Sporty",25]],"5900177027566142759":[["Strawberry",30],["Utya Pop",10],["Pharaoh",10],["Whisker",25],["Emperor",10],["Banana",30],["Kraken",5],["Cryo Pepe",1],["Plastic Pop",25],["Precious",30]],"5825895989088617224":[["Summer Bliss",13],["Expired",13],["Lemon Drop",9],["Treat Time",9],["Frozen",8],["Umbrella Corp",13],["Webby",8],["White Bloom",9],["Budding",13],["Tamagotchi",5]],"5998981470310368313":[["Silver Moon",30],["Pearl Rose",20],["Shiny Sparks",15],["Amethyst",30],["Carved Gold",20],["Liquid Gold",30],["Starlit Silver",15],["Glass Rainbow",25],["Frosted Green",15],["Sapphires",25]],"6005564615793050414":[["Shrimp",30],["Squid Wok",20],["Kraken",5],["Octopus",15],["Cable Mess",15],["Sausage Duo",25],["First Date",30],["Gold Chain",20],["Anti-Gravity",15],["Golden Fleece",5]],"6006064678835323371":[["Blobfish",25],["Kinky Stinky",1],["Poocano",15],["Winnie Poo",15],["Poopy Dragon",10],["Kawaii",5],["Golgothan",2],["Censored",30],["Love Pootion",30],["Alien",30]],"6005880141270483700":[["Grayscale",25],["Little Sister",20],["Genie",20],["Fool King",25],["Retro Cartoon",20],["Busy Mom",15],["Golden Monkey",5],["Early Adopter",30],["Patchwork",30],["Alarm Ape",25]],"5870972044522291836":[["Switch",15],["Matrix",15],["Purrfect Key",10],["Jackpot",20],["Blockchain",15],["Euro",20],["Doomsday",15],["Underwood",20],["Astrobot",15],["Swimming Pool",25]],"5897581235231785485":[["Low Battery",30],["Police Droid",30],["Hyperdrive",30],["Toy Blade",30],["Bifrost",30],["Lava Lash",10],["Absinthe",10],["Duelist",30],["Phantom",10],["Enforcer",15]],"5886756255493523118":[["Proton Pack",5],["Travel Duck",10],["Void Beast",10],["Ruby Heart",15],["Bank Vault",20],["Davy Jones",25],["Master Angler",25],["Striker",25],["Burger Bag",30],["Street Art",30]],"5963238670868677492":[["Lucky Duck",30],["Ammunition",5],["Fishing Net",20],["Snowballs",20],["Porridge",30],["Tortilla Chips",15],["Kitsune",10],["Hercules",10],["Viking Loot",10],["Sauron",5]],"5933937398953018107":[["Catwalk",30],["Gold Rush",10],["Hot Bot",30],["Music Player",30],["Valentine",10],["Air Purrifier",30],["Cyber Prism",20],["Air Force One",5],["Beholder",5],["Flamethrower",25]],"5870862540036113469":[["Pure Gold",5],["Cinema Night",20],["Honey Bear",30],["Frankenstein",15],["Prize Cake",30],["Antarctica",20],["Ginger",25],["Furry Dogarin",15],["Ladypug",30],["Watermelon",30]],"5933590374185435592":[["Motley Fool",15],["Gingle Frost",13],["Sparkler",8],["Blue Jaguar",8],["Harley Quinn",13],["Inverse",13],["Marshmallow",15],["Whimsy Bells",13],["Court Jester",15],["Сourt Jester",5]],"5170594532177215681":[["Mandarin",12],["Bitter Lemon",12],["Red Grape",12],["Old Liqueur",12],["Dark Delight",12],["Sweetheart",5],["Red Shift",10],["Blueberry Pie",12],["Pumpkin Latte",12],["Rainbow Dash",12]],"5871002671934079382":[["Berries",30],["Chompy",15],["Cabbage",20],["Moonlight",20],["Maple Leaves",30],["Sunflowers",30],["Cotton",30],["Snowrose",15],["Frida Planter",30],["Donuts",30]],"5832497899283415733":[["Duke",5],["Obsidian",10],["Great Dragon",10],["Oracle",15],["French Riviera",20],["Planet Express",20],["Starboard",20],["Magma Missile",25],["Canine Cool",30],["Hoverboard",30]],"6023917088358269866":[["Rainbow",20],["Banana",2],["Beer Mamba",7],["Dalmatian",20],["Fast Food",7],["Sunflower",3],["Spooky",2],["Poopsicle",15],["Sour Bites",50],["Albino",40]],"5870947077877400011":[["Pixie Dust",20],["Jasmine",25],["Diva",10],["Rebel",20],["Teardrops",25],["Coquette",25],["Serpent",20],["Good Fairy",20],["Cinderella",10],["Crypto Queen",5]],"6023679164349940429":[["Cotton Candy",30],["Birthday",6],["Love Nest",10],["Choco Surprise",15],["Pink Bloom",30],["Love Naga",2],["Snake Wok",2],["Raspberry",30],["Bronze Award",4],["Shine Bright",8]],"5933737850477478635":[["Forester",20],["Viva Italia",20],["Hollywood",30],["Rich Lilac",30],["Shawarma",10],["Lavender",30],["Zen Garden",20],["Aubergines",5],["Rock Band",30],["Duck Spa",15]],"5821261908354794038":[["Acidic",20],["Tiger’s Eye",10],["Mirage",10],["Cherry Drop",20],["Scaly Cap",10],["Dalmatin",15],["Evil Eye",5],["Limelight",20],["Cloudy",20],["Merry Cap",20]],"5832644211639321671":[["Luxury Yacht",5],["Gzhel",10],["Skibidi",15],["Homer",15],["Water Tank",15],["Leonardo",20],["Duck Boss",25],["Giant Panda",25],["Private Jet",30],["Golden Cobra",30]],"5856973938650776169":[["Yellow Line",20],["Gentle Soul",20],["Coldwave",15],["School Disco",5],["Barbie Rock",20],["Winter",5],["Matrix",10],["Candyland",5],["DJ Neon",10],["Inverted",20]],"5839038009193792264":[["Secret Sprout",20],["Peony",30],["Calavera",10],["Nightshade",30],["Pink Caprice",30],["Vector",20],["Daisy",30],["Dark Carnival",15],["Sunset",20],["Gothic",30]],"5935877878062253519":[["Starry Night",15],["Chocolate",30],["Gemstones",20],["Honey Cake",30],["Overlook",10],["Imperial",5],["Sugar Bricks",25],["Mermaid",25],["Glacier",30],["Rock Band",20]],"6042113507581755979":[["Jet Bike",25],["Baby Carrot",20],["Clever Bird",20],["Lollipop",30],["Space Veggie",10],["Vintage Toy",30],["To The Moon",5],["Doomsday",20],["Checkered",25],["Laika",20]],"5936017773737018241":[["Skies Above",13],["Marakuja",13],["Hipster",13],["Anemone",10],["Sunflower",13],["Hot Pink",13],["Death Note",13],["Starry Night",10],["Inferno",5],["Ink Splatter",5]],"5933793770951673155":[["Grey Shark",15],["Ladybug",15],["Lightspeed",20],["Lime Juice",27],["Copper Alloy",27],["Lagoon",25],["Silver Surfer",27],["Queen Bee",10],["Astronaut",10],["Savage",10]],"6023752243218481939":[["Peach",20],["Citrus Ice",20],["Lush Stripe",11],["Lime Chip",11],["Stone Kitty",5],["Bondi Blue",11],["Dipsy",10],["Strawberry",11],["R2D2",3],["Mecha Fight",3]],"5870784783948186838":[["Pop Art",30],["Marshmallow",30],["Cherry Punch",17],["Tomatoes",17],["Repair Kit",15],["Kittens",7],["Chocolate",33],["Cotton Candy",30],["Coffee Beans",25],["Arcade",15]],"5886387158889005864":[["Death Note",1],["Kamasutra",5],["Monster Book",10],["Metro",15],["Hitchhiker",15],["Lord of Flies",20],["Burn Book",20],["Secret Files",25],["Divine Comedy",25],["Paleontology",35]],"5868220813026526561":[["Coral Reef",22],["Diamond",5],["Cowboy",15],["Panda Cow",15],["Citrus",20],["Pink Doodle",20],["Wizard",15],["Blue Dandy",22],["Tiger",10],["Tricolor",13]],"5897593557492957738":[["Celestial",10],["Elegance",15],["Lucifer",3],["Tree Stump",5],["Limoncello",20],["Bloodline",30],["Steampunk",10],["Antiquity",10],["Submarine",10],["Alabaster",30]],"5933543975653737112":[["Circus",10],["Biohazard",20],["Sponge Duck",25],["Fast Charge",10],["Wasteland",25],["High Five",30],["Gummy Bears",15],["Demoman",15],["Toncoin",10],["Starfish",10]],"5898012527257715797":[["Tralashark",5],["Frappuccino",10],["Raspberry",15],["Crystal",15],["Star Buddy",20],["Vanilla",20],["Vintage Bunny",20],["Iceman",25],["Pumpkin Spice",30],["Birthday",30]]};
+
+        const SIM_USERNAMES = [
+          '@maks_ua', '@alex***', '@kira.ton', '@den_77', '@sofia***', '@vlad.tg',
+          '@dima_04', '@kate***', '@ivan.ton', '@oleh_x', '@nazar***', '@tanya.s',
+          '@artem_k', '@misha***', '@polina.g', '@yura_99', '@anna.ton', '@sasha***',
+          '@roma_v', '@liza_m', '@bogdan***', '@vika.tg', '@taras_7', '@olena***',
+        ];
+
         // ==================== PURE TESTABLE HELPER FUNCTIONS ====================
         function formatNumber(num) {
           return Math.round(Number(num) || 0).toLocaleString('en-US');
@@ -3903,6 +4212,305 @@
           return TG_CDN + '/patterns/' + encodeURIComponent(giftName) + '/png/' + encodeURIComponent(patternName) + '.png';
         }
 
+        function computeSkinMultiplier(rarityPermille) {
+          const r = Number(rarityPermille) || 0;
+          if (r <= 0) return 1;
+          if (r <= 5) return 1.5;
+          if (r <= 10) return 1.3;
+          if (r <= 20) return 1.15;
+          return 1;
+        }
+
+        function computeSkinnedPrice(basePrice, rarityPermille) {
+          const base = Number(basePrice) || 100;
+          const mult = computeSkinMultiplier(rarityPermille);
+          return Math.max(100, Math.round((base * mult) / 10) * 10);
+        }
+
+        function buildItemImageUrl(item) {
+          if (item && item.model && item.model !== 'Original') {
+            return buildModelPngUrl(item.name, item.model);
+          }
+          return buildGiftOriginalUrl(item.giftId || item.id);
+        }
+
+        function parseHexRgb(hex) {
+          const clean = String(hex || '#24a1de').replace('#', '').trim();
+          const full = clean.length === 3
+            ? clean.split('').map((c) => c + c).join('')
+            : clean.padEnd(6, '0').slice(0, 6);
+          return [
+            parseInt(full.slice(0, 2), 16) || 0,
+            parseInt(full.slice(2, 4), 16) || 0,
+            parseInt(full.slice(4, 6), 16) || 0,
+          ];
+        }
+
+        function rgbToHex(r, g, b) {
+          const clamp = (n) => Math.max(0, Math.min(255, Math.round(n)));
+          return '#' + [clamp(r), clamp(g), clamp(b)].map((v) => v.toString(16).padStart(2, '0')).join('');
+        }
+
+        function hexLuminance(hex) {
+          const [r, g, b] = parseHexRgb(hex);
+          return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+        }
+
+        function liftHexColor(hex, minLum, targetTint) {
+          const lum = hexLuminance(hex);
+          if (lum >= minLum) return hex;
+          const [r, g, b] = parseHexRgb(hex);
+          const [tr, tg, tb] = parseHexRgb(targetTint || '#3b82f6');
+          const mix = Math.min(0.68, (minLum - lum) * 1.45);
+          return rgbToHex(
+            r * (1 - mix) + tr * mix + 22 * mix,
+            g * (1 - mix) + tg * mix + 26 * mix,
+            b * (1 - mix) + tb * mix + 38 * mix
+          );
+        }
+
+        function buildBackdropStyle(bdIdx, variant, tintHex) {
+          const list = Array.isArray(BACKDROPS) && BACKDROPS.length ? BACKDROPS : [{ name: 'Sapphire', center: '#58a3c8', edge: '#5379c2', pattern: '#0d45b6' }];
+          const bd = list[Math.abs(Math.floor(Number(bdIdx) || 0)) % list.length] || list[0];
+          const center = liftHexColor(bd.center, 0.34, tintHex || '#38bdf8');
+          const edge = liftHexColor(bd.edge, 0.2, tintHex || '#4338ca');
+          const pat = liftHexColor(bd.pattern || bd.edge, 0.16, tintHex || '#7c3aed');
+          if (variant === 'swatch') {
+            return 'radial-gradient(circle at 38% 30%, ' + center + ' 0%, ' + edge + ' 66%, ' + pat + ' 100%)';
+          }
+          if (variant === 'chip') {
+            return 'radial-gradient(circle at 50% 34%, ' + center + 'dd 0%, ' + edge + 'cc 68%, #101729 100%)';
+          }
+          if (variant === 'roulette') {
+            return 'radial-gradient(circle at 50% 30%, ' + center + '78 0%, ' + edge + '36 56%, rgba(10,15,28,0.96) 94%)';
+          }
+          if (variant === 'studio') {
+            return 'radial-gradient(circle at 50% 36%, ' + center + ' 0%, ' + edge + ' 62%, ' + pat + ' 100%)';
+          }
+          if (variant === 'case') {
+            return 'radial-gradient(ellipse 92% 86% at 50% 38%, ' + center + 'd8 0%, ' + edge + 'b8 54%, ' + pat + '88 84%, #0f172a 100%)';
+          }
+          return 'radial-gradient(circle at 50% 36%, ' + center + 'c8 0%, ' + edge + '96 60%, #0f172a 100%)';
+        }
+
+        function getCaseCrestSvg(crestIdx, color) {
+          const stroke = color || '#ffffff';
+          const i = Math.abs(Math.floor(Number(crestIdx) || 0)) % 6;
+          if (i === 0) {
+            return '<svg viewBox="0 0 240 165" fill="none" aria-hidden="true">' +
+              '<circle cx="120" cy="82" r="56" stroke="' + stroke + '" stroke-width="1.2" stroke-dasharray="5 6"/>' +
+              '<circle cx="120" cy="82" r="38" stroke="' + stroke + '" stroke-width="1" opacity="0.7"/>' +
+              '<path d="M120 8L120 26M120 138L120 156M32 82L54 82M186 82L208 82M62 28L76 42M164 122L178 136M178 28L164 42M76 122L62 136" stroke="' + stroke + '" stroke-width="1.4" stroke-linecap="round"/>' +
+            '</svg>';
+          }
+          if (i === 1) {
+            return '<svg viewBox="0 0 240 165" fill="none" aria-hidden="true">' +
+              '<ellipse cx="120" cy="82" rx="88" ry="30" transform="rotate(-18 120 82)" stroke="' + stroke + '" stroke-width="1.3"/>' +
+              '<ellipse cx="120" cy="82" rx="88" ry="30" transform="rotate(18 120 82)" stroke="' + stroke + '" stroke-width="1" opacity="0.65"/>' +
+              '<circle cx="48" cy="54" r="3" fill="' + stroke + '"/>' +
+              '<circle cx="192" cy="112" r="2.5" fill="' + stroke + '"/>' +
+            '</svg>';
+          }
+          if (i === 2) {
+            return '<svg viewBox="0 0 240 165" fill="none" aria-hidden="true">' +
+              '<polygon points="120,12 184,82 120,152 56,82" stroke="' + stroke + '" stroke-width="1.4"/>' +
+              '<polygon points="120,28 164,82 120,136 76,82" stroke="' + stroke + '" stroke-width="1" opacity="0.6"/>' +
+              '<line x1="20" y1="82" x2="220" y2="82" stroke="' + stroke + '" stroke-width="0.9" stroke-dasharray="4 6" opacity="0.5"/>' +
+            '</svg>';
+          }
+          if (i === 3) {
+            return '<svg viewBox="0 0 240 165" fill="none" aria-hidden="true">' +
+              '<polygon points="120,14 176,46 176,118 120,150 64,118 64,46" stroke="' + stroke + '" stroke-width="1.4"/>' +
+              '<polygon points="120,32 158,54 158,110 120,132 82,110 82,54" stroke="' + stroke + '" stroke-width="1" opacity="0.62"/>' +
+              '<path d="M120 14L120 32M176 46L158 54M176 118L158 110M120 150L120 132M64 118L82 110M64 46L82 54" stroke="' + stroke + '" stroke-width="0.9" opacity="0.5"/>' +
+            '</svg>';
+          }
+          if (i === 4) {
+            return '<svg viewBox="0 0 240 165" fill="none" aria-hidden="true">' +
+              '<path d="M24 140L96 18M68 158L152 8M124 158L204 18M174 148L232 48" stroke="' + stroke + '" stroke-width="1.1" opacity="0.55"/>' +
+              '<circle cx="120" cy="82" r="46" stroke="' + stroke + '" stroke-width="1.2"/>' +
+            '</svg>';
+          }
+          return '<svg viewBox="0 0 240 165" fill="none" aria-hidden="true">' +
+            '<path d="M40 112L86 44L138 96L182 36L212 86" stroke="' + stroke + '" stroke-width="1.1" opacity="0.55"/>' +
+            '<circle cx="40" cy="112" r="3" fill="' + stroke + '"/>' +
+            '<circle cx="86" cy="44" r="3.5" fill="' + stroke + '"/>' +
+            '<circle cx="138" cy="96" r="3" fill="' + stroke + '"/>' +
+            '<circle cx="182" cy="36" r="3.5" fill="' + stroke + '"/>' +
+            '<circle cx="212" cy="86" r="2.8" fill="' + stroke + '"/>' +
+          '</svg>';
+        }
+
+        const CASE_HERO_PREFERENCES = {
+          c01: 'Lol Pop',
+          c02: 'Hanging Star',
+          c03: 'B-Day Candle',
+          c04: 'Cookie Heart',
+          c05: 'Ice Cream',
+          c06: 'Holiday Drink',
+          c07: 'Berry Box',
+          c08: 'Pretty Posy',
+          c09: 'Clover Pin',
+          c10: 'Input Key',
+          c11: 'Desk Calendar',
+          c12: 'Timeless Book',
+          c13: 'Toy Bear',
+          c14: 'Light Sword',
+          c15: 'Vintage Cigar',
+          c16: 'Record Player',
+          c17: 'Moon Pendant',
+          c18: 'Crystal Ball',
+          c19: 'Hypno Lollipop',
+          c20: 'Fine Pen',
+          c21: 'Snow Globe',
+          c22: 'Santa Hat',
+          c23: 'Heart Locket',
+          c24: 'Witch Hat',
+          c25: 'Sakura Flower',
+          c26: 'Pool Float',
+          c27: 'Scared Cat',
+          c28: 'Tama Gadget',
+          c29: 'Electric Skull',
+          c30: 'Stellar Rocket',
+          c31: 'Victory Medal',
+          c32: 'Myth Mask',
+          c33: 'Signet Ring',
+          c34: 'Kissed Frog',
+          c35: 'Magic Potion',
+          c36: 'Genie Lamp',
+          c37: 'Swiss Watch',
+          c38: 'Perfume Bottle',
+          c39: 'Snoop Dogg',
+          c40: 'Diamond Ring',
+          c41: 'Mini Oscar',
+          c42: 'Heroic Helmet',
+          c43: 'Astral Shard',
+          c44: "Durov's Cap",
+          c45: 'Precious Peach',
+          c46: 'Resistance Dog',
+          c47: 'Ion Gem',
+          c48: 'Hex Pot',
+          c49: 'Plush Pepe',
+          c50: 'Algorithm Cup',
+        };
+
+        function assignUniqueCaseArtworks(casesList, giftsList, skinsMap, backdropsList) {
+          const byName = new Map(giftsList.map((g) => [g.name, g]));
+          const byId = new Map(giftsList.map((g) => [g.id, g]));
+          const usedHeroIds = new Set();
+          const usedBackdrops = new Set();
+          const bdCount = backdropsList.length || 80;
+
+          casesList.forEach((c, idx) => {
+            const prefName = CASE_HERO_PREFERENCES[c.id];
+            let heroGift = prefName ? byName.get(prefName) : null;
+            if (!heroGift || usedHeroIds.has(heroGift.id)) {
+              heroGift = c.pool.map((p) => byId.get(p.giftId)).find((g) => g && !usedHeroIds.has(g.id))
+                || giftsList.find((g) => !usedHeroIds.has(g.id))
+                || giftsList[idx % giftsList.length];
+            }
+            usedHeroIds.add(heroGift.id);
+
+            const skins = skinsMap[heroGift.id] || [];
+            const chosenSkin = skins.length ? skins[(idx * 3 + 1) % skins.length] : null;
+            const heroModel = chosenSkin ? chosenSkin[0] : 'Original';
+            const heroUrl = chosenSkin ? buildModelPngUrl(heroGift.name, heroModel) : buildGiftOriginalUrl(heroGift.id);
+            const fallbackUrl = buildGiftOriginalUrl(heroGift.id);
+
+            // Guarantee 50 distinct official Telegram backdrops across all 50 cases
+            let bdIdx = Math.abs(Number(c.backdropIdx) || 0) % bdCount;
+            if (usedBackdrops.has(bdIdx)) {
+              for (let step = 1; step <= bdCount; step++) {
+                const cand = (bdIdx + step * 7) % bdCount;
+                if (!usedBackdrops.has(cand)) {
+                  bdIdx = cand;
+                  break;
+                }
+              }
+            }
+            usedBackdrops.add(bdIdx);
+            c.backdropIdx = bdIdx;
+
+            const companions = c.pool.filter((p) => p.giftId !== heroGift.id);
+            const leftIdx = companions.length ? (idx * 2 + 1) % companions.length : 0;
+            const rightIdx = companions.length > 1
+              ? (leftIdx + 1 + (idx % Math.max(1, companions.length - 1))) % companions.length
+              : leftIdx;
+            const leftGift = companions[leftIdx] || c.pool[0];
+            const rightGift = companions[rightIdx] || c.pool[c.pool.length - 1];
+
+            c.artwork = {
+              heroGiftId: heroGift.id,
+              heroName: heroGift.name,
+              heroModel,
+              heroUrl,
+              fallbackUrl,
+              leftUrl: buildGiftOriginalUrl(leftGift.giftId),
+              rightUrl: buildGiftOriginalUrl(rightGift.giftId),
+              backdropIdx: bdIdx,
+              crestIdx: idx % 6,
+            };
+          });
+        }
+
+        assignUniqueCaseArtworks(CASES, GIFTS, GIFT_SKINS, BACKDROPS);
+
+        function pickRandomSkinForGift(giftId, rng) {
+          const rFn = typeof rng === 'function' ? rng : Math.random;
+          const skins = GIFT_SKINS[giftId];
+          const bdIdx = Math.floor(rFn() * BACKDROPS.length);
+          if (!Array.isArray(skins) || !skins.length) {
+            return { model: 'Original', modelRarity: 0, backdropIdx: bdIdx, skinMult: 1 };
+          }
+          const picked = skins[Math.floor(rFn() * skins.length) % skins.length];
+          const model = picked[0];
+          const modelRarity = Number(picked[1]) || 15;
+          return {
+            model,
+            modelRarity,
+            backdropIdx: bdIdx,
+            skinMult: computeSkinMultiplier(modelRarity),
+          };
+        }
+
+        function buildFeaturedSkinEditions(gifts, skinsMap) {
+          const editions = [];
+          gifts.forEach((g) => {
+            const list = skinsMap[g.id];
+            if (!Array.isArray(list) || !list.length) return;
+            // Pick up to 2 distinct skins per gift (rarest + mid) => 250 extra collectible editions
+            const picks = list.length >= 2 ? [list[0], list[Math.min(2, list.length - 1)]] : [list[0]];
+            picks.forEach((sk, sIdx) => {
+              const model = sk[0];
+              const modelRarity = Number(sk[1]) || 15;
+              const mult = computeSkinMultiplier(modelRarity);
+              const price = computeSkinnedPrice(g.price, modelRarity);
+              editions.push({
+                id: g.id + '::' + model,
+                giftId: g.id,
+                name: g.name,
+                model,
+                modelRarity,
+                skinMult: mult,
+                basePrice: g.price,
+                price,
+                rarity: rarityFromPrice(price),
+                category: 'skins',
+                rank: (g.rank || 120) + sIdx * 2,
+                backdropIdx: hashString(g.name + model) % BACKDROPS.length,
+              });
+            });
+          });
+          return editions;
+        }
+
+        function updateOnlineCount(current, rng) {
+          const rFn = typeof rng === 'function' ? rng : Math.random;
+          const base = Number(current) || 1342;
+          const delta = Math.floor(rFn() * 31) - 14; // [-14, +16]
+          return Math.max(960, Math.min(1980, base + delta));
+        }
+
         function rollCaseDrop(caseObj, rng) {
           const rFn = typeof rng === 'function' ? rng : Math.random;
           const totalW = caseObj.pool.reduce((s, item) => s + item.weight, 0);
@@ -3914,13 +4522,58 @@
           return caseObj.pool[caseObj.pool.length - 1];
         }
 
+        function rollCaseDropWithSkin(caseObj, rng) {
+          const rFn = typeof rng === 'function' ? rng : Math.random;
+          const baseDrop = rollCaseDrop(caseObj, rFn);
+          const skin = pickRandomSkinForGift(baseDrop.giftId, rFn);
+          const finalPrice = computeSkinnedPrice(baseDrop.price, skin.modelRarity);
+          return {
+            giftId: baseDrop.giftId,
+            name: baseDrop.name,
+            rarity: baseDrop.rarity,
+            basePrice: baseDrop.price,
+            price: finalPrice,
+            model: skin.model,
+            modelRarity: skin.modelRarity,
+            skinMult: skin.skinMult,
+            backdropIdx: skin.backdropIdx,
+          };
+        }
+
+        function generateSimulatedLiveDrop(casesList, rng) {
+          const rFn = typeof rng === 'function' ? rng : Math.random;
+          // Weighted pick across all 50 cases (favor starter/classic/themed, sprinkle rare/legendary hits)
+          const bucket = rFn();
+          let poolCases = casesList;
+          if (bucket < 0.42) poolCases = casesList.filter((c) => c.tier === 'starter' || c.tier === 'classic');
+          else if (bucket < 0.78) poolCases = casesList.filter((c) => c.tier === 'themed' || c.tier === 'rare');
+          else poolCases = casesList.filter((c) => c.tier === 'legendary');
+          if (!poolCases.length) poolCases = casesList;
+          const pickedCase = poolCases[Math.floor(rFn() * poolCases.length) % poolCases.length];
+          const drop = rollCaseDropWithSkin(pickedCase, rFn);
+          const user = SIM_USERNAMES[Math.floor(rFn() * SIM_USERNAMES.length) % SIM_USERNAMES.length];
+          return {
+            giftId: drop.giftId,
+            name: drop.name,
+            price: drop.price,
+            rarity: drop.rarity,
+            model: drop.model,
+            modelRarity: drop.modelRarity,
+            backdropIdx: drop.backdropIdx,
+            caseId: pickedCase.id,
+            user,
+            isSelf: false,
+            ts: Date.now(),
+          };
+        }
+
         function buildRouletteStrip(caseObj, winnerItem, totalCards, winnerIndex, rng) {
           const strip = [];
           for (let i = 0; i < totalCards; i++) {
             if (i === winnerIndex) {
               strip.push(winnerItem);
             } else {
-              strip.push(rollCaseDrop(caseObj, rng));
+              strip.push(rollCaseDropWithSkin(caseObj, rng));
             }
           }
           return strip;
@@ -4047,32 +4700,29 @@
         // App State
         const giftDataCache = new Map();
         const giftById = new Map(GIFTS.map((g) => [g.id, g]));
+        const FEATURED_SKIN_EDITIONS = buildFeaturedSkinEditions(GIFTS, GIFT_SKINS);
+        const TOTAL_SKINS_COUNT = Object.values(GIFT_SKINS).reduce((s, a) => s + (Array.isArray(a) ? a.length : 0), 0);
 
         function createStarterInventory() {
           const classics = GIFTS.filter((g) => g.category === 'classic' && g.price >= 220 && g.price <= 650);
           const pick1 = classics[0] || GIFTS[GIFTS.length - 1];
           const pick2 = classics[4] || GIFTS[GIFTS.length - 2];
+          const sk1 = pickRandomSkinForGift(pick1.id, () => 0.22);
+          const sk2 = pickRandomSkinForGift(pick2.id, () => 0.58);
           return [
-            { uid: 'seed-1', giftId: pick1.id, name: pick1.name, price: pick1.price, rarity: pick1.rarity, backdropIdx: 7, ts: Date.now() - 2000 },
-            { uid: 'seed-2', giftId: pick2.id, name: pick2.name, price: pick2.price, rarity: pick2.rarity, backdropIdx: 2, ts: Date.now() - 1000 },
+            { uid: 'seed-1', giftId: pick1.id, name: pick1.name, basePrice: pick1.price, price: computeSkinnedPrice(pick1.price, sk1.modelRarity), rarity: pick1.rarity, model: sk1.model, modelRarity: sk1.modelRarity, skinMult: sk1.skinMult, backdropIdx: sk1.backdropIdx, ts: Date.now() - 2000 },
+            { uid: 'seed-2', giftId: pick2.id, name: pick2.name, basePrice: pick2.price, price: computeSkinnedPrice(pick2.price, sk2.modelRarity), rarity: pick2.rarity, model: sk2.model, modelRarity: sk2.modelRarity, skinMult: sk2.skinMult, backdropIdx: sk2.backdropIdx, ts: Date.now() - 1000 },
           ];
         }
 
         function createInitialRecentDrops() {
-          return [
-            GIFTS.find((g) => g.name === 'Astral Shard') || GIFTS[0],
-            GIFTS.find((g) => g.name === 'Diamond Ring') || GIFTS[1],
-            GIFTS.find((g) => g.name === 'Scared Cat') || GIFTS[2],
-            GIFTS.find((g) => g.name === 'Heroic Helmet') || GIFTS[3],
-            GIFTS.find((g) => g.name === 'Santa Hat') || GIFTS[4],
-            GIFTS.find((g) => g.name === 'Swiss Watch') || GIFTS[5],
-          ].map((g, i) => ({
-            giftId: g.id,
-            name: g.name,
-            price: g.price,
-            rarity: g.rarity,
-            ts: Date.now() - i * 1000,
-          }));
+          const list = [];
+          for (let i = 0; i < 8; i++) {
+            const d = generateSimulatedLiveDrop(CASES);
+            d.ts = Date.now() - i * 3500;
+            list.push(d);
+          }
+          return list;
         }
 
         const state = {
@@ -4081,8 +4731,10 @@
           soundOn: true,
           fastSpin: false,
           balance: STARTING_BALANCE,
+          onlineCount: 1280 + Math.floor(Math.random() * 190),
           inventory: createStarterInventory(),
           recentDrops: createInitialRecentDrops(),
+          lastDropWasLive: false,
           stats: { opened: 0, soldStars: 0, upgradeWins: 0, upgradeLosses: 0 },
           favorites: [],
           // Cases view
@@ -4094,6 +4746,8 @@
           isSpinningCase: false,
           lastWonItem: null,
           lastSpin: null,
+          // Auto-spin controller
+          autoSpin: { active: false, targetCount: 10, done: 0, autoSell: false, spent: 0, earned: 0, timerId: 0 },
           // Inventory view
           invSort: 'newest',
           sellAllConfirmUntil: 0,
@@ -4295,14 +4949,21 @@
           }, 3000);
         }
 
-        function pushRecentDrop(item) {
+        function pushRecentDrop(item, opts) {
           state.recentDrops.unshift({
             giftId: item.giftId,
             name: item.name,
             price: item.price,
             rarity: item.rarity,
+            model: item.model || 'Original',
+            modelRarity: item.modelRarity || 0,
+            backdropIdx: Number.isFinite(item.backdropIdx) ? item.backdropIdx : Math.floor(Math.random() * BACKDROPS.length),
+            caseId: (opts && opts.caseId) || item.caseId || null,
+            user: (opts && opts.user) || item.user || null,
+            isSelf: opts && typeof opts.isSelf === 'boolean' ? opts.isSelf : true,
             ts: Date.now(),
           });
+          state.lastDropWasLive = true;
           if (state.recentDrops.length > 14) state.recentDrops.length = 14;
         }
 
@@ -4310,6 +4971,10 @@
           const balText = formatNumber(state.balance);
           const balEl = document.getElementById('header-balance-val');
           if (balEl) balEl.textContent = balText;
+          const onlineEl = document.getElementById('online-count-val');
+          if (onlineEl) onlineEl.textContent = formatNumber(state.onlineCount);
+          const skinsCountEl = document.getElementById('hero-skins-count');
+          if (skinsCountEl) skinsCountEl.textContent = formatNumber(TOTAL_SKINS_COUNT);
           const invCountStr = '(' + state.inventory.length + ')';
           const navInv = document.getElementById('nav-inv-count');
           const mobInv = document.getElementById('mob-inv-count');
@@ -4365,15 +5030,43 @@
         function renderLiveDrops() {
           const track = document.getElementById('live-drops-track');
           if (!track) return;
-          track.innerHTML = state.recentDrops.slice(0, 12).map((d) =>
-            '<div class="drop-chip tier-' + d.rarity + '">' +
-              '<img src="' + buildGiftOriginalUrl(d.giftId) + '" alt="' + escapeAttr(d.name) + '" loading="lazy" referrerpolicy="no-referrer" />' +
-              '<div class="drop-chip-info">' +
-                '<span class="drop-chip-name">' + escapeAttr(d.name) + '</span>' +
-                '<span class="drop-chip-price">' + formatNumber(d.price) + ' ⭐</span>' +
-              '</div>' +
-            '</div>'
-          ).join('');
+          const onlineEl = document.getElementById('online-count-val');
+          if (onlineEl) onlineEl.textContent = formatNumber(state.onlineCount);
+          const animateFirst = state.lastDropWasLive;
+          state.lastDropWasLive = false;
+          track.innerHTML = state.recentDrops.slice(0, 12).map((d, idx) => {
+            const bd = BACKDROPS[(d.backdropIdx || 0) % BACKDROPS.length] || BACKDROPS[7];
+            const imgUrl = buildItemImageUrl(d);
+            const fallbackUrl = buildGiftOriginalUrl(d.giftId);
+            const userLabel = d.isSelf ? t('drops.you') : (d.user || '@user***');
+            const skinShort = d.model && d.model !== 'Original' ? ' · ' + d.model : '';
+            return (
+              '<button type="button" class="drop-chip tier-' + d.rarity + (d.isSelf ? ' is-self' : '') + (animateFirst && idx === 0 ? ' is-new' : '') + '" data-drop-case="' + escapeAttr(d.caseId || '') + '" data-drop-gift="' + escapeAttr(d.giftId) + '" data-drop-model="' + escapeAttr(d.model || 'Original') + '" data-drop-mr="' + (d.modelRarity || 0) + '" data-drop-bd="' + (d.backdropIdx || 0) + '">' +
+                '<div class="drop-chip-art" style="background: ' + buildBackdropStyle(d.backdropIdx || 0, 'chip') + ';">' +
+                  '<img src="' + imgUrl + '" onerror="this.onerror=null;this.src=\'' + fallbackUrl + '\'" alt="' + escapeAttr(d.name) + '" loading="lazy" referrerpolicy="no-referrer" />' +
+                '</div>' +
+                '<div class="drop-chip-info">' +
+                  '<span class="drop-chip-user">' + escapeAttr(userLabel) + '</span>' +
+                  '<span class="drop-chip-name">' + escapeAttr(d.name + skinShort) + '</span>' +
+                  '<span class="drop-chip-price">' + formatNumber(d.price) + ' ⭐</span>' +
+                '</div>' +
+              '</button>'
+            );
+          }).join('');
+          track.querySelectorAll('.drop-chip').forEach((chip) => {
+            chip.addEventListener('click', () => {
+              const cid = chip.getAttribute('data-drop-case');
+              if (cid && CASES.some((x) => x.id === cid)) {
+                openCaseModal(cid);
+              } else {
+                openGiftModal(chip.getAttribute('data-drop-gift'), {
+                  model: chip.getAttribute('data-drop-model') || 'Original',
+                  modelRarity: Number(chip.getAttribute('data-drop-mr')) || 0,
+                  backdropIdx: Number(chip.getAttribute('data-drop-bd')) || 0,
+                });
+              }
+            });
+          });
         }
 
         // ==================== VIEW 1: 50 CASES ====================
@@ -4411,17 +5104,21 @@
             return;
           }
           grid.innerHTML = list.map((c) => {
-            const bd = BACKDROPS[c.backdropIdx] || BACKDROPS[0];
-            const top3 = c.pool.slice(0, 3);
-            const mainG = top3[0] || c.pool[0];
-            const leftG = top3[1] || mainG;
-            const rightG = top3[2] || mainG;
+            const art = c.artwork || {};
+            const bdIdx = Number.isFinite(art.backdropIdx) ? art.backdropIdx : c.backdropIdx;
+            const bgStyle = buildBackdropStyle(bdIdx, 'case', c.accent);
+            const crestSvg = getCaseCrestSvg(art.crestIdx || 0, '#ffffff');
+            const fallbackUrl = art.fallbackUrl || buildGiftOriginalUrl((c.pool[0] || {}).giftId);
+            const heroUrl = art.heroUrl || fallbackUrl;
+            const leftUrl = art.leftUrl || fallbackUrl;
+            const rightUrl = art.rightUrl || fallbackUrl;
             return (
               '<button type="button" class="glass-card case-card" style="--case-accent:' + c.accent + ';" data-open-case="' + c.id + '">' +
-                '<div class="case-art" style="background: radial-gradient(circle at 50% 44%, ' + bd.center + 'aa 0%, ' + bd.edge + 'cc 55%, #0c1220 100%);">' +
-                  '<img class="case-art-side left" src="' + buildGiftOriginalUrl(leftG.giftId) + '" alt="" loading="lazy" referrerpolicy="no-referrer" />' +
-                  '<img class="case-art-side right" src="' + buildGiftOriginalUrl(rightG.giftId) + '" alt="" loading="lazy" referrerpolicy="no-referrer" />' +
-                  '<img class="case-art-main" src="' + buildGiftOriginalUrl(mainG.giftId) + '" alt="' + escapeAttr(c.name[state.lang]) + '" loading="lazy" referrerpolicy="no-referrer" />' +
+                '<div class="case-art" style="background: ' + bgStyle + ';">' +
+                  '<div class="case-art-crest">' + crestSvg + '</div>' +
+                  '<img class="case-art-side left" src="' + leftUrl + '" alt="" loading="lazy" referrerpolicy="no-referrer" />' +
+                  '<img class="case-art-side right" src="' + rightUrl + '" alt="" loading="lazy" referrerpolicy="no-referrer" />' +
+                  '<img class="case-art-main" src="' + heroUrl + '" onerror="this.onerror=null;this.src=\'' + fallbackUrl + '\'" alt="' + escapeAttr(c.name[state.lang]) + '" loading="lazy" referrerpolicy="no-referrer" />' +
                 '</div>' +
                 '<div class="case-top-meta">' +
                   '<span class="case-tier-text">' + escapeAttr(t('tier.' + c.tier)) + '</span>' +
@@ -4447,21 +5144,58 @@
           renderCasesGrid();
         }
 
-        // ==================== CASE ROULETTE MODAL ====================
+        // ==================== CASE ROULETTE MODAL (WITH RANDOM SKINS & AUTO-SPIN) ====================
         function buildIdleRouletteCards(c) {
           const cards = [];
-          for (let i = 0; i < 20; i++) cards.push(c.pool[i % c.pool.length]);
+          for (let i = 0; i < 20; i++) {
+            const base = c.pool[i % c.pool.length];
+            const sk = pickRandomSkinForGift(base.giftId, () => ((i * 37 + 13) % 97) / 97);
+            cards.push({
+              giftId: base.giftId,
+              name: base.name,
+              rarity: base.rarity,
+              price: computeSkinnedPrice(base.price, sk.modelRarity),
+              model: sk.model,
+              modelRarity: sk.modelRarity,
+              skinMult: sk.skinMult,
+              backdropIdx: sk.backdropIdx,
+            });
+          }
           return cards;
         }
 
         function renderRouletteStripHtml(cards, highlightIdx) {
-          return cards.map((item, idx) =>
-            '<div class="roulette-card tier-' + item.rarity + (idx === highlightIdx ? ' winner-glow' : '') + '">' +
-              '<img src="' + buildGiftOriginalUrl(item.giftId) + '" alt="' + escapeAttr(item.name) + '" referrerpolicy="no-referrer" />' +
-              '<span class="roulette-card-name">' + escapeAttr(item.name) + '</span>' +
-              '<span class="roulette-card-price">' + formatNumber(item.price) + ' ⭐</span>' +
-            '</div>'
-          ).join('');
+          return cards.map((item, idx) => {
+            const bd = BACKDROPS[(item.backdropIdx || 0) % BACKDROPS.length] || BACKDROPS[7];
+            const imgUrl = buildItemImageUrl(item);
+            const fallbackUrl = buildGiftOriginalUrl(item.giftId);
+            const skinLabel = item.model && item.model !== 'Original' ? item.model : t('modal.originalLabel');
+            const pctTag = item.modelRarity ? formatRarityPercent(item.modelRarity) : '';
+            return (
+              '<div class="roulette-card tier-' + item.rarity + (idx === highlightIdx ? ' winner-glow' : '') + '" style="background: ' + buildBackdropStyle(item.backdropIdx || 0, 'roulette') + ';">' +
+                (pctTag ? '<span class="roulette-skin-tag">' + escapeAttr(pctTag) + '</span>' : '') +
+                '<img src="' + imgUrl + '" onerror="this.onerror=null;this.src=\'' + fallbackUrl + '\'" alt="' + escapeAttr(item.name) + '" referrerpolicy="no-referrer" />' +
+                '<span class="roulette-card-name">' + escapeAttr(item.name) + '</span>' +
+                '<span class="roulette-card-skin">' + escapeAttr(skinLabel) + '</span>' +
+                '<span class="roulette-card-price">' + formatNumber(item.price) + ' ⭐</span>' +
+              '</div>'
+            );
+          }).join('');
+        }
+
+        function stopAutoSpin(showSummary) {
+          clearTimeout(state.autoSpin.timerId);
+          state.autoSpin.timerId = 0;
+          const wasActive = state.autoSpin.active;
+          state.autoSpin.active = false;
+          if (showSummary && wasActive && state.autoSpin.done > 0) {
+            const delta = state.autoSpin.earned - state.autoSpin.spent;
+            const deltaStr = (delta >= 0 ? '+' : '') + formatNumber(delta);
+            showToast(t('caseModal.autoDoneToast', { count: state.autoSpin.done, delta: deltaStr }), delta >= 0 ? 'success' : 'error');
+          }
+          if (state.activeCaseId && !state.isSpinningCase) {
+            renderCaseModal(CASES.find((x) => x.id === state.activeCaseId));
+          }
         }
 
         function renderCaseModal(c) {
@@ -4470,24 +5204,32 @@
           const canAfford = state.balance >= c.price;
           const winItem = state.lastWonItem;
           const winHtml = winItem ? (function () {
-            const bd = BACKDROPS[winItem.backdropIdx] || BACKDROPS[7];
+            const bd = BACKDROPS[(winItem.backdropIdx || 0) % BACKDROPS.length] || BACKDROPS[7];
+            const imgUrl = buildItemImageUrl(winItem);
+            const fallbackUrl = buildGiftOriginalUrl(winItem.giftId);
             const diff = winItem.price - c.price;
             const profitClass = diff >= 0 ? 'profit-pos' : 'profit-neg';
             const profitText = diff >= 0
               ? t('caseModal.profitPos', { diff: formatNumber(diff) })
               : t('caseModal.profitNeg', { diff: formatNumber(diff) });
             const stillOwned = state.inventory.some((it) => it.uid === winItem.uid);
+            const skinRarityTxt = winItem.modelRarity ? formatRarityPercent(winItem.modelRarity) : 'Base';
+            const multBadge = winItem.skinMult && winItem.skinMult > 1
+              ? ' <span class="skin-bonus-tag">×' + winItem.skinMult + '</span>'
+              : '';
             return (
               '<div class="win-reveal-box" data-testid="case-win-reveal">' +
-                '<div class="win-reveal-art" style="background: radial-gradient(circle at 50% 42%, ' + bd.center + ' 0%, ' + bd.edge + ' 100%);">' +
-                  '<img src="' + buildGiftOriginalUrl(winItem.giftId) + '" alt="' + escapeAttr(winItem.name) + '" referrerpolicy="no-referrer" />' +
+                '<div class="win-reveal-art" style="background: ' + buildBackdropStyle(winItem.backdropIdx || 0, 'studio') + ';">' +
+                  '<img src="' + imgUrl + '" onerror="this.onerror=null;this.src=\'' + fallbackUrl + '\'" alt="' + escapeAttr(winItem.name) + '" referrerpolicy="no-referrer" />' +
                 '</div>' +
                 '<div>' +
                   '<p class="section-eyebrow" style="margin:0;">' + escapeAttr(t('caseModal.wonLabel')) + ' · <span class="rarity-dot-text tier-' + winItem.rarity + '">' + escapeAttr(getRarityLabel(winItem.rarity)) + '</span></p>' +
                   '<h3 class="win-reveal-title">' + escapeAttr(winItem.name) + '</h3>' +
+                  '<p class="win-reveal-skin-line" data-testid="win-reveal-skin">' + escapeAttr(t('caseModal.skinLine', { model: winItem.model || 'Original', rarity: skinRarityTxt, backdrop: bd.name })) + multBadge + '</p>' +
                   '<div class="win-reveal-meta">' + formatNumber(winItem.price) + ' ⭐ · <span class="' + profitClass + '">' + escapeAttr(profitText) + '</span></div>' +
                   '<div style="display:flex; flex-wrap:wrap; gap:10px;">' +
                     '<button type="button" class="btn btn-primary btn-compact" id="win-keep-btn">' + escapeAttr(t('caseModal.keep')) + '</button>' +
+                    '<button type="button" class="btn btn-secondary btn-compact" id="win-skin-btn">' + escapeAttr(t('inv.btnSkins')) + '</button>' +
                     (stillOwned
                       ? '<button type="button" class="btn btn-gold btn-compact" id="win-sell-btn">' + escapeAttr(t('caseModal.sellNow', { price: formatNumber(winItem.price) })) + '</button>'
                       : '') +
@@ -4510,11 +5252,43 @@
           const displayCards = lastSpin ? lastSpin.strip : buildIdleRouletteCards(c);
           const highlightIdx = lastSpin ? lastSpin.winnerIndex : -1;
           const trackStyle = lastSpin ? ' style="transform: translateX(' + lastSpin.targetX + 'px);"' : '';
+
+          const as = state.autoSpin;
+          const autoCounts = [5, 10, 25, 0];
+          const autoBtnLabel = as.active
+            ? (as.targetCount > 0
+              ? t('caseModal.autoStop', { done: as.done, target: as.targetCount })
+              : t('caseModal.autoStopInf', { done: as.done }))
+            : t('caseModal.autoBtn');
+          const autoDelta = as.earned - as.spent;
+          const autoDeltaHtml = (autoDelta >= 0 ? '<span class="profit-pos">+' : '<span class="profit-neg">') + formatNumber(autoDelta) + ' ⭐</span>';
+          const autoStatsHtml = as.done > 0
+            ? '<div class="auto-stats-strip" data-testid="auto-stats-strip">' +
+                escapeAttr(t('caseModal.autoStats', {
+                  done: as.done,
+                  spent: formatNumber(as.spent),
+                  earned: formatNumber(as.earned),
+                  delta: '',
+                })).replace(/ · $/, '') +
+                ' · ' + autoDeltaHtml +
+              '</div>'
+            : '';
+
+          const cArt = c.artwork || {};
+          const thumbBg = buildBackdropStyle(Number.isFinite(cArt.backdropIdx) ? cArt.backdropIdx : c.backdropIdx, 'case', c.accent);
+          const thumbImg = cArt.heroUrl || buildGiftOriginalUrl((c.pool[0] || {}).giftId);
+          const thumbFallback = cArt.fallbackUrl || thumbImg;
+
           container.innerHTML =
             '<div class="case-modal-header">' +
               '<div class="case-modal-title-group">' +
-                '<span class="rarity-dot-text" style="--tier-color:' + c.accent + ';">' + escapeAttr(t('tier.' + c.tier)) + ' · #' + String(c.index).padStart(2, '0') + '</span>' +
-                '<h3 class="modal-title" id="case-modal-title" style="margin:0;">' + escapeAttr(c.name[state.lang]) + '</h3>' +
+                '<div class="case-modal-thumb" style="background: ' + thumbBg + ';">' +
+                  '<img src="' + thumbImg + '" onerror="this.onerror=null;this.src=\'' + thumbFallback + '\'" alt="" referrerpolicy="no-referrer" />' +
+                '</div>' +
+                '<div class="case-modal-title-text">' +
+                  '<span class="rarity-dot-text" style="--tier-color:' + c.accent + ';">' + escapeAttr(t('tier.' + c.tier)) + ' · #' + String(c.index).padStart(2, '0') + '</span>' +
+                  '<h3 class="modal-title" id="case-modal-title" style="margin:0;">' + escapeAttr(c.name[state.lang]) + '</h3>' +
+                '</div>' +
               '</div>' +
               '<div class="case-modal-meta">' + escapeAttr(t('caseModal.balanceLine', { bal: formatNumber(state.balance), price: formatNumber(c.price) })) + '</div>' +
             '</div>' +
@@ -4525,10 +5299,10 @@
             '</div>' +
             '<div class="case-controls-bar">' +
               '<div class="case-controls-left">' +
-                '<button type="button" class="btn btn-gold" id="case-spin-btn" data-testid="case-spin-btn"' + (state.isSpinningCase ? ' disabled' : '') + '>' +
+                '<button type="button" class="btn btn-gold" id="case-spin-btn" data-testid="case-spin-btn"' + (state.isSpinningCase || as.active ? ' disabled' : '') + '>' +
                   escapeAttr(state.isSpinningCase ? t('caseModal.spinning') : t('caseModal.spin', { price: formatNumber(c.price) })) +
                 '</button>' +
-                (!canAfford && !state.isSpinningCase
+                (!canAfford && !state.isSpinningCase && !as.active
                   ? '<button type="button" class="btn btn-secondary btn-compact" id="case-topup-btn">' + escapeAttr(t('caseModal.topUpBtn')) + '</button>'
                   : '') +
               '</div>' +
@@ -4537,11 +5311,54 @@
                 '<span>' + escapeAttr(t('caseModal.fastMode')) + '</span>' +
               '</label>' +
             '</div>' +
+            '<div class="auto-spin-panel">' +
+              '<div class="auto-spin-group">' +
+                '<span style="font-size:0.78rem; font-weight:700; color:var(--text-secondary);">' + escapeAttr(t('caseModal.autoCountLabel')) + '</span>' +
+                '<div class="auto-count-btns" role="group" aria-label="Auto-spin count">' +
+                  autoCounts.map((cnt) =>
+                    '<button type="button" class="auto-count-btn' + (as.targetCount === cnt ? ' active' : '') + '" data-auto-count="' + cnt + '"' + (as.active ? ' disabled' : '') + '>' + (cnt === 0 ? '∞' : cnt) + '</button>'
+                  ).join('') +
+                '</div>' +
+                '<label class="inline-toggle">' +
+                  '<input type="checkbox" id="case-auto-sell-toggle"' + (as.autoSell ? ' checked' : '') + ' />' +
+                  '<span>' + escapeAttr(t('caseModal.autoSell')) + '</span>' +
+                '</label>' +
+              '</div>' +
+              '<button type="button" class="btn btn-compact ' + (as.active ? 'btn-danger-pulse' : 'btn-primary') + '" id="case-auto-btn" data-testid="case-auto-btn">' +
+                escapeAttr(autoBtnLabel) +
+              '</button>' +
+            '</div>' +
+            autoStatsHtml +
             '<div class="case-contents-heading">' + escapeAttr(t('caseModal.contentsTitle', { count: c.pool.length })) + '</div>' +
             '<div class="case-contents-grid">' + contentsHtml + '</div>';
 
           document.getElementById('case-fast-toggle').addEventListener('change', (e) => {
             state.fastSpin = Boolean(e.target.checked);
+          });
+          document.getElementById('case-auto-sell-toggle').addEventListener('change', (e) => {
+            state.autoSpin.autoSell = Boolean(e.target.checked);
+          });
+          container.querySelectorAll('[data-auto-count]').forEach((b) => {
+            b.addEventListener('click', () => {
+              state.autoSpin.targetCount = Number(b.getAttribute('data-auto-count')) || 0;
+              renderCaseModal(c);
+            });
+          });
+          const autoBtn = document.getElementById('case-auto-btn');
+          if (autoBtn) autoBtn.addEventListener('click', () => {
+            if (state.autoSpin.active) {
+              stopAutoSpin(true);
+            } else {
+              if (state.balance < c.price) {
+                showToast(t('caseModal.noFunds'), 'error');
+                return;
+              }
+              state.autoSpin.active = true;
+              state.autoSpin.done = 0;
+              state.autoSpin.spent = 0;
+              state.autoSpin.earned = 0;
+              if (!state.isSpinningCase) spinActiveCase(c);
+            }
           });
           const topupBtn = document.getElementById('case-topup-btn');
           if (topupBtn) topupBtn.addEventListener('click', () => { closeModals(); openBalanceModal(); });
@@ -4551,9 +5368,14 @@
 
           const keepBtn = document.getElementById('win-keep-btn');
           if (keepBtn && winItem) keepBtn.addEventListener('click', () => {
-            showToast(t('toast.kept', { name: winItem.name }));
+            showToast(t('toast.kept', { name: winItem.name }), 'success');
             state.lastWonItem = null;
             renderCaseModal(c);
+          });
+          const winSkinBtn = document.getElementById('win-skin-btn');
+          if (winSkinBtn && winItem) winSkinBtn.addEventListener('click', () => {
+            stopAutoSpin(false);
+            openGiftModal(winItem.giftId, { model: winItem.model, modelRarity: winItem.modelRarity, backdropIdx: winItem.backdropIdx });
           });
           const sellBtn = document.getElementById('win-sell-btn');
           if (sellBtn && winItem) sellBtn.addEventListener('click', () => {
@@ -4567,20 +5389,22 @@
         function spinActiveCase(c) {
           if (state.isSpinningCase) return;
           if (state.balance < c.price) {
-            showToast(t('caseModal.noFunds'));
+            if (state.autoSpin.active) stopAutoSpin(true);
+            showToast(t('caseModal.noFunds'), 'error');
             return;
           }
           state.balance -= c.price;
           state.stats.opened += 1;
+          if (state.autoSpin.active) state.autoSpin.spent += c.price;
           state.isSpinningCase = true;
           state.lastWonItem = null;
           saveHubState();
           syncHeaderAndMetrics();
 
-          const winnerPoolItem = rollCaseDrop(c);
+          const winnerDrop = rollCaseDropWithSkin(c);
           const totalCards = 46;
           const winnerIndex = 36;
-          const strip = buildRouletteStrip(c, winnerPoolItem, totalCards, winnerIndex);
+          const strip = buildRouletteStrip(c, winnerDrop, totalCards, winnerIndex);
 
           const track = document.getElementById('roulette-track');
           const stage = document.getElementById('roulette-stage');
@@ -4588,6 +5412,13 @@
           if (spinBtn) {
             spinBtn.disabled = true;
             spinBtn.textContent = t('caseModal.spinning');
+          }
+          const autoBtnEl = document.getElementById('case-auto-btn');
+          if (autoBtnEl && state.autoSpin.active) {
+            autoBtnEl.className = 'btn btn-compact btn-danger-pulse';
+            autoBtnEl.textContent = state.autoSpin.targetCount > 0
+              ? t('caseModal.autoStop', { done: state.autoSpin.done, target: state.autoSpin.targetCount })
+              : t('caseModal.autoStopInf', { done: state.autoSpin.done });
           }
           // Remove previous win box while spinning
           const oldWin = document.querySelector('[data-testid="case-win-reveal"]');
@@ -4599,7 +5430,7 @@
           track.innerHTML = renderRouletteStripHtml(strip, -1);
 
           const firstCard = track.children[0];
-          const cardWidth = firstCard ? firstCard.getBoundingClientRect().width : 138;
+          const cardWidth = firstCard ? firstCard.getBoundingClientRect().width : 142;
           const gap = 10;
           const step = cardWidth + gap;
           const stageCenter = stage.getBoundingClientRect().width / 2;
@@ -4616,7 +5447,6 @@
             if (!state.isSpinningCase) return;
             const elapsed = performance.now() - startTs;
             const p = Math.min(1, elapsed / durationMs);
-            // Approximate cubic-bezier ease-out progress
             const eased = 1 - Math.pow(1 - p, 3.2);
             const approxIdx = Math.floor((Math.abs(targetX) * eased) / step);
             if (approxIdx !== lastTickIdx) {
@@ -4636,28 +5466,65 @@
             state.isSpinningCase = false;
             const wonObj = {
               uid: uid(),
-              giftId: winnerPoolItem.giftId,
-              name: winnerPoolItem.name,
-              price: winnerPoolItem.price,
-              rarity: winnerPoolItem.rarity,
-              backdropIdx: Math.floor(Math.random() * BACKDROPS.length),
+              giftId: winnerDrop.giftId,
+              name: winnerDrop.name,
+              basePrice: winnerDrop.basePrice,
+              price: winnerDrop.price,
+              rarity: winnerDrop.rarity,
+              model: winnerDrop.model,
+              modelRarity: winnerDrop.modelRarity,
+              skinMult: winnerDrop.skinMult,
+              backdropIdx: winnerDrop.backdropIdx,
               ts: Date.now(),
             };
-            state.inventory.unshift(wonObj);
+
+            const autoMode = state.autoSpin.active;
+            if (autoMode && state.autoSpin.autoSell) {
+              state.balance = Math.min(MAX_BALANCE, state.balance + wonObj.price);
+              state.stats.soldStars += wonObj.price;
+              sfxCoin();
+            } else {
+              state.inventory.unshift(wonObj);
+            }
+
+            if (autoMode) {
+              state.autoSpin.done += 1;
+              state.autoSpin.earned += wonObj.price;
+            }
+
             state.lastWonItem = wonObj;
-            pushRecentDrop(wonObj);
+            pushRecentDrop(wonObj, { caseId: c.id, isSelf: true });
             saveHubState();
             syncHeaderAndMetrics();
             renderLiveDrops();
 
             const bigWin = wonObj.price >= c.price || wonObj.price >= 20000;
             sfxWin(bigWin);
-            if (bigWin) launchConfetti(wonObj.rarity === 'mythic' ? 140 : 85);
+            if (bigWin) launchConfetti(wonObj.rarity === 'mythic' ? 140 : 75);
 
             state.lastSpin = { caseId: c.id, strip, winnerIndex, targetX };
             if (track.children[winnerIndex]) track.children[winnerIndex].classList.add('winner-glow');
+
+            const reachedLimit = autoMode && state.autoSpin.targetCount > 0 && state.autoSpin.done >= state.autoSpin.targetCount;
+            const outOfFunds = autoMode && state.balance < c.price;
+
+            if (autoMode && (reachedLimit || outOfFunds)) {
+              stopAutoSpin(true);
+              if (outOfFunds) showToast(t('caseModal.noFunds'), 'error');
+            }
+
             if (state.activeCaseId === c.id) {
               renderCaseModal(c);
+            }
+
+            if (state.autoSpin.active && state.activeCaseId === c.id) {
+              const pauseMs = state.fastSpin ? 460 : 1200;
+              clearTimeout(state.autoSpin.timerId);
+              state.autoSpin.timerId = setTimeout(() => {
+                if (state.autoSpin.active && state.activeCaseId === c.id) {
+                  spinActiveCase(c);
+                }
+              }, pauseMs);
             }
           }, durationMs + 140);
         }
@@ -4665,6 +5532,10 @@
         function openCaseModal(caseId) {
           const c = CASES.find((x) => x.id === caseId);
           if (!c) return;
+          stopAutoSpin(false);
+          state.autoSpin.done = 0;
+          state.autoSpin.spent = 0;
+          state.autoSpin.earned = 0;
           state.activeCaseId = caseId;
           state.isSpinningCase = false;
           state.lastWonItem = null;
@@ -4676,28 +5547,40 @@
         }
 
         // ==================== INVENTORY ACTIONS & VIEW ====================
-        function buyGift(giftId) {
+        function buyGift(giftId, skinOpts) {
           const g = giftById.get(giftId);
           if (!g) return false;
-          if (state.balance < g.price) {
-            showToast(t('toast.noFunds'));
+          const model = (skinOpts && skinOpts.model) || 'Original';
+          const modelRarity = (skinOpts && Number(skinOpts.modelRarity)) || 0;
+          const skinMult = computeSkinMultiplier(modelRarity);
+          const finalPrice = model !== 'Original' ? computeSkinnedPrice(g.price, modelRarity) : g.price;
+          const backdropIdx = skinOpts && Number.isFinite(skinOpts.backdropIdx)
+            ? skinOpts.backdropIdx
+            : Math.floor(Math.random() * BACKDROPS.length);
+          if (state.balance < finalPrice) {
+            showToast(t('toast.noFunds'), 'error');
             return false;
           }
-          state.balance -= g.price;
+          state.balance -= finalPrice;
           const item = {
             uid: uid(),
             giftId: g.id,
             name: g.name,
-            price: g.price,
-            rarity: g.rarity,
-            backdropIdx: Math.floor(Math.random() * BACKDROPS.length),
+            basePrice: g.price,
+            price: finalPrice,
+            rarity: rarityFromPrice(finalPrice),
+            model,
+            modelRarity,
+            skinMult,
+            backdropIdx,
             ts: Date.now(),
           };
           state.inventory.unshift(item);
           saveHubState();
           syncHeaderAndMetrics();
           sfxCoin();
-          showToast(t('toast.bought', { name: g.name, price: formatNumber(g.price) }));
+          const label = model !== 'Original' ? g.name + ' · ' + model : g.name;
+          showToast(t('toast.bought', { name: label, price: formatNumber(finalPrice) }), 'success');
           return true;
         }
 
@@ -4753,20 +5636,25 @@
           else items.sort((a, b) => (b.ts || 0) - (a.ts || 0));
 
           grid.innerHTML = items.map((it) => {
-            const bd = BACKDROPS[it.backdropIdx % BACKDROPS.length] || BACKDROPS[7];
+            const bd = BACKDROPS[(it.backdropIdx || 0) % BACKDROPS.length] || BACKDROPS[7];
+            const imgUrl = buildItemImageUrl(it);
+            const fallbackUrl = buildGiftOriginalUrl(it.giftId);
+            const skinName = it.model && it.model !== 'Original' ? it.model : t('modal.originalLabel');
+            const skinMult = it.skinMult && it.skinMult > 1 ? '<span class="skin-bonus-tag">×' + it.skinMult + '</span>' : '';
             return (
               '<article class="glass-card inv-card tier-' + it.rarity + '">' +
-                '<div class="inv-art" style="background: radial-gradient(circle at 50% 42%, ' + bd.center + 'aa 0%, ' + bd.edge + '88 70%, #0d1424 100%);">' +
-                  '<img src="' + buildGiftOriginalUrl(it.giftId) + '" alt="' + escapeAttr(it.name) + '" loading="lazy" referrerpolicy="no-referrer" />' +
+                '<div class="inv-art" style="background: ' + buildBackdropStyle(it.backdropIdx || 0, 'card') + ';">' +
+                  '<img src="' + imgUrl + '" onerror="this.onerror=null;this.src=\'' + fallbackUrl + '\'" alt="' + escapeAttr(it.name) + '" loading="lazy" referrerpolicy="no-referrer" />' +
                 '</div>' +
                 '<div class="gift-meta">' +
                   '<span class="rarity-dot-text tier-' + it.rarity + '">' + escapeAttr(getRarityLabel(it.rarity)) + '</span>' +
-                  '<span style="font-family:var(--font-mono); font-size:0.78rem; color:#ffe380; font-weight:700;">' + formatNumber(it.price) + ' ⭐</span>' +
+                  '<span style="font-family:var(--font-mono); font-size:0.78rem; color:#ffe380; font-weight:700;">' + formatNumber(it.price) + ' ⭐' + skinMult + '</span>' +
                 '</div>' +
                 '<h3 class="gift-name" style="margin:0;">' + escapeAttr(it.name) + '</h3>' +
+                '<span class="inv-skin-line">' + escapeAttr(skinName + ' · ' + bd.name) + '</span>' +
                 '<div class="inv-actions">' +
                   '<button type="button" class="btn-mini upgrade" data-inv-upg="' + escapeAttr(it.uid) + '">' + escapeAttr(t('inv.btnUpgrade')) + '</button>' +
-                  '<button type="button" class="btn-mini" data-inv-skin="' + escapeAttr(it.giftId) + '">' + escapeAttr(t('inv.btnSkins')) + '</button>' +
+                  '<button type="button" class="btn-mini" data-inv-skin="' + escapeAttr(it.uid) + '">' + escapeAttr(t('inv.btnSkins')) + '</button>' +
                   '<button type="button" class="btn-mini sell btn-sell-full" data-inv-sell="' + escapeAttr(it.uid) + '">' + escapeAttr(t('inv.btnSell', { price: formatNumber(it.price) })) + '</button>' +
                 '</div>' +
               '</article>'
@@ -4783,7 +5671,10 @@
             state.upgLastResult = null;
             switchView('upgrade');
           }));
-          grid.querySelectorAll('[data-inv-skin]').forEach((b) => b.addEventListener('click', () => openGiftModal(b.getAttribute('data-inv-skin'), b)));
+          grid.querySelectorAll('[data-inv-skin]').forEach((b) => b.addEventListener('click', () => {
+            const it = state.inventory.find((x) => x.uid === b.getAttribute('data-inv-skin'));
+            if (it) openGiftModal(it.giftId, { model: it.model, modelRarity: it.modelRarity, backdropIdx: it.backdropIdx });
+          }));
           grid.querySelectorAll('[data-inv-sell]').forEach((b) => b.addEventListener('click', () => sellInventoryItem(b.getAttribute('data-inv-sell'))));
         }
 
@@ -4808,13 +5699,16 @@
           const srcArt = document.getElementById('upg-source-art');
           const srcMeta = document.getElementById('upg-source-meta');
           if (srcItem) {
-            const bd = BACKDROPS[srcItem.backdropIdx % BACKDROPS.length] || BACKDROPS[7];
+            const bd = BACKDROPS[(srcItem.backdropIdx || 0) % BACKDROPS.length] || BACKDROPS[7];
+            const imgUrl = buildItemImageUrl(srcItem);
+            const fallbackUrl = buildGiftOriginalUrl(srcItem.giftId);
             srcArt.className = 'upgrade-slot-art filled';
-            srcArt.style.background = 'radial-gradient(circle at 50% 42%, ' + bd.center + 'aa 0%, ' + bd.edge + '88 70%, #0d1424 100%)';
-            srcArt.innerHTML = '<img src="' + buildGiftOriginalUrl(srcItem.giftId) + '" alt="' + escapeAttr(srcItem.name) + '" referrerpolicy="no-referrer" />';
+            srcArt.style.background = buildBackdropStyle(srcItem.backdropIdx || 0, 'card');
+            srcArt.innerHTML = '<img src="' + imgUrl + '" onerror="this.onerror=null;this.src=\'' + fallbackUrl + '\'" alt="' + escapeAttr(srcItem.name) + '" referrerpolicy="no-referrer" />';
             srcMeta.innerHTML =
               '<div class="rarity-dot-text tier-' + srcItem.rarity + '">' + escapeAttr(getRarityLabel(srcItem.rarity)) + '</div>' +
-              '<h3 class="gift-name" style="margin:4px 0;">' + escapeAttr(srcItem.name) + '</h3>' +
+              '<h3 class="gift-name" style="margin:4px 0 2px;">' + escapeAttr(srcItem.name) + '</h3>' +
+              (srcItem.model && srcItem.model !== 'Original' ? '<div class="picker-tile-skin" style="font-size:0.74rem; margin-bottom:2px;">' + escapeAttr(srcItem.model) + '</div>' : '') +
               '<div style="font-family:var(--font-mono); color:#ffe380; font-weight:700;">' + formatNumber(srcItem.price) + ' ⭐</div>';
           } else {
             srcArt.className = 'upgrade-slot-art';
@@ -4828,7 +5722,8 @@
           const tgtMeta = document.getElementById('upg-target-meta');
           if (tgtGift) {
             tgtArt.className = 'upgrade-slot-art filled';
-            tgtArt.style.background = 'radial-gradient(circle at 50% 42%, ' + getTierColor(tgtGift.rarity) + '55 0%, #0d1424 100%)';
+            const tgtTint = getTierColor(tgtGift.rarity);
+            tgtArt.style.background = 'radial-gradient(circle at 50% 38%, ' + liftHexColor(tgtTint, 0.36, tgtTint) + 'aa 0%, #162039 68%, #0d1424 100%)';
             tgtArt.innerHTML = '<img src="' + buildGiftOriginalUrl(tgtGift.id) + '" alt="' + escapeAttr(tgtGift.name) + '" referrerpolicy="no-referrer" />';
             const multStr = srcItem ? (tgtGift.price / srcItem.price).toFixed(2) + '×' : '';
             tgtMeta.innerHTML =
@@ -4882,13 +5777,18 @@
               '</div>';
             document.getElementById('upg-go-cases-btn').addEventListener('click', () => switchView('cases'));
           } else {
-            invPicker.innerHTML = state.inventory.map((it) =>
-              '<button type="button" class="picker-tile tier-' + it.rarity + (it.uid === state.upgSourceUid ? ' selected' : '') + '" data-upg-pick-src="' + escapeAttr(it.uid) + '">' +
-                '<img src="' + buildGiftOriginalUrl(it.giftId) + '" alt="' + escapeAttr(it.name) + '" loading="lazy" referrerpolicy="no-referrer" />' +
-                '<span class="picker-tile-name">' + escapeAttr(it.name) + '</span>' +
-                '<span class="picker-tile-price">' + formatNumber(it.price) + ' ⭐</span>' +
-              '</button>'
-            ).join('');
+            invPicker.innerHTML = state.inventory.map((it) => {
+              const imgUrl = buildItemImageUrl(it);
+              const fallbackUrl = buildGiftOriginalUrl(it.giftId);
+              return (
+                '<button type="button" class="picker-tile tier-' + it.rarity + (it.uid === state.upgSourceUid ? ' selected' : '') + '" data-upg-pick-src="' + escapeAttr(it.uid) + '">' +
+                  '<img src="' + imgUrl + '" onerror="this.onerror=null;this.src=\'' + fallbackUrl + '\'" alt="' + escapeAttr(it.name) + '" loading="lazy" referrerpolicy="no-referrer" />' +
+                  '<span class="picker-tile-name">' + escapeAttr(it.name) + '</span>' +
+                  (it.model && it.model !== 'Original' ? '<span class="picker-tile-skin">' + escapeAttr(it.model) + '</span>' : '') +
+                  '<span class="picker-tile-price">' + formatNumber(it.price) + ' ⭐</span>' +
+                '</button>'
+              );
+            }).join('');
             invPicker.querySelectorAll('[data-upg-pick-src]').forEach((b) => b.addEventListener('click', () => {
               if (state.isSpinningUpgrade) return;
               state.upgSourceUid = b.getAttribute('data-upg-pick-src');
@@ -4971,23 +5871,29 @@
             if (currentIdx !== -1) state.inventory.splice(currentIdx, 1);
 
             if (outcome.won) {
+              const sk = pickRandomSkinForGift(tgtGift.id);
+              const upgradedPrice = computeSkinnedPrice(tgtGift.price, sk.modelRarity);
               const upgraded = {
                 uid: uid(),
                 giftId: tgtGift.id,
                 name: tgtGift.name,
-                price: tgtGift.price,
-                rarity: tgtGift.rarity,
-                backdropIdx: Math.floor(Math.random() * BACKDROPS.length),
+                basePrice: tgtGift.price,
+                price: upgradedPrice,
+                rarity: rarityFromPrice(upgradedPrice),
+                model: sk.model,
+                modelRarity: sk.modelRarity,
+                skinMult: sk.skinMult,
+                backdropIdx: sk.backdropIdx,
                 ts: Date.now(),
               };
               state.inventory.unshift(upgraded);
               state.upgSourceUid = upgraded.uid;
               state.stats.upgradeWins += 1;
               state.upgLastResult = 'win';
-              pushRecentDrop(upgraded);
+              pushRecentDrop(upgraded, { isSelf: true });
               sfxWin(true);
               launchConfetti(120);
-              showToast(t('toast.upgWin', { name: upgraded.name, price: formatNumber(upgraded.price) }), 'success');
+              showToast(t('toast.upgWin', { name: upgraded.name + (upgraded.model !== 'Original' ? ' · ' + upgraded.model : ''), price: formatNumber(upgraded.price) }), 'success');
             } else {
               state.upgSourceUid = null;
               state.stats.upgradeLosses += 1;
@@ -5007,18 +5913,22 @@
           }, durationMs + 140);
         }
 
-        // ==================== VIEW 4: MARKET (ALL 125 GIFTS) ====================
+        // ==================== VIEW 4: MARKET (ALL 125 GIFTS + 250 COLLECTIBLE SKINS) ====================
         function renderMarketFilters() {
           const bar = document.getElementById('market-cat-filters');
           if (!bar) return;
-          const opts = ['all', 'iconic', 'seasonal', 'classic', 'saved'];
+          const opts = ['all', 'iconic', 'seasonal', 'classic', 'skins', 'saved'];
           bar.innerHTML = opts.map((opt) => {
-            const label = opt === 'saved' ? t('gifts.filter.saved') + ' (' + state.favorites.length + ')' : t('gifts.filter.' + opt);
+            const label = opt === 'saved'
+              ? t('gifts.filter.saved') + ' (' + state.favorites.length + ')'
+              : opt === 'skins'
+                ? t('gifts.filter.skins') + ' (' + FEATURED_SKIN_EDITIONS.length + ')'
+                : t('gifts.filter.' + opt);
             return '<button type="button" class="filter-btn" data-m-cat="' + opt + '" aria-pressed="' + (state.marketCat === opt ? 'true' : 'false') + '">' + escapeAttr(label) + '</button>';
           }).join('');
           bar.querySelectorAll('[data-m-cat]').forEach((b) => b.addEventListener('click', () => {
             state.marketCat = b.getAttribute('data-m-cat');
-            state.marketVisible = state.marketCat === 'all' ? 20 : 200;
+            state.marketVisible = state.marketCat === 'all' || state.marketCat === 'skins' ? 24 : 200;
             renderMarketFilters();
             renderMarketGrid();
           }));
@@ -5031,8 +5941,10 @@
           const moreRow = document.getElementById('market-more-row');
           if (!grid) return;
 
-          const allMatches = filterAndSortGifts(GIFTS, {
-            category: state.marketCat,
+          const isSkinsMode = state.marketCat === 'skins';
+          const sourceList = isSkinsMode ? FEATURED_SKIN_EDITIONS : GIFTS;
+          const allMatches = filterAndSortGifts(sourceList, {
+            category: isSkinsMode ? 'all' : state.marketCat,
             query: state.marketQuery,
             sort: state.marketSort,
             favorites: state.favorites,
@@ -5049,30 +5961,50 @@
           }
 
           grid.innerHTML = shown.map((g, idx) => {
-            const bd = BACKDROPS[(idx * 5 + 6) % BACKDROPS.length];
-            const saved = state.favorites.includes(g.id);
+            const baseGiftId = g.giftId || g.id;
+            const bdIdx = Number.isFinite(g.backdropIdx) ? g.backdropIdx : (idx * 5 + 6) % BACKDROPS.length;
+            const bd = BACKDROPS[bdIdx] || BACKDROPS[7];
+            const saved = state.favorites.includes(baseGiftId);
+            const imgUrl = isSkinsMode ? buildModelPngUrl(g.name, g.model) : buildGiftOriginalUrl(baseGiftId);
+            const fallbackUrl = buildGiftOriginalUrl(baseGiftId);
+            const skinSub = isSkinsMode
+              ? '<span class="inv-skin-line" style="margin:0;">' + escapeAttr(g.model + ' · ' + formatRarityPercent(g.modelRarity)) + (g.skinMult > 1 ? ' · ×' + g.skinMult : '') + '</span>'
+              : '';
             return (
               '<article class="glass-card gift-card tier-' + g.rarity + '" style="cursor:default;">' +
-                '<button type="button" class="gift-art" data-open-skin="' + escapeAttr(g.id) + '" style="border:0; width:100%; cursor:pointer; background: radial-gradient(circle at 50% 42%, ' + bd.center + '66 0%, #0d1424 100%);" aria-label="' + escapeAttr(g.name) + ' skins">' +
-                  '<img src="' + buildGiftOriginalUrl(g.id) + '" alt="' + escapeAttr(g.name) + '" loading="lazy" referrerpolicy="no-referrer" />' +
+                '<button type="button" class="gift-art" data-open-skin="' + escapeAttr(baseGiftId) + '" data-skin-model="' + escapeAttr(g.model || 'Original') + '" data-skin-mr="' + (g.modelRarity || 0) + '" data-skin-bd="' + bdIdx + '" style="border:0; width:100%; cursor:pointer; background: ' + buildBackdropStyle(bdIdx, 'card') + ';" aria-label="' + escapeAttr(g.name) + ' skins">' +
+                  '<img src="' + imgUrl + '" onerror="this.onerror=null;this.src=\'' + fallbackUrl + '\'" alt="' + escapeAttr(g.name) + '" loading="lazy" referrerpolicy="no-referrer" />' +
                 '</button>' +
                 '<div class="gift-body">' +
                   '<div class="gift-meta">' +
                     '<span class="rarity-dot-text tier-' + g.rarity + '">' + escapeAttr(getRarityLabel(g.rarity)) + '</span>' +
-                    '<span class="gift-supply">' + (saved ? '★ ' : '') + '#' + g.id.slice(-4) + '</span>' +
+                    '<span class="gift-supply">' + (saved ? '★ ' : '') + '#' + baseGiftId.slice(-4) + '</span>' +
                   '</div>' +
                   '<h3 class="gift-name">' + escapeAttr(g.name) + '</h3>' +
+                  skinSub +
                   '<div class="market-actions">' +
-                    '<button type="button" class="btn-mini" data-open-skin="' + escapeAttr(g.id) + '">' + escapeAttr(t('market.skinsBtn')) + '</button>' +
-                    '<button type="button" class="btn-mini sell" data-buy-gift="' + escapeAttr(g.id) + '">' + escapeAttr(t('market.buyBtn', { price: formatNumber(g.price) })) + '</button>' +
+                    '<button type="button" class="btn-mini" data-open-skin="' + escapeAttr(baseGiftId) + '" data-skin-model="' + escapeAttr(g.model || 'Original') + '" data-skin-mr="' + (g.modelRarity || 0) + '" data-skin-bd="' + bdIdx + '">' + escapeAttr(t('market.skinsBtn')) + '</button>' +
+                    '<button type="button" class="btn-mini sell" data-buy-gift="' + escapeAttr(baseGiftId) + '" data-buy-model="' + escapeAttr(g.model || 'Original') + '" data-buy-mr="' + (g.modelRarity || 0) + '" data-buy-bd="' + bdIdx + '">' + escapeAttr(t('market.buyBtn', { price: formatNumber(g.price) })) + '</button>' +
                   '</div>' +
                 '</div>' +
               '</article>'
             );
           }).join('');
 
-          grid.querySelectorAll('[data-open-skin]').forEach((b) => b.addEventListener('click', () => openGiftModal(b.getAttribute('data-open-skin'), b)));
-          grid.querySelectorAll('[data-buy-gift]').forEach((b) => b.addEventListener('click', () => buyGift(b.getAttribute('data-buy-gift'))));
+          grid.querySelectorAll('[data-open-skin]').forEach((b) => b.addEventListener('click', () => {
+            openGiftModal(b.getAttribute('data-open-skin'), {
+              model: b.getAttribute('data-skin-model') || 'Original',
+              modelRarity: Number(b.getAttribute('data-skin-mr')) || 0,
+              backdropIdx: Number(b.getAttribute('data-skin-bd')) || 7,
+            });
+          }));
+          grid.querySelectorAll('[data-buy-gift]').forEach((b) => b.addEventListener('click', () => {
+            buyGift(b.getAttribute('data-buy-gift'), {
+              model: b.getAttribute('data-buy-model') || 'Original',
+              modelRarity: Number(b.getAttribute('data-buy-mr')) || 0,
+              backdropIdx: Number(b.getAttribute('data-buy-bd')) || 7,
+            });
+          }));
 
           if (moreRow) {
             const rem = allMatches.length - shown.length;
@@ -5153,7 +6085,7 @@
             }
           } else if (state.studio.tab === 'backdrops') {
             gridHtml = BACKDROPS.map((b, idx) => ({ b, idx })).filter(({ b }) => !q || b.name.toLowerCase().includes(q)).map(({ b, idx }) =>
-              '<button type="button" class="skin-tile ' + (state.studio.backdropIdx === idx ? 'active' : '') + '" data-pick-backdrop="' + idx + '"><div class="backdrop-swatch" style="background: radial-gradient(circle at 50% 42%, ' + b.center + ' 0%, ' + b.edge + ' 100%);"></div><span class="skin-tile-name">' + escapeAttr(b.name) + '</span><span class="skin-tile-rarity">' + escapeAttr(b.center) + '</span></button>'
+              '<button type="button" class="skin-tile ' + (state.studio.backdropIdx === idx ? 'active' : '') + '" data-pick-backdrop="' + idx + '"><div class="backdrop-swatch" style="background: ' + buildBackdropStyle(idx, 'swatch') + ';"></div><span class="skin-tile-name">' + escapeAttr(b.name) + '</span><span class="skin-tile-rarity">' + escapeAttr(b.center) + '</span></button>'
             ).join('') || '<div class="skins-status-box">' + escapeAttr(t('modal.emptySkins')) + '</div>';
           } else {
             if (cache.status === 'loading') {
@@ -5170,7 +6102,7 @@
           container.innerHTML =
             '<div class="gift-modal-grid">' +
               '<div class="studio-preview-col">' +
-                '<div class="modal-art-frame" style="background: radial-gradient(circle at 50% 42%, ' + bd.center + ' 0%, ' + bd.edge + ' 100%);">' +
+                '<div class="modal-art-frame" style="background: ' + buildBackdropStyle(state.studio.backdropIdx, 'studio') + ';">' +
                   '<div class="pattern-layer" style="background-image: ' + patternBg + ';"></div>' +
                   '<span class="studio-preview-badge">' + escapeAttr(rarityBadge) + '</span>' +
                   '<img class="studio-main-img" src="' + mainImgUrl + '" alt="' + escapeAttr(gift.name) + '" referrerpolicy="no-referrer" />' +
@@ -5246,11 +6178,21 @@
           });
         }
 
-        function openGiftModal(id) {
+        function openGiftModal(id, presetSkin) {
           const gift = giftById.get(id);
           if (!gift) return;
           state.activeGiftId = id;
-          state.studio = { tab: 'models', search: '', model: 'Original', modelRarity: 0, backdropIdx: Math.max(0, BACKDROPS.findIndex((b) => b.name === 'Sapphire')), pattern: '', patternRarity: 0 };
+          const defaultBd = Math.max(0, BACKDROPS.findIndex((b) => b.name === 'Sapphire'));
+          const initBd = presetSkin && Number.isFinite(presetSkin.backdropIdx) ? presetSkin.backdropIdx : defaultBd;
+          state.studio = {
+            tab: 'models',
+            search: '',
+            model: (presetSkin && presetSkin.model) || 'Original',
+            modelRarity: (presetSkin && Number(presetSkin.modelRarity)) || 0,
+            backdropIdx: initBd,
+            pattern: '',
+            patternRarity: 0,
+          };
           renderGiftModalBody(gift);
           document.getElementById('gift-modal').classList.add('open');
           document.body.classList.add('modal-open');
@@ -5282,6 +6224,7 @@
         }
 
         function closeModals() {
+          stopAutoSpin(false);
           document.querySelectorAll('.modal-backdrop.open').forEach((m) => m.classList.remove('open'));
           document.body.classList.remove('modal-open');
           state.activeGiftId = null;
@@ -5436,9 +6379,35 @@
         document.querySelectorAll('.modal-backdrop').forEach((bd) => bd.addEventListener('click', (e) => { if (e.target === bd) closeModals(); }));
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModals(); });
 
+        // Simulated Live Drops & Online Counter Auto-Loop
+        let liveFeedTimerId = 0;
+        let onlineTimerId = 0;
+        function scheduleNextLiveDrop() {
+          const delayMs = 2200 + Math.floor(Math.random() * 2100);
+          liveFeedTimerId = window.setTimeout(() => {
+            const simDrop = generateSimulatedLiveDrop(CASES);
+            pushRecentDrop(simDrop, { caseId: simDrop.caseId, user: simDrop.user, isSelf: false });
+            if (state.activeView === 'cases') {
+              renderLiveDrops();
+            }
+            scheduleNextLiveDrop();
+          }, delayMs);
+        }
+        function startLiveFeedLoops() {
+          clearTimeout(liveFeedTimerId);
+          clearInterval(onlineTimerId);
+          scheduleNextLiveDrop();
+          onlineTimerId = window.setInterval(() => {
+            state.onlineCount = updateOnlineCount(state.onlineCount);
+            const el = document.getElementById('online-count-val');
+            if (el) el.textContent = formatNumber(state.onlineCount);
+          }, 3400);
+        }
+
         // Boot
         applyStaticTranslations();
         renderCasesView();
+        startLiveFeedLoops();
       })();
     </script>
 
