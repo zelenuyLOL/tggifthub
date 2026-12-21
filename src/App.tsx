@@ -5,6 +5,7 @@ const ADMIN_TELEGRAM_ID = 7949825228;
 interface SavedState {
   stars: number;
   gifts: string[];
+  adminBonusClaimed?: boolean;
 }
 
 const GIFTS = ['🧸 Ведмедик', '🌹 Троянда', '💎 Кристал', '🚀 Ракета'];
@@ -12,22 +13,31 @@ const GIFTS = ['🧸 Ведмедик', '🌹 Троянда', '💎 Крист�
 export default function App() {
   const tg = (window as any)?.Telegram?.WebApp;
   const tgUser = tg?.initDataUnsafe?.user;
-  const userId = tgUser?.id ? String(tgUser.id) : 'guest';
-  const isAdmin = tgUser?.id === ADMIN_TELEGRAM_ID;
-  const storageKey = `starvault_v1_${userId}`;
+  const numericId = typeof tgUser?.id === 'number' ? tgUser.id : Number(tgUser?.id);
+  const hasTgId = Number.isFinite(numericId) && numericId > 0;
+  const userId = hasTgId ? String(numericId) : 'guest';
+  const isAdmin = hasTgId && numericId === ADMIN_TELEGRAM_ID;
+  const storageKey = `starvault_v2_${userId}`;
 
   const [state, setState] = useState<SavedState>(() => {
     try {
       const raw = localStorage.getItem(storageKey);
       if (raw) {
         const parsed = JSON.parse(raw);
+        const baseStars = typeof parsed.stars === 'number' ? parsed.stars : 0;
+        const claimed = Boolean(parsed.adminBonusClaimed);
         return {
-          stars: typeof parsed.stars === 'number' ? parsed.stars : isAdmin ? 1000 : 0,
+          stars: isAdmin && !claimed ? baseStars + 1000 : baseStars,
           gifts: Array.isArray(parsed.gifts) ? parsed.gifts : [],
+          adminBonusClaimed: isAdmin ? true : claimed,
         };
       }
     } catch {}
-    return { stars: isAdmin ? 1000 : 0, gifts: [] };
+    return {
+      stars: isAdmin ? 1000 : 0,
+      gifts: [],
+      adminBonusClaimed: isAdmin,
+    };
   });
 
   useEffect(() => {
@@ -44,6 +54,7 @@ export default function App() {
   const buyGift = (gift: string, price: number) => {
     if (state.stars < price) return;
     setState((prev) => ({
+      ...prev,
       stars: prev.stars - price,
       gifts: [...prev.gifts, gift],
     }));
@@ -52,8 +63,12 @@ export default function App() {
   return (
     <div style={{ padding: 16, fontFamily: 'sans-serif' }}>
       <h2>StarVault Gifts</h2>
-      <p>ID: {userId} {isAdmin ? '(Admin)' : ''}</p>
-      <p>Баланс: <strong>{state.stars} ⭐</strong></p>
+      <p>
+        ID: {userId} {isAdmin ? '(Admin)' : '(Not admin)'}
+      </p>
+      <p>
+        Баланс: <strong>{state.stars} ⭐</strong>
+      </p>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 16 }}>
         {GIFTS.map((gift, idx) => {
