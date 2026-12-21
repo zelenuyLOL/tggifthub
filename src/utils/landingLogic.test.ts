@@ -24,6 +24,7 @@ function loadAppData() {
     Number,
     Math,
     Set,
+    Map,
     Array,
     String,
     Object,
@@ -45,6 +46,14 @@ function loadAppData() {
       computeGiftPrice,
       computeSkinMultiplier,
       computeSkinnedPrice,
+      TG_SYMBOLS,
+      computeBackdropRarityPermille,
+      computeBackdropMultiplier,
+      computeSymbolMultiplier,
+      computeGiftTraitPrice,
+      buildSymbolTileDataUri,
+      isValid99Target,
+      getEffectiveUpgradeChance,
       buildItemImageUrl,
       hexLuminance,
       liftHexColor,
@@ -57,9 +66,15 @@ function loadAppData() {
       rollCaseDropWithSkin,
       generateSimulatedLiveDrop,
       buildRouletteStrip,
+      ROULETTE_PATTERNS,
+      ROULETTE_NEEDLES,
+      ROULETTE_CARD_STYLES,
+      ROULETTE_SOUND_PROFILES,
+      ROULETTE_MOTION_MODES,
       computeUpgradeChance,
       rollUpgradeOutcome,
       findNearestUpgradeTarget,
+      findExtremeUpgradeTarget,
       computeInventoryValue,
       sanitizeBalanceInput,
       filterAndSortCases,
@@ -72,7 +87,27 @@ function loadAppData() {
       buildPatternPngUrl,
       toggleFavorite,
       validateStarsAmount,
-      validateUsername
+      validateUsername,
+      MAX_PINNED_NFTS,
+      DAILY_COOLDOWN_MS,
+      VAULT_COOLDOWN_MS,
+      DAILY_REWARDS,
+      VAULT_CHEST_REWARDS,
+      DOT_ROUND_SEC,
+      DOT_COOLDOWN_MS,
+      DOT_QUEST_MIN_HITS,
+      EARN_QUESTS,
+      getDotSize,
+      computeDotPosition,
+      computeDotRoundReward,
+      canClaimDaily,
+      getNextDailyStreak,
+      formatCooldown,
+      rollVaultReward,
+      getQuestProgress,
+      sanitizeUsername,
+      togglePinnedNft,
+      sanitizeProfile
     };`,
     ctx
   );
@@ -161,12 +196,19 @@ test('roulette RNG, upgrade chance/angle math, balance sanitizer, and filters wo
   assert.equal(strip.length, 46);
   assert.equal(strip[36].giftId, highDrop.giftId);
 
-  // Upgrade chance math (2x -> 48%, clamps [5, 85], 0 when invalid)
+  // Upgrade chance math (2x -> 48%, clamps [1, 99], 0 when invalid)
   assert.equal(app.computeUpgradeChance(1000, 2000), 48);
   assert.equal(app.computeUpgradeChance(1000, 1000), 0);
   assert.equal(app.computeUpgradeChance(1000, 500), 0);
-  assert.equal(app.computeUpgradeChance(100, 50000), 5);
-  assert.equal(app.computeUpgradeChance(1000, 1050), 85);
+  assert.equal(app.computeUpgradeChance(100, 50000), 1);
+  assert.equal(app.computeUpgradeChance(1000, 1050), 91);
+  const ext99 = app.findExtremeUpgradeTarget(app.GIFTS, 1000, 99);
+  const ext1 = app.findExtremeUpgradeTarget(app.GIFTS, 1000, 1);
+  assert.ok(ext99 && ext1 && ext99.price < ext1.price);
+  assert.equal(app.rollUpgradeOutcome(1, () => 0.005).won, true);
+  assert.equal(app.rollUpgradeOutcome(1, () => 0.5).won, false);
+  assert.equal(app.rollUpgradeOutcome(99, () => 0.5).won, true);
+  assert.equal(app.rollUpgradeOutcome(99, () => 0.995).won, false);
 
   // Upgrade wheel outcome lands strictly inside WIN or LOSE sector
   const winOut = app.rollUpgradeOutcome(48, () => 0.2);
@@ -300,4 +342,200 @@ test('all 50 cases have unique hero artwork, unique backdrops, lifted dark gradi
     assert.ok(!/\(50\)/.test(app.I18N[lang]['tier.all']));
   }
 });
+
+test('all 50 cases have unique roulette skins, 5 3D scene labels exist, and hero balance CTA is renamed', () => {
+  const skinIds = new Set<string>();
+  const skinNamesUa = new Set<string>();
+  const skinNamesEn = new Set<string>();
+  const skinBgs = new Set<string>();
+  const validPatterns = new Set(app.ROULETTE_PATTERNS);
+  const validNeedles = new Set(app.ROULETTE_NEEDLES);
+  const validCards = new Set(app.ROULETTE_CARD_STYLES);
+  const validSounds = new Set(app.ROULETTE_SOUND_PROFILES);
+  const validMotions = new Set(app.ROULETTE_MOTION_MODES.map((m: { key: string }) => m.key));
+
+  for (const c of app.CASES) {
+    const rs = c.rouletteSkin;
+    assert.ok(rs, `Missing rouletteSkin on case ${c.id}`);
+    assert.ok(!skinIds.has(rs.id), `Duplicate rouletteSkin.id ${rs.id}`);
+    assert.ok(!skinNamesUa.has(rs.name.ua), `Duplicate rouletteSkin UA name ${rs.name.ua}`);
+    assert.ok(!skinNamesEn.has(rs.name.en), `Duplicate rouletteSkin EN name ${rs.name.en}`);
+    assert.ok(!skinBgs.has(rs.bgCss), `Duplicate rouletteSkin bgCss on ${c.id}`);
+    skinIds.add(rs.id);
+    skinNamesUa.add(rs.name.ua);
+    skinNamesEn.add(rs.name.en);
+    skinBgs.add(rs.bgCss);
+    assert.ok(validPatterns.has(rs.pattern), `Invalid pattern ${rs.pattern}`);
+    assert.ok(validNeedles.has(rs.needle), `Invalid needle ${rs.needle}`);
+    assert.ok(validCards.has(rs.cardStyle), `Invalid cardStyle ${rs.cardStyle}`);
+    assert.ok(validSounds.has(rs.sound), `Invalid sound ${rs.sound}`);
+    assert.ok(validMotions.has(rs.motion), `Invalid motion ${rs.motion}`);
+  }
+  assert.equal(skinIds.size, 50);
+  assert.equal(skinNamesUa.size, 50);
+  assert.equal(skinNamesEn.size, 50);
+  assert.equal(skinBgs.size, 50);
+
+  // 5 3D background scene translations
+  for (let i = 0; i < 5; i++) {
+    assert.ok(app.I18N.ua[`scene.${i}`], `Missing UA scene.${i}`);
+    assert.ok(app.I18N.en[`scene.${i}`], `Missing EN scene.${i}`);
+  }
+
+  // Hero balance button renamed to Top Up Balance / Поповнити баланс
+  assert.equal(app.I18N.ua['hero.ctaBalance'], 'Поповнити баланс');
+  assert.equal(app.I18N.en['hero.ctaBalance'], 'Top Up Balance');
+  assert.ok(!indexHtml.includes('Налаштувати баланс'));
+  assert.ok(indexHtml.includes('data-testid="upg-btn-99"'));
+  assert.ok(indexHtml.includes('data-testid="upg-btn-1"'));
+  assert.ok(indexHtml.includes('data-testid="bg-scene-switcher"'));
+});
+
+test('symbols, backdrop+symbol+skin trait pricing, gift animations, and strict 99% upgrade guard work', () => {
+  // 32 official-style symbols with valid SVG paths & rarity
+  assert.ok(app.TG_SYMBOLS.length >= 30);
+  for (const s of app.TG_SYMBOLS) {
+    assert.ok(s.name && s.ua && s.svg && s.rarityPermille > 0);
+  }
+  const tile = app.buildSymbolTileDataUri(0, 0);
+  assert.ok(tile.startsWith("url('data:image/svg+xml,"));
+  assert.ok(!tile.includes('"'), 'symbol tile URI must not contain double quotes that break style="" attributes');
+
+  // Price strictly depends on skin + backdrop + symbol
+  const base = 1000;
+  const rareBdIdx = app.BACKDROPS.findIndex((b: { name: string }) => b.name === 'Black');
+  const commonBdIdx = app.BACKDROPS.findIndex((b: { name: string }) => b.name === 'Ivory White');
+  assert.ok(app.computeBackdropMultiplier(rareBdIdx) > app.computeBackdropMultiplier(commonBdIdx));
+  assert.ok(app.computeSymbolMultiplier(3) > app.computeSymbolMultiplier(28));
+
+  const commonCombo = app.computeGiftTraitPrice(base, 30, commonBdIdx, 28);
+  const betterSkin = app.computeGiftTraitPrice(base, 3, commonBdIdx, 28);
+  const betterBackdrop = app.computeGiftTraitPrice(base, 30, rareBdIdx, 28);
+  const betterSymbol = app.computeGiftTraitPrice(base, 30, commonBdIdx, 3);
+  const godRoll = app.computeGiftTraitPrice(base, 3, rareBdIdx, 3);
+  assert.equal(commonCombo.price, 1000);
+  assert.ok(betterSkin.price > commonCombo.price);
+  assert.ok(betterBackdrop.price > commonCombo.price);
+  assert.ok(betterSymbol.price > commonCombo.price);
+  assert.ok(godRoll.price > betterSkin.price);
+  assert.ok(godRoll.totalMult > 2.4);
+
+  // Drops & market editions carry symbol + backdrop + trait multipliers
+  const drop = app.rollCaseDropWithSkin(app.CASES[0], () => 0.15);
+  assert.ok(drop.symbol && drop.symbolRarity > 0 && drop.backdropMult >= 1 && drop.symbolMult >= 1 && drop.totalMult >= 1);
+  const editions = app.buildFeaturedSkinEditions(app.GIFTS, app.GIFT_SKINS);
+  assert.ok(editions[0].symbol && editions[0].backdropMult >= 1 && editions[0].totalMult >= 1);
+  const live = app.generateSimulatedLiveDrop(app.CASES, () => 0.42);
+  assert.ok(live.symbol && Number.isFinite(live.symbolIdx));
+
+  // Strict 99% upgrade guard: NEVER applies 99% to a 2x+ jump!
+  assert.equal(app.isValid99Target(1000, 1130), true);
+  assert.equal(app.isValid99Target(1000, 1250), true);
+  assert.equal(app.isValid99Target(1000, 2000), false);
+  assert.equal(app.getEffectiveUpgradeChance(1000, 1130, 99), 99);
+  assert.equal(app.getEffectiveUpgradeChance(1000, 2000, 99), 48);
+  assert.equal(app.getEffectiveUpgradeChance(1000, 2000, 1), 1);
+  // Durov's Cap (24,000) -> next gift is Plush Pepe (42,000, 1.75x) -> MUST return null for 99%!
+  assert.equal(app.findExtremeUpgradeTarget(app.GIFTS, 24000, 99), null);
+
+  // Living gift animation CSS & symbol watermark classes exist
+  for (const token of ['@keyframes giftBob', '@keyframes giftFloat', '@keyframes giftLegendFloat', '@keyframes giftMythicFloat', '@keyframes symDrift', '.sym-watermark', 'prefers-reduced-motion']) {
+    assert.ok(indexHtml.includes(token), `Missing CSS animation token: ${token}`);
+  }
+});
+
+test('timed Dot Rush earn hub, contracts, telegram profile NFT pinning, static symbols/gifts except inventory preview, and perf work', () => {
+  // Dot Rush constants, shrinking dot sizes, safe jump positioning, and exact 1:1 reward
+  assert.equal(app.DOT_ROUND_SEC, 15);
+  assert.equal(app.DOT_COOLDOWN_MS, 60 * 1000);
+  assert.equal(app.DOT_QUEST_MIN_HITS, 10);
+  assert.equal(app.getDotSize(0), 44);
+  assert.equal(app.getDotSize(6), 38);
+  assert.equal(app.getDotSize(12), 34);
+  assert.equal(app.getDotSize(18), 30);
+  assert.equal(app.getDotSize(25), 26);
+
+  const p1 = app.computeDotPosition(undefined, undefined, () => 0.5);
+  assert.ok(p1.x >= 12 && p1.x <= 88 && p1.y >= 16 && p1.y <= 84);
+  // Same RNG should still jump away from previous spot
+  const p2 = app.computeDotPosition(p1.x, p1.y, () => 0.5);
+  assert.ok(Math.hypot(p2.x - p1.x, p2.y - p1.y) >= 20);
+  assert.ok(p2.x >= 12 && p2.x <= 88 && p2.y >= 16 && p2.y <= 84);
+
+  // Exact 1 tapped dot = 1 Star
+  assert.equal(app.computeDotRoundReward(0), 0);
+  assert.equal(app.computeDotRoundReward(14), 14);
+  assert.equal(app.computeDotRoundReward(-3), 0);
+
+  // Daily streak & 60-minute harsh 5-chest vault rewards (3 empty chests!)
+  assert.equal(app.DAILY_COOLDOWN_MS, 24 * 60 * 60 * 1000);
+  assert.equal(app.VAULT_COOLDOWN_MS, 60 * 60 * 1000);
+  assert.deepEqual(Array.from(app.DAILY_REWARDS), [2, 3, 5, 8, 12, 18, 30]);
+  assert.deepEqual(Array.from(app.VAULT_CHEST_REWARDS), [0, 0, 0, 2, 5]);
+  assert.equal(app.canClaimDaily(0, 10000), true);
+  assert.equal(app.canClaimDaily(10000, 15000), false);
+  assert.equal(app.canClaimDaily(0, 25 * 3600 * 1000), true);
+  assert.equal(app.getNextDailyStreak(0, 0, 1000), 1);
+  assert.equal(app.getNextDailyStreak(2, 1000, 25 * 3600 * 1000), 3);
+  assert.equal(app.getNextDailyStreak(7, 1000, 25 * 3600 * 1000), 1);
+  assert.equal(app.formatCooldown(95000), '1m 35s');
+  assert.equal(app.rollVaultReward(() => 0.0), 0);
+  assert.equal(app.rollVaultReward(() => 0.5), 0);
+  assert.equal(app.rollVaultReward(() => 0.99), 5);
+
+  // 10-contract quests list including Dot Rush contract
+  assert.equal(app.EARN_QUESTS.length, 10);
+  assert.equal(app.EARN_QUESTS[0].id, 'open25');
+  assert.equal(app.EARN_QUESTS[4].id, 'dots3');
+  assert.equal(app.EARN_QUESTS[4].metric, 'dotRoundsWon');
+  assert.equal(app.EARN_QUESTS[9].id, 'streak7');
+  const qp = app.getQuestProgress(app.EARN_QUESTS[0], { opened: 30, claimedQuests: [] });
+  assert.equal(qp.cur, 25);
+  assert.equal(qp.done, true);
+  assert.equal(qp.claimed, false);
+  assert.equal(qp.pct, 100);
+
+  // Telegram profile sanitization & NFT pinning (max 6)
+  assert.equal(app.sanitizeUsername('@@My Cool_Tag!'), 'MyCool_Tag');
+  const inv = [1, 2, 3, 4, 5, 6, 7].map((i) => ({ uid: `u${i}` }));
+  let pins: string[] = [];
+  for (let i = 1; i <= 6; i++) {
+    const r = app.togglePinnedNft(pins, `u${i}`, app.MAX_PINNED_NFTS);
+    assert.equal(r.status, 'pinned');
+    pins = r.list;
+  }
+  assert.equal(app.togglePinnedNft(pins, 'u7', app.MAX_PINNED_NFTS).status, 'limit');
+  const unpin = app.togglePinnedNft(pins, 'u3', app.MAX_PINNED_NFTS);
+  assert.equal(unpin.status, 'unpinned');
+  assert.equal(unpin.list.includes('u3'), false);
+
+  const prof = app.sanitizeProfile({ name: 'Dima', username: '@dima_tg', pinnedUids: ['u1', 'ghost', 'u1'], avatarGiftUid: 'ghost', statusGiftUid: 'u2' }, inv);
+  assert.deepEqual(prof.pinnedUids, ['u1']);
+  assert.equal(prof.avatarGiftUid, null);
+  assert.equal(prof.statusGiftUid, 'u2');
+
+  // UI & perf contracts: Dot Rush default tab, NO math trial, NO cookie tapper, static symbols/gifts except inventory preview modal
+  assert.equal(indexHtml.includes('id="balance-form"'), false);
+  assert.equal(indexHtml.includes('id="inv-metric-sold"'), false);
+  assert.equal(indexHtml.includes('tap-star-btn'), false);
+  assert.equal(indexHtml.includes('data-earn-tab="tap"'), false);
+  assert.equal(indexHtml.includes('data-earn-tab="trial"'), false);
+  assert.ok(indexHtml.includes('id="inv-metric-pinned"'));
+  assert.ok(indexHtml.includes('id="view-profile"'));
+  assert.ok(indexHtml.includes('id="header-profile-btn"'));
+  assert.ok(indexHtml.includes('data-earn-tab="dots"'));
+  assert.ok(indexHtml.includes('data-earn-tab="quests"'));
+  assert.ok(indexHtml.includes('data-earn-tab="bonus"'));
+  assert.ok(indexHtml.includes('data-testid="dots-start-btn"'));
+  assert.ok(indexHtml.includes('data-testid="dot-target"'));
+  assert.ok(indexHtml.includes('.roulette-card .sym-watermark'));
+  assert.ok(indexHtml.includes('#gift-modal.is-inventory-preview .modal-art-frame.tier-mythic .studio-main-img'));
+  assert.ok(indexHtml.includes('{ fromInventory: true }'));
+  assert.ok(indexHtml.includes('content-visibility: auto;'));
+  assert.ok(indexHtml.includes('_symbolTileCache'));
+  assert.ok(indexHtml.includes('document.hidden'));
+  assert.equal(app.buildSymbolTileDataUri(3, 5), app.buildSymbolTileDataUri(3, 5));
+});
+
+
 
