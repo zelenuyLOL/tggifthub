@@ -107,7 +107,12 @@ function loadAppData() {
       getQuestProgress,
       sanitizeUsername,
       togglePinnedNft,
-      sanitizeProfile
+      sanitizeProfile,
+      TG_THEME_COLORS,
+      extractTelegramUserProfile,
+      shouldApplyTelegramProfile,
+      buildTgCloudSnapshot,
+      resolveInitialLayoutMode
     };`,
     ctx
   );
@@ -537,5 +542,71 @@ test('timed Dot Rush earn hub, contracts, telegram profile NFT pinning, static s
   assert.equal(app.buildSymbolTileDataUri(3, 5), app.buildSymbolTileDataUri(3, 5));
 });
 
+test('Telegram Mini App SDK integration, safe profile sync, CloudStorage snapshot, and bot launcher are valid', () => {
+  assert.ok(indexHtml.includes('https://telegram.org/js/telegram-web-app.js'));
+  assert.ok(indexHtml.includes('viewport-fit=cover'));
+  assert.ok(indexHtml.includes('initTelegramMiniApp();'));
+  assert.equal(app.TG_THEME_COLORS.headerColor, '#070b14');
 
+  // Safe extraction from Telegram initDataUnsafe
+  assert.equal(app.extractTelegramUserProfile(null), null);
+  assert.equal(app.extractTelegramUserProfile({ user: {} }), null);
+  const tgUser = app.extractTelegramUserProfile({
+    user: { id: 987654321, first_name: 'Taras', last_name: 'K', username: 'taras_nft', is_premium: true, language_code: 'uk', photo_url: 'https://t.me/i/userpic/taras.jpg' },
+  });
+  assert.equal(tgUser.name, 'Taras K');
+  assert.equal(tgUser.username, 'taras_nft');
+  assert.equal(tgUser.verified, true);
+  assert.equal(tgUser.lang, 'ua');
+  assert.equal(tgUser.photoUrl, 'https://t.me/i/userpic/taras.jpg');
 
+  // Reject unsafe non-HTTPS avatar URLs
+  const unsafe = app.extractTelegramUserProfile({ user: { id: 123456, first_name: 'A', photo_url: 'javascript:alert(1)' } });
+  assert.equal(unsafe.photoUrl, '');
+  assert.equal(unsafe.username, 'tg_123456');
+
+  // Apply only if user hasn't customized their handle yet
+  assert.equal(app.shouldApplyTelegramProfile({ username: 'star_collector', customizedHandle: false }, tgUser), true);
+  assert.equal(app.shouldApplyTelegramProfile({ username: 'custom_tag', customizedHandle: true }, tgUser), false);
+  assert.equal(app.shouldApplyTelegramProfile({ username: 'star_collector', customizedHandle: false }, null), false);
+
+  // CloudStorage compact snapshot fits well under Telegram's 4KB limit
+  const snap = app.buildTgCloudSnapshot({ balance: 5006, stats: { opened: 12, upgradeWins: 3, upgradeLosses: 4 }, earn: { earnedStars: 25, bestDots: 14 } });
+  assert.ok(snap.length > 0 && snap.length <= 3800);
+  assert.deepEqual(JSON.parse(snap), { b: 5006, o: 12, w: 3, l: 4, e: 25, d: 14 });
+
+  // Bot launcher exists and contains zero hardcoded tokens
+  const botSrc = fs.readFileSync(path.resolve(process.cwd(), 'bot.mjs'), 'utf8');
+  assert.ok(botSrc.includes('TELEGRAM_BOT_TOKEN'));
+  assert.ok(botSrc.includes('setChatMenuButton'));
+  assert.ok(botSrc.includes('web_app'));
+  assert.equal(/симулятор/i.test(botSrc), false);
+});
+
+test('fresh start uses 0 balance and empty inventory, footer says Protected without simulator, and phone layout mode works', () => {
+  // Fresh state starts empty with bumped storage key
+  assert.ok(indexHtml.includes('const STARTING_BALANCE = 0;'));
+  assert.ok(indexHtml.includes("const STORAGE_STATE_KEY = 'tggifts_casehub_state_v2';"));
+  assert.match(indexHtml, /function createStarterInventory\(\)\s*\{\s*return \[\];\s*\}/);
+  assert.ok(indexHtml.includes('data-testid="header-balance-val">0</span>'));
+
+  // Footer removes simulator wording in both UA and EN and displays Protected
+  assert.equal(app.I18N.ua['footer.disclaimer'], 'Захищено.');
+  assert.equal(app.I18N.en['footer.disclaimer'], 'Protected.');
+  for (const lang of ['ua', 'en'] as const) {
+    for (const key of ['footer.copy', 'footer.copyright', 'footer.disclaimer']) {
+      assert.equal(/симулятор|simulator/i.test(app.I18N[lang][key]), false, `Unexpected simulator text in ${lang}.${key}`);
+    }
+  }
+
+  // Phone layout mode markup, CSS, and pure resolver logic
+  assert.ok(indexHtml.includes('id="layout-mode-btn"'));
+  assert.ok(indexHtml.includes('id="mobile-bottom-nav"'));
+  assert.ok(indexHtml.includes('id="mob-bottom-inv-badge"'));
+  assert.ok(indexHtml.includes('html.is-mobile-layout'));
+  assert.equal(app.resolveInitialLayoutMode('mobile', 1440, false), 'mobile');
+  assert.equal(app.resolveInitialLayoutMode('desktop', 390, true), 'desktop');
+  assert.equal(app.resolveInitialLayoutMode(null, 1440, false), 'desktop');
+  assert.equal(app.resolveInitialLayoutMode(null, 640, false), 'mobile');
+  assert.equal(app.resolveInitialLayoutMode(null, 1440, true), 'mobile');
+});

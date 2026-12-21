@@ -2,7 +2,8 @@
 <html lang="uk" data-lang="ua">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <title>StarVault — Telegram Gifts, Roulette &amp; Skin Studio</title>
     <meta
       name="description"
@@ -4134,6 +4135,394 @@
         .earn-upgrades-grid { grid-template-columns: 1fr; }
         .daily-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
       }
+      /* Telegram Mini App safe-area & compact WebView support */
+      html.is-tg-webapp body {
+        padding-top: var(--tg-content-safe-area-inset-top, env(safe-area-inset-top, 0px));
+        padding-bottom: var(--tg-content-safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+        overscroll-behavior-y: none;
+      }
+      html.is-tg-webapp .bg-scene-switcher {
+        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      }
+
+      /* ==================== LAYOUT MODE TOGGLE & PHONE APP MODE ==================== */
+      .layout-toggle-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 36px;
+        padding: 0 10px;
+        border-radius: 10px;
+        border: 1px solid rgba(56, 189, 248, 0.34);
+        background: rgba(56, 189, 248, 0.12);
+        color: #bae6fd;
+        font-family: var(--font-sans);
+        font-size: 0.76rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+        white-space: nowrap;
+      }
+      .layout-toggle-btn:hover {
+        background: rgba(56, 189, 248, 0.22);
+        border-color: rgba(56, 189, 248, 0.56);
+        color: #fff;
+      }
+      .layout-toggle-btn.is-active {
+        background: rgba(255, 184, 0, 0.18);
+        border-color: rgba(255, 184, 0, 0.48);
+        color: #ffe380;
+      }
+      .mobile-bottom-nav {
+        display: none;
+        position: fixed;
+        left: 50%;
+        bottom: 0;
+        transform: translateX(-50%);
+        width: 100%;
+        max-width: 430px;
+        z-index: 65;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        padding: 6px 6px calc(8px + env(safe-area-inset-bottom, 0px));
+        background: rgba(7, 11, 20, 0.94);
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+      .mob-nav-item {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        padding: 6px 2px;
+        border: 0;
+        border-radius: 10px;
+        background: transparent;
+        color: rgba(148, 163, 184, 0.88);
+        font-family: var(--font-sans);
+        font-size: 0.65rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: color 140ms ease, background 140ms ease;
+      }
+      .mob-nav-item.active {
+        color: #38bdf8;
+        background: rgba(56, 189, 248, 0.12);
+      }
+      .mob-nav-badge {
+        position: absolute;
+        top: 2px;
+        right: 14%;
+        min-width: 15px;
+        height: 15px;
+        padding: 0 4px;
+        border-radius: 999px;
+        background: #ffb800;
+        color: #111827;
+        font-family: var(--font-mono);
+        font-size: 0.58rem;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .mob-nav-badge:empty {
+        display: none;
+      }
+
+      /* Phone layout mode — works identically on real phones and desktop preview */
+      html.is-mobile-layout .mobile-bottom-nav {
+        display: grid;
+      }
+      html.is-mobile-layout .bg-scene-switcher {
+        display: none !important;
+      }
+      html.is-mobile-layout header.navbar {
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        width: 100%;
+        max-width: 430px;
+        border-left: 1px solid rgba(255, 255, 255, 0.08);
+        border-right: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(7, 11, 20, 0.94);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+      }
+      html.is-mobile-layout header.navbar .container {
+        padding: 0 12px;
+      }
+      html.is-mobile-layout header.navbar .nav-inner {
+        gap: 8px;
+      }
+      html.is-mobile-layout header.navbar nav[aria-label="Primary navigation"],
+      html.is-mobile-layout header.navbar .lang-switch,
+      html.is-mobile-layout .nav-profile-handle,
+      html.is-mobile-layout #sound-toggle-btn {
+        display: none !important;
+      }
+      html.is-mobile-layout .mobile-menu-btn {
+        display: inline-flex !important;
+        width: 34px;
+        height: 34px;
+      }
+      html.is-mobile-layout .layout-toggle-lbl {
+        display: none;
+      }
+      html.is-mobile-layout .layout-toggle-btn {
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        justify-content: center;
+      }
+      html.is-mobile-layout .brand {
+        gap: 7px;
+      }
+      html.is-mobile-layout .brand-mark {
+        width: 30px;
+        height: 30px;
+      }
+      html.is-mobile-layout .brand span:last-child {
+        font-size: 0.96rem;
+      }
+      html.is-mobile-layout .nav-actions {
+        gap: 6px !important;
+      }
+      html.is-mobile-layout .nav-profile-btn {
+        padding: 2px 5px 2px 2px;
+        gap: 2px;
+      }
+      html.is-mobile-layout .nav-profile-avatar {
+        width: 28px;
+        height: 28px;
+        font-size: 0.68rem;
+      }
+      html.is-mobile-layout .balance-btn {
+        height: 34px;
+        padding: 0 9px;
+        font-size: 0.78rem;
+      }
+      html.is-mobile-layout main,
+      html.is-mobile-layout footer.footer {
+        width: 100%;
+        max-width: 430px;
+        margin-left: auto;
+        margin-right: auto;
+        border-left: 1px solid rgba(255, 255, 255, 0.08);
+        border-right: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(5, 8, 17, 0.78);
+      }
+      html.is-mobile-layout main {
+        padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+      }
+      html.is-mobile-layout footer.footer {
+        padding-top: 26px;
+        padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px));
+      }
+      html.is-mobile-layout .container {
+        width: 100%;
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+      }
+      html.is-mobile-layout .view-panel > .container {
+        padding-top: 20px !important;
+        padding-bottom: 24px !important;
+      }
+      html.is-mobile-layout .mobile-drawer {
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        width: 100%;
+        max-width: 430px;
+      }
+      html.is-mobile-layout .mobile-drawer .lang-switch {
+        display: inline-flex !important;
+      }
+      html.is-mobile-layout .hub-hero {
+        padding: 18px 0 14px !important;
+      }
+      html.is-mobile-layout .hub-hero-grid {
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
+      }
+      html.is-mobile-layout .hub-hero-title {
+        font-size: 1.85rem !important;
+        line-height: 1.12 !important;
+        margin-bottom: 10px !important;
+      }
+      html.is-mobile-layout .hub-hero-sub {
+        font-size: 0.9rem !important;
+        line-height: 1.48 !important;
+        margin-bottom: 16px !important;
+      }
+      html.is-mobile-layout .hero-actions {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px !important;
+      }
+      html.is-mobile-layout .hero-actions .btn:first-child {
+        grid-column: 1 / -1;
+      }
+      html.is-mobile-layout .hero-actions .btn {
+        width: 100%;
+        padding: 11px 12px !important;
+        font-size: 0.86rem !important;
+      }
+      html.is-mobile-layout .hub-stats-card {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+        padding: 14px !important;
+      }
+      html.is-mobile-layout .hub-stat-item {
+        min-width: 0;
+      }
+      html.is-mobile-layout .hub-stat-num {
+        font-size: 1.4rem !important;
+      }
+      html.is-mobile-layout .hub-stat-label {
+        font-size: 0.72rem !important;
+        line-height: 1.25 !important;
+      }
+      html.is-mobile-layout .live-drops-bar {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        padding: 10px 12px !important;
+        gap: 8px !important;
+        margin-bottom: 20px !important;
+      }
+      html.is-mobile-layout .live-drops-meta {
+        flex-direction: row !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        border-right: 0 !important;
+        padding-right: 0 !important;
+        min-width: 0 !important;
+      }
+      html.is-mobile-layout .section-header {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 12px !important;
+      }
+      html.is-mobile-layout .section-title {
+        font-size: 1.45rem !important;
+        line-height: 1.15 !important;
+      }
+      html.is-mobile-layout .filter-bar {
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        width: 100% !important;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+      }
+      html.is-mobile-layout .filter-bar::-webkit-scrollbar {
+        display: none;
+      }
+      html.is-mobile-layout .catalog-toolbar {
+        flex-direction: column !important;
+        gap: 10px !important;
+      }
+      html.is-mobile-layout .catalog-toolbar .search-box,
+      html.is-mobile-layout .catalog-toolbar .sort-select {
+        width: 100% !important;
+      }
+      html.is-mobile-layout .cases-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+      }
+      html.is-mobile-layout .case-card {
+        padding: 10px !important;
+        border-radius: 14px !important;
+      }
+      html.is-mobile-layout .case-art {
+        height: 112px !important;
+      }
+      html.is-mobile-layout .case-title {
+        font-size: 0.9rem !important;
+      }
+      html.is-mobile-layout .gifts-grid,
+      html.is-mobile-layout .inv-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+      }
+      html.is-mobile-layout .summary-strip {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 14px !important;
+        padding: 14px !important;
+      }
+      html.is-mobile-layout .summary-metrics {
+        gap: 10px !important;
+        justify-content: space-between !important;
+        flex-wrap: nowrap !important;
+      }
+      html.is-mobile-layout .summary-metric-val {
+        font-size: 1.12rem !important;
+      }
+      html.is-mobile-layout .summary-metric-label {
+        font-size: 0.68rem !important;
+      }
+      html.is-mobile-layout .upgrade-arena,
+      html.is-mobile-layout .upgrade-pickers-grid,
+      html.is-mobile-layout .tg-customize-grid,
+      html.is-mobile-layout .footer-grid {
+        grid-template-columns: 1fr !important;
+      }
+      html.is-mobile-layout .tg-pinned-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      }
+      html.is-mobile-layout .footer-links {
+        justify-content: flex-start !important;
+        gap: 12px 18px !important;
+      }
+      html.is-mobile-layout .footer-balance-wrap .btn {
+        width: 100%;
+      }
+      html.is-mobile-layout .footer-bottom {
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 6px !important;
+        text-align: center !important;
+      }
+      html.is-mobile-layout .modal-backdrop {
+        align-items: flex-end !important;
+        padding: 0 !important;
+      }
+      html.is-mobile-layout .modal-card {
+        width: 100% !important;
+        max-width: 430px !important;
+        max-height: 92dvh !important;
+        overflow-y: auto !important;
+        border-radius: 22px 22px 0 0 !important;
+        padding: 20px 16px calc(22px + env(safe-area-inset-bottom, 0px)) !important;
+      }
+      html.is-mobile-layout .toast-region {
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+        bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+        width: calc(100% - 24px);
+        max-width: 406px;
+      }
+      @media (min-width: 520px) {
+        html.is-mobile-layout body {
+          background-color: #03060d;
+        }
+      }
+      @media (max-width: 460px) {
+        html.is-mobile-layout header.navbar,
+        html.is-mobile-layout main,
+        html.is-mobile-layout footer.footer,
+        html.is-mobile-layout .mobile-drawer {
+          max-width: 100%;
+          border-left: 0;
+          border-right: 0;
+        }
+        .layout-toggle-lbl {
+          display: none;
+        }
+      }
     </style>
   </head>
   <body data-webgl="pending">
@@ -4174,8 +4563,13 @@
         <div class="nav-actions" style="gap: 8px;">
           <button type="button" class="balance-btn" id="header-balance-btn" data-open-balance aria-label="Manage Stars balance" data-i18n-aria="nav.balanceAria">
             <span>⭐</span>
-            <span id="header-balance-val" data-testid="header-balance-val">5,000</span>
+            <span id="header-balance-val" data-testid="header-balance-val">0</span>
             <span class="balance-plus" aria-hidden="true">+</span>
+          </button>
+          <button type="button" class="layout-toggle-btn" id="layout-mode-btn" data-layout-toggle data-testid="layout-mode-btn" aria-label="Switch phone or desktop layout" title="Телефон / ПК">
+            <svg id="layout-icon-phone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            <svg id="layout-icon-desk" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            <span class="layout-toggle-lbl" id="layout-mode-label" data-i18n="layout.toPhone">Телефон</span>
           </button>
           <button type="button" class="nav-profile-btn" id="header-profile-btn" data-view-tab="profile" data-testid="header-profile-btn" aria-label="Account profile" data-i18n-aria="nav.profileAria">
             <span class="nav-profile-avatar" id="header-profile-avatar">SV</span>
@@ -4218,6 +4612,7 @@
         </button>
       </div>
       <button type="button" class="btn btn-gold" data-open-balance data-mobile-link data-i18n="balance.manageBtn">Поповнити баланс</button>
+      <button type="button" class="btn btn-secondary" data-layout-toggle data-mobile-link id="mob-layout-toggle-btn" data-i18n="layout.toDesktop">Звичайний вигляд (ПК)</button>
     </nav>
 
     <main id="top" style="padding-top: var(--nav-h);">
@@ -4506,7 +4901,7 @@
               <span>StarVault</span>
             </a>
             <p class="footer-copy" data-i18n="footer.copy">
-              Ігровий симулятор кейсів, інвентаря та апгрейдів з реальними зображеннями Telegram Gifts і студією скінів.
+              Колекція кейсів, інвентар та апгрейди з реальними зображеннями Telegram Gifts і студією скінів.
             </p>
           </div>
           <nav class="footer-links" aria-label="Footer navigation">
@@ -4520,11 +4915,36 @@
           </div>
         </div>
         <div class="footer-bottom">
-          <span data-i18n="footer.copyright">© 2026 StarVault. Симулятор на віртуальні Stars.</span>
-          <span data-i18n="footer.disclaimer">Відмова від відповідальності: сайт є розважальним симулятором і не афілійований із Telegram Messenger Inc. Зображення: cdn.changes.tg.</span>
+          <span data-i18n="footer.copyright">© 2026 StarVault. Усі права захищено.</span>
+          <span data-i18n="footer.disclaimer">Захищено.</span>
         </div>
       </div>
     </footer>
+
+    <!-- Telegram-Style Bottom Navigation Bar (shown in Phone Layout Mode) -->
+    <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Phone navigation" data-testid="mobile-bottom-nav">
+      <button type="button" class="mob-nav-item active" data-view-tab="cases">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+        <span data-i18n="nav.cases">Кейси</span>
+      </button>
+      <button type="button" class="mob-nav-item" data-view-tab="inventory">
+        <span class="mob-nav-badge" id="mob-bottom-inv-badge"></span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v10H4V12"/><rect x="2" y="7" width="20" height="5" rx="1"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+        <span data-i18n="nav.inventoryShort">Інв.</span>
+      </button>
+      <button type="button" class="mob-nav-item" data-view-tab="upgrade">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+        <span data-i18n="nav.upgradeShort">Апгрейд</span>
+      </button>
+      <button type="button" class="mob-nav-item" data-view-tab="market">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span data-i18n="nav.market">Магазин</span>
+      </button>
+      <button type="button" class="mob-nav-item" data-view-tab="profile">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span data-i18n="nav.profile">Профіль</span>
+      </button>
+    </nav>
 
     <!-- Floating 3D Scene Switcher (5 Auto-Cycling Animations) -->
     <div class="bg-scene-switcher" id="bg-scene-switcher" role="group" aria-label="3D Background Scenes" data-testid="bg-scene-switcher">
@@ -4591,11 +5011,12 @@
         // Conversion & Economy constants
         const USD_PER_STAR = 0.015;
         const TON_USD_RATE = 5.4;
-        const STARTING_BALANCE = 5000;
+        const STARTING_BALANCE = 0;
         const MAX_BALANCE = 10000000;
         const STORAGE_LANG_KEY = 'tggifts_lang_v2';
         const STORAGE_FAVS_KEY = 'tggifts_favs_v2';
-        const STORAGE_STATE_KEY = 'tggifts_casehub_state_v1';
+        const STORAGE_STATE_KEY = 'tggifts_casehub_state_v2';
+        const STORAGE_LAYOUT_KEY = 'starvault_layout_mode_v1';
         const TG_CDN = 'https://cdn.changes.tg/gifts';
 
         const RARITY_META = {
@@ -4858,9 +5279,15 @@
             'toast.nftPinned': '«{name}» закріплено в профілі!',
             'toast.nftUnpinned': '«{name}» прибрано з профілю.',
             'toast.pinLimit': 'Максимум 6 закріплених NFT. Спочатку зніміть один.',
-            'footer.copy': 'Ігровий симулятор кейсів, інвентаря та апгрейдів з реальними зображеннями Telegram Gifts і студією скінів.',
-            'footer.copyright': '© 2026 StarVault. Симулятор на віртуальні Stars.',
-            'footer.disclaimer': 'Відмова від відповідальності: сайт є розважальним симулятором і не афілійований із Telegram Messenger Inc. Зображення: cdn.changes.tg.',
+            'footer.copy': 'Колекція кейсів, інвентар та апгрейди з реальними зображеннями Telegram Gifts і студією скінів.',
+            'footer.copyright': '© 2026 StarVault. Усі права захищено.',
+            'footer.disclaimer': 'Захищено.',
+            'nav.inventoryShort': 'Інв.',
+            'nav.upgradeShort': 'Апгрейд',
+            'layout.toPhone': 'Телефон',
+            'layout.toDesktop': 'ПК',
+            'toast.layoutMobile': 'Увімкнено режим телефона',
+            'toast.layoutDesktop': 'Увімкнено режим ПК',
           },
           en: {
             'meta.title': 'StarVault — Telegram Gifts Cases, Roulette, Inventory & 2× Upgrade',
@@ -5104,9 +5531,15 @@
             'toast.nftPinned': '"{name}" pinned to profile!',
             'toast.nftUnpinned': '"{name}" removed from profile.',
             'toast.pinLimit': 'Max 6 pinned NFTs. Unpin one first.',
-            'footer.copy': 'Interactive case opening, inventory, and upgrade simulator featuring real Telegram Gifts artwork and Skin Studio.',
-            'footer.copyright': '© 2026 StarVault. Virtual Stars simulator.',
-            'footer.disclaimer': 'Disclaimer: entertainment simulator not officially affiliated with Telegram Messenger Inc. Artwork: cdn.changes.tg.',
+            'footer.copy': 'Case collection, inventory, and upgrades with real Telegram Gifts artwork and Skin Studio.',
+            'footer.copyright': '© 2026 StarVault. All rights reserved.',
+            'footer.disclaimer': 'Protected.',
+            'nav.inventoryShort': 'Inv.',
+            'nav.upgradeShort': 'Upgrade',
+            'layout.toPhone': 'Phone',
+            'layout.toDesktop': 'Desktop',
+            'toast.layoutMobile': 'Phone layout enabled',
+            'toast.layoutDesktop': 'Desktop layout enabled',
           },
         };
 
@@ -6268,6 +6701,54 @@
           };
         }
 
+        // ==================== TELEGRAM MINI APP PURE HELPERS ====================
+        const TG_THEME_COLORS = {
+          headerColor: '#070b14',
+          bgColor: '#050811',
+          cloudKey: 'starvault_summary_v1',
+        };
+
+        function extractTelegramUserProfile(initDataUnsafe) {
+          const u = initDataUnsafe && initDataUnsafe.user;
+          if (!u || typeof u !== 'object' || !u.id) return null;
+          const fullName = [u.first_name, u.last_name].filter(Boolean).join(' ').trim().slice(0, 28);
+          const rawHandle = typeof u.username === 'string' && u.username.trim() ? u.username.trim() : ('tg_' + String(u.id).slice(-6));
+          const photoUrl = typeof u.photo_url === 'string' && /^https:\/\//i.test(u.photo_url) ? u.photo_url : '';
+          return {
+            id: Number(u.id),
+            name: fullName || sanitizeUsername(rawHandle),
+            username: sanitizeUsername(rawHandle),
+            verified: Boolean(u.is_premium),
+            lang: (u.language_code === 'uk' || u.language_code === 'ru') ? 'ua' : (u.language_code === 'en' ? 'en' : ''),
+            photoUrl,
+          };
+        }
+
+        function shouldApplyTelegramProfile(existingProfile, tgUser) {
+          if (!tgUser) return false;
+          if (!existingProfile || typeof existingProfile !== 'object') return true;
+          return !existingProfile.customizedHandle && (!existingProfile.username || existingProfile.username === 'star_collector');
+        }
+
+        function buildTgCloudSnapshot(s) {
+          if (!s || typeof s !== 'object') return '';
+          const payload = JSON.stringify({
+            b: Math.max(0, Math.round(Number(s.balance) || 0)),
+            o: Math.max(0, Math.round(Number(s.stats && s.stats.opened) || 0)),
+            w: Math.max(0, Math.round(Number(s.stats && s.stats.upgradeWins) || 0)),
+            l: Math.max(0, Math.round(Number(s.stats && s.stats.upgradeLosses) || 0)),
+            e: Math.max(0, Math.round(Number(s.earn && s.earn.earnedStars) || 0)),
+            d: Math.max(0, Math.round(Number(s.earn && s.earn.bestDots) || 0)),
+          });
+          return payload.length <= 3800 ? payload : '';
+        }
+
+        function resolveInitialLayoutMode(savedMode, viewportWidth, inTelegram) {
+          if (savedMode === 'mobile' || savedMode === 'desktop') return savedMode;
+          if (inTelegram || Number(viewportWidth) <= 768) return 'mobile';
+          return 'desktop';
+        }
+
         // App State
         const giftDataCache = new Map();
         const giftById = new Map(GIFTS.map((g) => [g.id, g]));
@@ -6275,17 +6756,7 @@
         const TOTAL_SKINS_COUNT = Object.values(GIFT_SKINS).reduce((s, a) => s + (Array.isArray(a) ? a.length : 0), 0);
 
         function createStarterInventory() {
-          const classics = GIFTS.filter((g) => g.category === 'classic' && g.price >= 220 && g.price <= 650);
-          const pick1 = classics[0] || GIFTS[GIFTS.length - 1];
-          const pick2 = classics[4] || GIFTS[GIFTS.length - 2];
-          const sk1 = pickRandomSkinForGift(pick1.id, () => 0.22);
-          const sk2 = pickRandomSkinForGift(pick2.id, () => 0.58);
-          const tp1 = computeGiftTraitPrice(pick1.price, sk1.modelRarity, sk1.backdropIdx, sk1.symbolRarity);
-          const tp2 = computeGiftTraitPrice(pick2.price, sk2.modelRarity, sk2.backdropIdx, sk2.symbolRarity);
-          return [
-            { uid: 'seed-1', giftId: pick1.id, name: pick1.name, basePrice: pick1.price, price: tp1.price, rarity: rarityFromPrice(tp1.price), model: sk1.model, modelRarity: sk1.modelRarity, skinMult: tp1.skinMult, backdropIdx: sk1.backdropIdx, backdropMult: tp1.backdropMult, symbolIdx: sk1.symbolIdx, symbol: sk1.symbol, symbolRarity: sk1.symbolRarity, symbolMult: tp1.symbolMult, totalMult: tp1.totalMult, ts: Date.now() - 2000 },
-            { uid: 'seed-2', giftId: pick2.id, name: pick2.name, basePrice: pick2.price, price: tp2.price, rarity: rarityFromPrice(tp2.price), model: sk2.model, modelRarity: sk2.modelRarity, skinMult: tp2.skinMult, backdropIdx: sk2.backdropIdx, backdropMult: tp2.backdropMult, symbolIdx: sk2.symbolIdx, symbol: sk2.symbol, symbolRarity: sk2.symbolRarity, symbolMult: tp2.symbolMult, totalMult: tp2.totalMult, ts: Date.now() - 1000 },
-          ];
+          return [];
         }
 
         function createInitialRecentDrops() {
@@ -6300,6 +6771,7 @@
 
         const state = {
           lang: 'ua',
+          layoutMode: 'desktop',
           activeView: 'cases',
           soundOn: true,
           fastSpin: false,
@@ -6399,6 +6871,108 @@
           state.profile = sanitizeProfile(null, state.inventory);
         }
 
+        function getTgWebApp() {
+          try {
+            const wa = window.Telegram && window.Telegram.WebApp;
+            return wa && typeof wa.ready === 'function' ? wa : null;
+          } catch (_e) {
+            return null;
+          }
+        }
+
+        function tgVersionAtLeast(wa, ver) {
+          try {
+            return Boolean(wa && typeof wa.isVersionAtLeast === 'function' && wa.isVersionAtLeast(ver));
+          } catch (_e) {
+            return false;
+          }
+        }
+
+        function tgHaptic(kind) {
+          try {
+            const wa = getTgWebApp();
+            if (!wa || !tgVersionAtLeast(wa, '6.1')) return;
+            const hf = wa.HapticFeedback;
+            if (!hf) return;
+            if (kind === 'success' || kind === 'error' || kind === 'warning') {
+              if (typeof hf.notificationOccurred === 'function') hf.notificationOccurred(kind);
+            } else if (typeof hf.impactOccurred === 'function') {
+              hf.impactOccurred(kind === 'medium' ? 'medium' : 'light');
+            }
+          } catch (_e) {}
+        }
+
+        function syncTgBackButton() {
+          try {
+            const wa = getTgWebApp();
+            if (!wa || !tgVersionAtLeast(wa, '6.1')) return;
+            const bb = wa.BackButton;
+            if (!bb) return;
+            const modalOpen = Boolean(document.querySelector('.modal-backdrop.open'));
+            if (modalOpen || state.activeView !== 'cases') bb.show();
+            else bb.hide();
+          } catch (_e) {}
+        }
+
+        function mirrorToTgCloudStorage() {
+          try {
+            const wa = getTgWebApp();
+            if (!wa || !tgVersionAtLeast(wa, '6.9') || !wa.CloudStorage || typeof wa.CloudStorage.setItem !== 'function') return;
+            const snap = buildTgCloudSnapshot(state);
+            if (snap) wa.CloudStorage.setItem(TG_THEME_COLORS.cloudKey, snap);
+          } catch (_e) {}
+        }
+
+        function initTelegramMiniApp() {
+          const wa = getTgWebApp();
+          if (!wa) return false;
+          try {
+            const inTelegramClient = Boolean(wa.initData && String(wa.initData).length > 0);
+            if (inTelegramClient) document.documentElement.classList.add('is-tg-webapp');
+            wa.ready();
+            if (inTelegramClient && typeof wa.expand === 'function') wa.expand();
+            if (tgVersionAtLeast(wa, '6.1')) {
+              if (typeof wa.setHeaderColor === 'function') wa.setHeaderColor(TG_THEME_COLORS.headerColor);
+              if (typeof wa.setBackgroundColor === 'function') wa.setBackgroundColor(TG_THEME_COLORS.bgColor);
+              if (wa.BackButton && typeof wa.BackButton.onClick === 'function') {
+                wa.BackButton.onClick(() => {
+                  if (document.querySelector('.modal-backdrop.open')) closeModals();
+                  else if (state.activeView !== 'cases') switchView('cases');
+                });
+              }
+            }
+            if (tgVersionAtLeast(wa, '7.7') && typeof wa.disableVerticalSwipes === 'function') {
+              wa.disableVerticalSwipes();
+            }
+            const tgUser = extractTelegramUserProfile(wa.initDataUnsafe);
+            if (tgUser && shouldApplyTelegramProfile(state.profile, tgUser)) {
+              state.profile = sanitizeProfile(Object.assign({}, state.profile, {
+                name: tgUser.name,
+                username: tgUser.username,
+                verified: tgUser.verified,
+                customizedHandle: false,
+              }), state.inventory);
+              if (tgUser.lang === 'ua' || tgUser.lang === 'en') state.lang = tgUser.lang;
+              saveHubState();
+            }
+            if (tgVersionAtLeast(wa, '6.9') && wa.CloudStorage && typeof wa.CloudStorage.getItem === 'function') {
+              wa.CloudStorage.getItem(TG_THEME_COLORS.cloudKey, (err, raw) => {
+                if (err || !raw) return;
+                try {
+                  const cloud = JSON.parse(raw);
+                  if (cloud && typeof cloud.d === 'number' && cloud.d > (Number(state.earn.bestDots) || 0)) {
+                    state.earn.bestDots = cloud.d;
+                  }
+                } catch (_e) {}
+              });
+            }
+            syncTgBackButton();
+            return inTelegramClient;
+          } catch (_e) {
+            return false;
+          }
+        }
+
         function saveHubState() {
           try {
             localStorage.setItem(STORAGE_STATE_KEY, JSON.stringify({
@@ -6411,6 +6985,7 @@
               profile: state.profile,
             }));
           } catch (_e) {}
+          mirrorToTgCloudStorage();
         }
 
         function debounceFn(fn, delay) {
@@ -6518,14 +7093,20 @@
             setTimeout(() => el.remove(), 660);
           }
         }
-        function sfxCoin() { playTone(880, 0.09, 'sine', 0.05, 1320); setTimeout(() => playTone(1320, 0.14, 'sine', 0.045), 60); }
+        function sfxCoin() {
+          playTone(880, 0.09, 'sine', 0.05, 1320);
+          setTimeout(() => playTone(1320, 0.14, 'sine', 0.045), 60);
+          tgHaptic('light');
+        }
         function sfxWin(big) {
           const notes = big ? [523, 659, 784, 1046, 1318] : [523, 659, 784, 1046];
           notes.forEach((n, i) => setTimeout(() => playTone(n, 0.22, 'triangle', 0.055), i * 75));
+          tgHaptic('success');
         }
         function sfxLose() {
           playTone(260, 0.22, 'sawtooth', 0.04, 140);
           setTimeout(() => playTone(185, 0.3, 'sawtooth', 0.035, 95), 140);
+          tgHaptic('error');
         }
 
         // ==================== CONFETTI CANVAS BURST ====================
@@ -6638,8 +7219,10 @@
           const invCountStr = '(' + state.inventory.length + ')';
           const navInv = document.getElementById('nav-inv-count');
           const mobInv = document.getElementById('mob-inv-count');
+          const mobBottomBadge = document.getElementById('mob-bottom-inv-badge');
           if (navInv) navInv.textContent = invCountStr;
           if (mobInv) mobInv.textContent = invCountStr;
+          if (mobBottomBadge) mobBottomBadge.textContent = state.inventory.length > 0 ? String(state.inventory.length) : '';
           const openedEl = document.getElementById('hero-opened-count');
           if (openedEl) openedEl.textContent = formatNumber(state.stats.opened);
           const balHint = document.getElementById('cases-balance-hint');
@@ -6709,7 +7292,30 @@
           else if (viewName === 'upgrade') renderUpgradeView();
           else if (viewName === 'market') renderMarketView();
           else if (viewName === 'profile') renderProfileView();
+          syncTgBackButton();
           window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function applyLayoutMode(mode, notify) {
+          const next = mode === 'mobile' ? 'mobile' : 'desktop';
+          state.layoutMode = next;
+          document.documentElement.classList.toggle('is-mobile-layout', next === 'mobile');
+          const btn = document.getElementById('layout-mode-btn');
+          const iconPhone = document.getElementById('layout-icon-phone');
+          const iconDesk = document.getElementById('layout-icon-desk');
+          const lbl = document.getElementById('layout-mode-label');
+          const mobBtn = document.getElementById('mob-layout-toggle-btn');
+          if (btn) {
+            btn.classList.toggle('is-active', next === 'mobile');
+            btn.setAttribute('aria-pressed', next === 'mobile' ? 'true' : 'false');
+            btn.setAttribute('title', next === 'mobile' ? t('layout.toDesktop') : t('layout.toPhone'));
+          }
+          if (iconPhone) iconPhone.style.display = next === 'mobile' ? 'none' : '';
+          if (iconDesk) iconDesk.style.display = next === 'mobile' ? '' : 'none';
+          if (lbl) lbl.textContent = next === 'mobile' ? t('layout.toDesktop') : t('layout.toPhone');
+          if (mobBtn) mobBtn.textContent = next === 'mobile' ? t('layout.toDesktop') : t('layout.toPhone');
+          try { localStorage.setItem(STORAGE_LAYOUT_KEY, next); } catch (_e) {}
+          if (notify) showToast(next === 'mobile' ? t('toast.layoutMobile') : t('toast.layoutDesktop'), 'info');
         }
 
         // ==================== LIVE DROPS RIBBON ====================
@@ -7294,6 +7900,7 @@
           renderCaseModal(c);
           document.getElementById('case-modal').classList.add('open');
           document.body.classList.add('modal-open');
+          syncTgBackButton();
           document.getElementById('case-modal-close').focus();
         }
 
@@ -8069,6 +8676,7 @@
           giftModalEl.classList.toggle('is-inventory-preview', Boolean(options && options.fromInventory));
           giftModalEl.classList.add('open');
           document.body.classList.add('modal-open');
+          syncTgBackButton();
           document.getElementById('gift-modal-close').focus();
           loadGiftSkins(gift);
         }
@@ -8402,6 +9010,7 @@
           renderBalanceModal();
           document.getElementById('balance-modal').classList.add('open');
           document.body.classList.add('modal-open');
+          syncTgBackButton();
           startEarnTick();
         }
 
@@ -8590,6 +9199,7 @@
           state.activeCaseId = null;
           state.isSpinningCase = false;
           clearTimeout(tickTimerId);
+          syncTgBackButton();
         }
 
         // ==================== EVENT WIRING ====================
@@ -8598,6 +9208,7 @@
             state.lang = btn.getAttribute('data-lang-btn');
             try { localStorage.setItem(STORAGE_LANG_KEY, state.lang); } catch (_e) {}
             applyStaticTranslations();
+            applyLayoutMode(state.layoutMode, false);
             syncHeaderAndMetrics();
             if (state.activeView === 'cases') renderCasesView();
             else if (state.activeView === 'inventory') renderInventoryView();
@@ -8782,8 +9393,19 @@
           }, 5000);
         }
 
+        // Layout mode toggle (Phone / Desktop)
+        document.querySelectorAll('[data-layout-toggle]').forEach((btn) => btn.addEventListener('click', () => {
+          applyLayoutMode(state.layoutMode === 'mobile' ? 'desktop' : 'mobile', true);
+          document.getElementById('mobile-drawer').classList.remove('open');
+          document.getElementById('mobile-menu-btn').setAttribute('aria-expanded', 'false');
+        }));
+
         // Boot
+        const inTg = initTelegramMiniApp();
+        let savedLayout = null;
+        try { savedLayout = localStorage.getItem(STORAGE_LAYOUT_KEY); } catch (_e) {}
         applyStaticTranslations();
+        applyLayoutMode(resolveInitialLayoutMode(savedLayout, window.innerWidth, inTg), false);
         renderCasesView();
         startLiveFeedLoops();
       })();
