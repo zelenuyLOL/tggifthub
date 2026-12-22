@@ -3445,21 +3445,21 @@
         50% { transform: translateY(-4px) scale(1.03); }
       }
       @keyframes giftFloat {
-        0%, 100% { transform: translateY(0) scale(1); filter: drop-shadow(0 8px 14px rgba(36,161,222,0.28)); }
-        50% { transform: translateY(-5px) scale(1.045); filter: drop-shadow(0 12px 20px rgba(36,161,222,0.48)); }
+        0%, 100% { transform: translateY(0) scale(1); }
+        50% { transform: translateY(-5px) scale(1.045); }
       }
       @keyframes giftFloatTilt {
-        0%, 100% { transform: translateY(0) rotate(-1.5deg) scale(1); filter: drop-shadow(0 9px 16px rgba(168,85,247,0.36)); }
-        50% { transform: translateY(-6px) rotate(1.8deg) scale(1.055); filter: drop-shadow(0 14px 24px rgba(168,85,247,0.58)); }
+        0%, 100% { transform: translateY(0) rotate(-1.5deg) scale(1); }
+        50% { transform: translateY(-6px) rotate(1.8deg) scale(1.055); }
       }
       @keyframes giftLegendFloat {
-        0%, 100% { transform: translateY(0) rotate(-1.8deg) scale(1.01); filter: drop-shadow(0 10px 18px rgba(255,184,0,0.44)); }
-        50% { transform: translateY(-7px) rotate(2deg) scale(1.07); filter: drop-shadow(0 16px 28px rgba(255,204,70,0.68)); }
+        0%, 100% { transform: translateY(0) rotate(-1.8deg) scale(1.01); }
+        50% { transform: translateY(-7px) rotate(2deg) scale(1.07); }
       }
       @keyframes giftMythicFloat {
-        0%, 100% { transform: translateY(0) rotate(-2.2deg) scale(1.02); filter: drop-shadow(0 10px 22px rgba(244,63,94,0.52)); }
-        33% { transform: translateY(-7px) rotate(2deg) scale(1.08); filter: drop-shadow(0 16px 30px rgba(255,184,0,0.66)); }
-        66% { transform: translateY(-4px) rotate(-1.5deg) scale(1.06); filter: drop-shadow(0 14px 26px rgba(56,189,248,0.64)); }
+        0%, 100% { transform: translateY(0) rotate(-2.2deg) scale(1.02); }
+        33% { transform: translateY(-7px) rotate(2deg) scale(1.08); }
+        66% { transform: translateY(-4px) rotate(-1.5deg) scale(1.06); }
       }
       @keyframes symDrift {
         0% { background-position: 0px 0px; }
@@ -4182,12 +4182,12 @@
         width: 100%;
         max-width: 430px;
         z-index: 65;
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-        padding: 6px 6px calc(8px + env(safe-area-inset-bottom, 0px));
-        background: rgba(7, 11, 20, 0.94);
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        padding: 5px 4px calc(7px + env(safe-area-inset-bottom, 0px));
+        background: rgba(7, 11, 20, 0.96);
         border-top: 1px solid rgba(255, 255, 255, 0.1);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
       }
       .mob-nav-item {
         position: relative;
@@ -4195,21 +4195,29 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 3px;
-        padding: 6px 2px;
+        gap: 2px;
+        padding: 6px 1px;
         border: 0;
         border-radius: 10px;
         background: transparent;
         color: rgba(148, 163, 184, 0.88);
         font-family: var(--font-sans);
-        font-size: 0.65rem;
+        font-size: 0.6rem;
         font-weight: 700;
         cursor: pointer;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
         transition: color 140ms ease, background 140ms ease;
+      }
+      .mob-nav-item svg {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
       }
       .mob-nav-item.active {
         color: #38bdf8;
-        background: rgba(56, 189, 248, 0.12);
+        background: rgba(56, 189, 248, 0.14);
       }
       .mob-nav-badge {
         position: absolute;
@@ -4240,22 +4248,38 @@
         display: none !important;
       }
       html.is-mobile-layout header.navbar {
+        position: fixed;
+        top: 0;
         left: 50%;
         right: auto;
         transform: translateX(-50%);
         width: 100%;
         max-width: 430px;
+        height: 58px;
         border-left: 1px solid rgba(255, 255, 255, 0.08);
         border-right: 1px solid rgba(255, 255, 255, 0.08);
         background: rgba(7, 11, 20, 0.94);
-        backdrop-filter: blur(18px);
-        -webkit-backdrop-filter: blur(18px);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+      }
+      html.is-mobile-layout .glass-card,
+      html.is-mobile-layout .live-drops-bar,
+      html.is-mobile-layout .case-card,
+      html.is-mobile-layout .gift-card,
+      html.is-mobile-layout .inv-card,
+      html.is-mobile-layout .dog-hud-card,
+      html.is-mobile-layout .dog-loot-card {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: rgba(13, 19, 34, 0.9) !important;
       }
       html.is-mobile-layout header.navbar .container {
         padding: 0 12px;
+        height: 58px;
       }
       html.is-mobile-layout header.navbar .nav-inner {
         gap: 8px;
+        height: 58px;
       }
       html.is-mobile-layout header.navbar nav[aria-label="Primary navigation"],
       html.is-mobile-layout header.navbar .lang-switch,
@@ -4315,11 +4339,12 @@
         background: rgba(5, 8, 17, 0.78);
       }
       html.is-mobile-layout main {
-        padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+        padding-top: 58px !important;
+        padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
       }
       html.is-mobile-layout footer.footer {
-        padding-top: 26px;
-        padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px));
+        padding-top: 24px;
+        padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
       }
       html.is-mobile-layout .container {
         width: 100%;
@@ -4327,8 +4352,8 @@
         padding-right: 12px !important;
       }
       html.is-mobile-layout .view-panel > .container {
-        padding-top: 20px !important;
-        padding-bottom: 24px !important;
+        padding-top: 14px !important;
+        padding-bottom: 20px !important;
       }
       html.is-mobile-layout .mobile-drawer {
         left: 50%;
@@ -4463,14 +4488,159 @@
       html.is-mobile-layout .summary-metric-label {
         font-size: 0.68rem !important;
       }
-      html.is-mobile-layout .upgrade-arena,
+      /* PC-style Dual-Slot Upgrader inside Phone Mode */
+      html.is-mobile-layout .upgrade-arena {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+        grid-template-areas:
+          "source target"
+          "wheel wheel" !important;
+        gap: 10px !important;
+        margin-bottom: 14px !important;
+      }
+      html.is-mobile-layout #upg-source-slot { grid-area: source; }
+      html.is-mobile-layout #upg-target-slot { grid-area: target; }
+      html.is-mobile-layout .upgrade-wheel-col { grid-area: wheel; }
+      html.is-mobile-layout .upgrade-slot {
+        min-height: 172px !important;
+        padding: 10px 8px !important;
+        gap: 6px !important;
+        border-radius: 14px !important;
+      }
+      html.is-mobile-layout .upgrade-slot .section-eyebrow {
+        font-size: 0.62rem !important;
+        margin-bottom: 2px !important;
+        letter-spacing: 0.04em !important;
+      }
+      html.is-mobile-layout .upgrade-slot-art {
+        width: 84px !important;
+        height: 84px !important;
+        border-radius: 12px !important;
+      }
+      html.is-mobile-layout .upgrade-slot .upg-meta-name,
+      html.is-mobile-layout #upg-source-meta strong,
+      html.is-mobile-layout #upg-target-meta strong {
+        font-size: 0.78rem !important;
+        line-height: 1.2 !important;
+      }
+      html.is-mobile-layout #upg-source-meta,
+      html.is-mobile-layout #upg-target-meta {
+        font-size: 0.72rem !important;
+      }
+      html.is-mobile-layout .upgrade-wheel-col {
+        padding: 14px 12px !important;
+        gap: 10px !important;
+        border-radius: 16px !important;
+      }
+      html.is-mobile-layout .wheel-wrap {
+        width: 196px !important;
+        height: 196px !important;
+      }
+      html.is-mobile-layout .wheel-svg {
+        width: 196px !important;
+        height: 196px !important;
+      }
+      html.is-mobile-layout .wheel-center {
+        inset: 38px !important;
+        padding: 6px !important;
+      }
+      html.is-mobile-layout .wheel-chance {
+        font-size: 1.55rem !important;
+      }
+      html.is-mobile-layout .wheel-sub {
+        font-size: 0.68rem !important;
+      }
+      html.is-mobile-layout .mult-row {
+        display: grid !important;
+        grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+        gap: 4px !important;
+        width: 100% !important;
+      }
+      html.is-mobile-layout .mult-btn {
+        padding: 7px 2px !important;
+        font-size: 0.68rem !important;
+        text-align: center !important;
+      }
       html.is-mobile-layout .upgrade-pickers-grid,
       html.is-mobile-layout .tg-customize-grid,
       html.is-mobile-layout .footer-grid {
         grid-template-columns: 1fr !important;
+        gap: 12px !important;
+      }
+      html.is-mobile-layout .picker-panel {
+        padding: 12px !important;
+        border-radius: 14px !important;
+      }
+      html.is-mobile-layout .picker-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 6px !important;
+        max-height: 250px !important;
+      }
+      html.is-mobile-layout .picker-item {
+        padding: 6px !important;
+        border-radius: 10px !important;
+      }
+      html.is-mobile-layout .picker-item-art {
+        height: 54px !important;
+      }
+      html.is-mobile-layout .picker-item-name {
+        font-size: 0.66rem !important;
+      }
+      html.is-mobile-layout .picker-item-price {
+        font-size: 0.66rem !important;
+      }
+      html.is-mobile-layout #upg-target-search {
+        width: 100% !important;
       }
       html.is-mobile-layout .tg-pinned-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+      }
+      html.is-mobile-layout .tg-profile-hero {
+        padding: 16px 14px !important;
+      }
+      html.is-mobile-layout .studio-layout {
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+      }
+      html.is-mobile-layout .roulette-window {
+        height: 168px !important;
+      }
+      html.is-mobile-layout .roulette-card {
+        width: 114px !important;
+        height: 148px !important;
+        padding: 6px 6px 7px !important;
+        gap: 2px !important;
+        justify-content: flex-start !important;
+      }
+      html.is-mobile-layout .roulette-card img {
+        width: 60px !important;
+        height: 60px !important;
+        margin-top: 4px !important;
+        margin-bottom: 3px !important;
+        flex-shrink: 0 !important;
+      }
+      html.is-mobile-layout .roulette-card-name {
+        font-size: 0.68rem !important;
+        line-height: 1.15 !important;
+        flex-shrink: 0 !important;
+      }
+      html.is-mobile-layout .roulette-card-skin {
+        font-size: 0.58rem !important;
+        line-height: 1.1 !important;
+        flex-shrink: 0 !important;
+      }
+      html.is-mobile-layout .roulette-card-price {
+        font-size: 0.66rem !important;
+        line-height: 1.15 !important;
+        margin-top: auto !important;
+        flex-shrink: 0 !important;
+      }
+      html.is-mobile-layout .roulette-skin-tag {
+        font-size: 0.54rem !important;
+        top: 4px !important;
+        right: 4px !important;
+        padding: 1px 4px !important;
       }
       html.is-mobile-layout .footer-links {
         justify-content: flex-start !important;
@@ -4495,7 +4665,7 @@
         max-height: 92dvh !important;
         overflow-y: auto !important;
         border-radius: 22px 22px 0 0 !important;
-        padding: 20px 16px calc(22px + env(safe-area-inset-bottom, 0px)) !important;
+        padding: 18px 14px calc(22px + env(safe-area-inset-bottom, 0px)) !important;
       }
       html.is-mobile-layout .toast-region {
         left: 50%;
@@ -4522,6 +4692,364 @@
         .layout-toggle-lbl {
           display: none;
         }
+      }
+
+      /* ==================== DOG ROAD GAME ==================== */
+      .dog-hud-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+      .dog-hud-box {
+        padding: 12px 14px;
+        border-radius: 14px;
+        background: rgba(13, 18, 30, 0.78);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .dog-hud-val {
+        font-family: var(--font-mono);
+        font-size: 1.15rem;
+        font-weight: 800;
+        color: #f8fafc;
+      }
+      .dog-hud-lbl {
+        font-size: 0.72rem;
+        color: var(--text-muted);
+      }
+      .dog-arena-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.75fr);
+        gap: 18px;
+        align-items: start;
+      }
+      .dog-board-card {
+        padding: 14px;
+        border-radius: 18px;
+      }
+      .dog-road-board {
+        position: relative;
+        display: flex;
+        flex-direction: column-reverse;
+        gap: 3px;
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: #0b111e;
+      }
+      .dog-road-board.is-crash {
+        animation: cardShake 520ms ease;
+      }
+      .dog-sidewalk {
+        position: relative;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 14px;
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+      }
+      .dog-sidewalk.is-start {
+        background: linear-gradient(90deg, #14362d, #1b4d3e);
+        color: #a7f3d0;
+        border-top: 2px dashed rgba(167, 243, 208, 0.35);
+      }
+      .dog-sidewalk.is-finish {
+        background: linear-gradient(90deg, #422006, #78350f, #422006);
+        color: #fde68a;
+        border-bottom: 2px dashed rgba(253, 230, 138, 0.45);
+      }
+      .dog-lane {
+        position: relative;
+        height: 48px;
+        background: linear-gradient(180deg, #1a2234 0%, #141b2b 100%);
+        border-top: 1px dashed rgba(255, 255, 255, 0.12);
+        border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 10px;
+        transition: background 220ms ease;
+      }
+      .dog-lane.is-safe {
+        background: linear-gradient(90deg, rgba(16, 185, 129, 0.24), rgba(16, 185, 129, 0.1));
+        border-color: rgba(52, 211, 153, 0.45);
+      }
+      .dog-lane.is-next {
+        background: linear-gradient(90deg, rgba(56, 189, 248, 0.16), rgba(15, 23, 42, 0.85), rgba(56, 189, 248, 0.16));
+        box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.4);
+      }
+      .dog-lane.is-crash {
+        background: linear-gradient(90deg, rgba(239, 68, 68, 0.36), rgba(127, 29, 29, 0.55));
+        box-shadow: inset 0 0 0 2px rgba(248, 113, 113, 0.7);
+      }
+      .dog-lane-num {
+        position: relative;
+        z-index: 3;
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        font-weight: 800;
+        color: rgba(226, 232, 240, 0.8);
+        background: rgba(2, 6, 23, 0.72);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 6px;
+        padding: 2px 6px;
+      }
+      .dog-lane-risk {
+        position: relative;
+        z-index: 3;
+        font-family: var(--font-mono);
+        font-size: 0.66rem;
+        font-weight: 700;
+        color: #fca5a5;
+        background: rgba(2, 6, 23, 0.7);
+        border-radius: 6px;
+        padding: 2px 6px;
+      }
+      .dog-lane-won-chip {
+        position: relative;
+        z-index: 4;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        background: rgba(6, 78, 59, 0.88);
+        border: 1px solid rgba(52, 211, 153, 0.55);
+        color: #a7f3d0;
+        font-family: var(--font-mono);
+        font-size: 0.66rem;
+        font-weight: 800;
+        border-radius: 999px;
+        padding: 2px 7px 2px 3px;
+      }
+      .dog-lane-won-chip img {
+        width: 20px;
+        height: 20px;
+        object-fit: contain;
+      }
+      .dog-car {
+        position: absolute;
+        top: 50%;
+        z-index: 2;
+        width: 58px;
+        height: 28px;
+        transform: translateY(-50%);
+        pointer-events: none;
+        will-change: left;
+      }
+      .dog-car.dir-r {
+        animation: dogCarR var(--dur, 4.2s) linear infinite;
+        animation-delay: var(--delay, 0s);
+      }
+      .dog-car.dir-l {
+        animation: dogCarL var(--dur, 4.2s) linear infinite;
+        animation-delay: var(--delay, 0s);
+      }
+      .dog-car.is-killer {
+        left: 50% !important;
+        transform: translate(-50%, -50%) scale(1.16) !important;
+        animation: none !important;
+        filter: drop-shadow(0 0 14px rgba(248, 113, 113, 0.95));
+        z-index: 6;
+      }
+      .dog-car-body {
+        width: 100%;
+        height: 100%;
+        border-radius: 8px;
+        background: var(--car-color, #38bdf8);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        position: relative;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+      }
+      .dog-car-body::before {
+        content: "";
+        position: absolute;
+        inset: 4px 10px 4px 16px;
+        border-radius: 4px;
+        background: rgba(15, 23, 42, 0.72);
+      }
+      .dog-car.dir-r .dog-car-body::after {
+        content: "";
+        position: absolute;
+        right: -18px;
+        top: 3px;
+        width: 18px;
+        height: 20px;
+        background: radial-gradient(ellipse at left, rgba(254, 240, 138, 0.65), transparent 72%);
+      }
+      .dog-car.dir-l .dog-car-body::after {
+        content: "";
+        position: absolute;
+        left: -18px;
+        top: 3px;
+        width: 18px;
+        height: 20px;
+        background: radial-gradient(ellipse at right, rgba(254, 240, 138, 0.65), transparent 72%);
+      }
+      @keyframes dogCarR {
+        from { left: -76px; }
+        to { left: calc(100% + 26px); }
+      }
+      @keyframes dogCarL {
+        from { left: calc(100% + 26px); }
+        to { left: -76px; }
+      }
+      .dog-runner {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 5;
+        width: 40px;
+        height: 40px;
+        display: grid;
+        place-items: center;
+        font-size: 1.7rem;
+        line-height: 1;
+        filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.8));
+        animation: dogHop 280ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .dog-runner.is-crashed {
+        font-size: 1.85rem;
+        animation: dogCrash 460ms ease;
+      }
+      @keyframes dogHop {
+        0% { transform: translate(-50%, -18%) scale(0.84); }
+        60% { transform: translate(-50%, -62%) scale(1.15); }
+        100% { transform: translate(-50%, -50%) scale(1); }
+      }
+      @keyframes dogCrash {
+        0% { transform: translate(-50%, -50%) scale(1); }
+        35% { transform: translate(-50%, -50%) scale(1.45) rotate(-18deg); }
+        100% { transform: translate(-50%, -50%) scale(1) rotate(12deg); }
+      }
+      .dog-controls-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 14px;
+      }
+      .dog-controls-row .btn {
+        width: 100%;
+        min-height: 48px;
+        font-size: 0.92rem;
+      }
+      .dog-controls-row .btn.is-full {
+        grid-column: 1 / -1;
+      }
+      .dog-loot-card {
+        padding: 16px;
+        border-radius: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .dog-loot-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        max-height: 420px;
+        overflow-y: auto;
+      }
+      .dog-loot-item {
+        border-radius: 12px;
+        padding: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 4px;
+      }
+      .dog-loot-item img {
+        width: 56px;
+        height: 56px;
+        object-fit: contain;
+        filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
+      }
+      .dog-loot-name {
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: #f8fafc;
+        line-height: 1.2;
+      }
+      .dog-loot-price {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 800;
+        color: #fde047;
+      }
+      .dog-status-banner {
+        margin-top: 12px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        font-size: 0.84rem;
+        font-weight: 600;
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(15, 23, 42, 0.72);
+        color: var(--text-secondary);
+      }
+      .dog-status-banner.is-win {
+        background: rgba(6, 78, 59, 0.55);
+        border-color: rgba(52, 211, 153, 0.55);
+        color: #a7f3d0;
+      }
+      .dog-status-banner.is-crash {
+        background: rgba(127, 29, 29, 0.55);
+        border-color: rgba(248, 113, 113, 0.6);
+        color: #fecaca;
+      }
+      @media (max-width: 900px) {
+        .dog-arena-layout { grid-template-columns: 1fr; }
+        .dog-hud-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      html.is-mobile-layout .dog-arena-layout {
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+      }
+      html.is-mobile-layout .dog-hud-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+        margin-bottom: 12px !important;
+      }
+      html.is-mobile-layout .dog-hud-box {
+        padding: 10px !important;
+      }
+      html.is-mobile-layout .dog-hud-val {
+        font-size: 1rem !important;
+      }
+      html.is-mobile-layout .dog-board-card {
+        padding: 10px !important;
+      }
+      html.is-mobile-layout .dog-lane {
+        height: 44px !important;
+      }
+      html.is-mobile-layout .dog-sidewalk {
+        height: 44px !important;
+      }
+      body.is-page-hidden .dog-car,
+      body.modal-open .dog-car,
+      #view-dog:not(.active) .dog-car,
+      body.is-page-hidden .studio-art-stage::after {
+        animation-play-state: paused !important;
+      }
+      .dog-lane {
+        contain: layout style;
+      }
+      .picker-tile, .case-content-tile {
+        contain: layout style paint;
+      }
+      .glass-card {
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
       }
     </style>
   </head>
@@ -4556,6 +5084,7 @@
             <li><button type="button" class="nav-tab-btn active" data-view-tab="cases" data-i18n="nav.cases">Кейси</button></li>
             <li><button type="button" class="nav-tab-btn" data-view-tab="inventory"><span data-i18n="nav.inventory">Інвентар</span> <span class="nav-tab-count" id="nav-inv-count">(0)</span></button></li>
             <li><button type="button" class="nav-tab-btn" data-view-tab="upgrade" data-i18n="nav.upgrade">Апгрейд 2×</button></li>
+            <li><button type="button" class="nav-tab-btn" data-view-tab="dog" data-testid="nav-dog-btn" data-i18n="nav.dog">Пес 400⭐</button></li>
             <li><button type="button" class="nav-tab-btn" data-view-tab="market" data-i18n="nav.market">Магазин</button></li>
           </ul>
         </nav>
@@ -4600,6 +5129,7 @@
       <button type="button" class="nav-tab-btn" style="text-align:left;" data-view-tab="cases" data-mobile-link data-i18n="nav.cases">Кейси</button>
       <button type="button" class="nav-tab-btn" style="text-align:left;" data-view-tab="inventory" data-mobile-link><span data-i18n="nav.inventory">Інвентар</span> <span class="nav-tab-count" id="mob-inv-count">(0)</span></button>
       <button type="button" class="nav-tab-btn" style="text-align:left;" data-view-tab="upgrade" data-mobile-link data-i18n="nav.upgrade">Апгрейд 2×</button>
+      <button type="button" class="nav-tab-btn" style="text-align:left;" data-view-tab="dog" data-mobile-link data-i18n="nav.dog">Пес 400⭐</button>
       <button type="button" class="nav-tab-btn" style="text-align:left;" data-view-tab="market" data-mobile-link data-i18n="nav.market">Магазин</button>
       <button type="button" class="nav-tab-btn" style="text-align:left;" data-view-tab="profile" data-mobile-link data-i18n="nav.profile">Профіль</button>
       <div class="mobile-drawer-utils">
@@ -4885,6 +5415,59 @@
           <div class="tg-customize-grid" id="profile-customize-wrap"></div>
         </div>
       </section>
+
+      <!-- ==================== VIEW 6: DOG ROAD (400 ⭐ RISK GAME) ==================== -->
+      <section class="view-panel" id="view-dog" aria-labelledby="dog-heading">
+        <div class="container" style="padding: 34px 0 56px;">
+          <div class="section-header" style="margin-bottom: 18px;">
+            <div>
+              <p class="section-eyebrow" data-i18n="dog.eyebrow">Міні-гра · 400 ⭐ за забіг</p>
+              <h2 class="section-title" id="dog-heading" style="margin:0;" data-i18n="dog.title">Пес через дорогу</h2>
+              <p class="section-subtitle" data-i18n="dog.subtitle">Кожен безпечний крок дарує випадковий NFT. Якщо зіб’є машина — увесь улов цього забігу згорає!</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-compact" data-open-balance data-i18n="balance.manageBtn">Поповнити баланс</button>
+          </div>
+
+          <div class="dog-hud-grid">
+            <div class="dog-hud-box">
+              <span class="dog-hud-val" id="dog-hud-cost">400 ⭐</span>
+              <span class="dog-hud-lbl" data-i18n="dog.statCost">Вартість гри</span>
+            </div>
+            <div class="dog-hud-box">
+              <span class="dog-hud-val" id="dog-hud-lane" data-testid="dog-hud-lane">0 / 8</span>
+              <span class="dog-hud-lbl" data-i18n="dog.statLane">Пройдено смуг</span>
+            </div>
+            <div class="dog-hud-box">
+              <span class="dog-hud-val" id="dog-hud-risk" style="color:#fca5a5;">18%</span>
+              <span class="dog-hud-lbl" data-i18n="dog.statRisk">Ризик ДТП</span>
+            </div>
+            <div class="dog-hud-box">
+              <span class="dog-hud-val" id="dog-hud-loot" style="color:#fde047;" data-testid="dog-hud-loot">0 ⭐</span>
+              <span class="dog-hud-lbl" data-i18n="dog.statLoot">Улов забігу</span>
+            </div>
+          </div>
+
+          <div class="dog-arena-layout">
+            <div class="glass-card dog-board-card">
+              <div class="dog-road-board" id="dog-road-board" data-testid="dog-road-board"></div>
+              <div class="dog-status-banner" id="dog-status-banner" data-i18n="dog.statusIdle">Натисни «Почати гру · 400 ⭐», щоб пес вирушив через дорогу.</div>
+              <div class="dog-controls-row" id="dog-controls-row"></div>
+            </div>
+
+            <div class="glass-card dog-loot-card">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                <h3 style="margin:0; font-family:var(--font-display); font-size:1rem;" data-i18n="dog.lootTitle">NFT цього забігу</h3>
+                <span id="dog-loot-count" style="font-family:var(--font-mono); font-size:0.78rem; color:var(--text-secondary);">0</span>
+              </div>
+              <div class="dog-loot-list" id="dog-loot-list" data-testid="dog-loot-list"></div>
+              <div style="font-size:0.76rem; color:var(--text-muted); border-top:1px solid rgba(255,255,255,0.08); padding-top:10px; display:flex; justify-content:space-between; gap:8px;">
+                <span id="dog-stats-runs"></span>
+                <span id="dog-stats-best"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <!-- Footer -->
@@ -4908,6 +5491,7 @@
             <a href="#top" data-view-tab="cases" data-i18n="nav.cases">Кейси</a>
             <a href="#top" data-view-tab="inventory" data-i18n="nav.inventory">Інвентар</a>
             <a href="#top" data-view-tab="upgrade" data-i18n="nav.upgrade">Апгрейд 2×</a>
+            <a href="#top" data-view-tab="dog" data-i18n="nav.dogShort">Пес</a>
             <a href="#top" data-view-tab="market" data-i18n="nav.market">Магазин</a>
           </nav>
           <div class="footer-balance-wrap">
@@ -4935,6 +5519,10 @@
       <button type="button" class="mob-nav-item" data-view-tab="upgrade">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
         <span data-i18n="nav.upgradeShort">Апгрейд</span>
+      </button>
+      <button type="button" class="mob-nav-item" data-view-tab="dog" data-testid="mob-nav-dog">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg>
+        <span data-i18n="nav.dogShort">Пес</span>
       </button>
       <button type="button" class="mob-nav-item" data-view-tab="market">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
@@ -5017,6 +5605,7 @@
         const STORAGE_FAVS_KEY = 'tggifts_favs_v2';
         const STORAGE_STATE_KEY = 'tggifts_casehub_state_v2';
         const STORAGE_LAYOUT_KEY = 'starvault_layout_mode_v1';
+        const STORAGE_SCENE_KEY = 'starvault_scene_v1';
         const TG_CDN = 'https://cdn.changes.tg/gifts';
 
         const RARITY_META = {
@@ -5288,6 +5877,34 @@
             'layout.toDesktop': 'ПК',
             'toast.layoutMobile': 'Увімкнено режим телефона',
             'toast.layoutDesktop': 'Увімкнено режим ПК',
+            'nav.dog': 'Пес 400⭐',
+            'nav.dogShort': 'Пес',
+            'dog.eyebrow': 'Міні-гра · 400 ⭐ за забіг',
+            'dog.title': 'Пес через дорогу',
+            'dog.subtitle': 'Кожен безпечний крок дарує випадковий NFT. Якщо зіб’є машина — увесь улов цього забігу згорає!',
+            'dog.statCost': 'Вартість гри',
+            'dog.statLane': 'Пройдено смуг',
+            'dog.statRisk': 'Ризик ДТП',
+            'dog.statLoot': 'Улов забігу',
+            'dog.statusIdle': 'Натисни «Почати гру · 400 ⭐», щоб пес вирушив через дорогу.',
+            'dog.statusRun': 'Обирай: ще один ризиковий крок за новим NFT або забери поточний улов!',
+            'dog.statusCrash': 'Ой! На смузі {lane} пса збила машина — улов забігу (0 NFT) згорів.',
+            'dog.statusCashout': 'Чудово! Ти забрав {count} NFT на {val} ⭐ в інвентар.',
+            'dog.statusFinish': 'ФІНІШ! Пес перейшов усі {lanes} смуг і зберіг {count} NFT ({val} ⭐)!',
+            'dog.startLabel': 'СТАРТ',
+            'dog.finishLabel': 'ФІНІШ · 8/8',
+            'dog.btnStart': 'Почати гру · 400 ⭐',
+            'dog.btnStep': 'Крок уперед →',
+            'dog.btnCashout': 'Забрати ({count} NFT) · {val} ⭐',
+            'dog.btnCashoutEmpty': 'Забрати після 1-го кроку',
+            'dog.lootTitle': 'NFT цього забігу',
+            'dog.lootEmpty': 'Тут з’являтимуться NFT за кожен безпечний крок через дорогу.',
+            'dog.runsStat': 'Забігів: {runs}',
+            'dog.bestStat': 'Рекорд: {best}/8',
+            'toast.dogNoStars': 'Потрібно 400 ⭐, щоб зіграти в «Пес через дорогу».',
+            'toast.dogStepSafe': 'Безпечно! +{name} ({price} ⭐) у кошик забігу.',
+            'toast.dogCrash': 'Пес потрапив під машину! Нічого не нараховано.',
+            'toast.dogCashout': 'Забрано {count} NFT ({val} ⭐) в інвентар!',
           },
           en: {
             'meta.title': 'StarVault — Telegram Gifts Cases, Roulette, Inventory & 2× Upgrade',
@@ -5540,6 +6157,34 @@
             'layout.toDesktop': 'Desktop',
             'toast.layoutMobile': 'Phone layout enabled',
             'toast.layoutDesktop': 'Desktop layout enabled',
+            'nav.dog': 'Dog 400⭐',
+            'nav.dogShort': 'Dog',
+            'dog.eyebrow': 'Mini-game · 400 ⭐ per run',
+            'dog.title': 'Dog Road Crossing',
+            'dog.subtitle': 'Every safe step grants a random NFT. Get hit by a car and you lose all loot from this run!',
+            'dog.statCost': 'Entry Fee',
+            'dog.statLane': 'Lanes Crossed',
+            'dog.statRisk': 'Crash Risk',
+            'dog.statLoot': 'Run Loot',
+            'dog.statusIdle': 'Press "Start Run · 400 ⭐" to send the dog across the road.',
+            'dog.statusRun': 'Risk one more step for another random NFT or cash out your loot now!',
+            'dog.statusCrash': 'Ouch! Hit on lane {lane} — all run loot (0 NFTs) was lost.',
+            'dog.statusCashout': 'Nice! Claimed {count} NFTs worth {val} ⭐ into your inventory.',
+            'dog.statusFinish': 'FINISH! Crossed all {lanes} lanes and banked {count} NFTs ({val} ⭐)!',
+            'dog.startLabel': 'START',
+            'dog.finishLabel': 'FINISH · 8/8',
+            'dog.btnStart': 'Start Run · 400 ⭐',
+            'dog.btnStep': 'Step Forward →',
+            'dog.btnCashout': 'Cash Out ({count} NFTs) · {val} ⭐',
+            'dog.btnCashoutEmpty': 'Cash out after step 1',
+            'dog.lootTitle': 'NFTs This Run',
+            'dog.lootEmpty': 'Random NFTs won on each safe step will appear here.',
+            'dog.runsStat': 'Runs: {runs}',
+            'dog.bestStat': 'Best: {best}/8',
+            'toast.dogNoStars': 'You need 400 ⭐ to play Dog Road.',
+            'toast.dogStepSafe': 'Safe step! +{name} ({price} ⭐) added to run loot.',
+            'toast.dogCrash': 'Dog got hit by a car! Nothing awarded.',
+            'toast.dogCashout': 'Claimed {count} NFTs ({val} ⭐) into inventory!',
           },
         };
 
@@ -5580,6 +6225,7 @@
           'Neko Helmet': 1450,
           'Santa Hat': 1200,
           'Snow Globe': 1050,
+          'Top Hat': 50,
         };
 
         function hashString(str) {
@@ -5603,11 +6249,11 @@
         function computeGiftPrice(gift) {
           if (PRICE_OVERRIDES[gift.name]) return PRICE_OVERRIDES[gift.name];
           const h = hashString(gift.name);
-          let raw = 150;
+          let raw = 120;
           if (gift.category === 'iconic') raw = 1100 + (h % 2100);
           else if (gift.category === 'seasonal') raw = 450 + (h % 1350);
-          else raw = 120 + (h % 780);
-          return Math.max(100, Math.round(raw / 10) * 10);
+          else raw = 50 + (h % 820);
+          return Math.max(50, Math.round(raw / 10) * 10);
         }
 
         const GIFTS = RAW_GIFTS.map((g) => {
@@ -5722,6 +6368,10 @@
           } else {
             pushUnique(jpPool[(idx * 5) % jpPool.length], 1.1);
           }
+          // Guarantee starter boxes contain the 50⭐ gift floor
+          if (idx <= 3 && sorted[0]) {
+            pushUnique(sorted[0], idx === 0 ? 18 : 10);
+          }
 
           // Fallback safety if tiny pool
           if (chosen.length < 6) {
@@ -5815,9 +6465,9 @@
         }
 
         function computeSkinnedPrice(basePrice, rarityPermille) {
-          const base = Number(basePrice) || 100;
+          const base = Number(basePrice) || 50;
           const mult = computeSkinMultiplier(rarityPermille);
-          return Math.max(100, Math.round((base * mult) / 10) * 10);
+          return Math.max(50, Math.round((base * mult) / 10) * 10);
         }
 
         // ==================== TELEGRAM SYMBOLS & BACKDROP/SYMBOL TRAIT PRICING ====================
@@ -5897,13 +6547,13 @@
         }
 
         function computeGiftTraitPrice(basePrice, modelRarityPermille, bdIdx, symbolRarityPermille) {
-          const base = Number(basePrice) || 100;
+          const base = Number(basePrice) || 50;
           const skinMult = computeSkinMultiplier(modelRarityPermille);
           const backdropMult = computeBackdropMultiplier(bdIdx);
           const symbolMult = computeSymbolMultiplier(symbolRarityPermille);
           const rawTotal = skinMult * backdropMult * symbolMult;
           const totalMult = Number(rawTotal.toFixed(2));
-          const price = Math.max(100, Math.round((base * rawTotal) / 10) * 10);
+          const price = Math.max(50, Math.round((base * rawTotal) / 10) * 10);
           return { price, skinMult, backdropMult, symbolMult, totalMult };
         }
 
@@ -5961,89 +6611,107 @@
           return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
         }
 
+        const _liftHexCache = new Map();
         function liftHexColor(hex, minLum, targetTint) {
+          const key = (hex || '') + '|' + minLum + '|' + (targetTint || '');
+          const hit = _liftHexCache.get(key);
+          if (hit !== undefined) return hit;
           const lum = hexLuminance(hex);
-          if (lum >= minLum) return hex;
+          if (lum >= minLum) {
+            if (_liftHexCache.size < 1500) _liftHexCache.set(key, hex);
+            return hex;
+          }
           const [r, g, b] = parseHexRgb(hex);
           const [tr, tg, tb] = parseHexRgb(targetTint || '#3b82f6');
           const mix = Math.min(0.68, (minLum - lum) * 1.45);
-          return rgbToHex(
+          const out = rgbToHex(
             r * (1 - mix) + tr * mix + 22 * mix,
             g * (1 - mix) + tg * mix + 26 * mix,
             b * (1 - mix) + tb * mix + 38 * mix
           );
+          if (_liftHexCache.size < 1500) _liftHexCache.set(key, out);
+          return out;
         }
 
+        const _backdropStyleCache = new Map();
         function buildBackdropStyle(bdIdx, variant, tintHex) {
           const list = Array.isArray(BACKDROPS) && BACKDROPS.length ? BACKDROPS : [{ name: 'Sapphire', center: '#58a3c8', edge: '#5379c2', pattern: '#0d45b6' }];
-          const bd = list[Math.abs(Math.floor(Number(bdIdx) || 0)) % list.length] || list[0];
+          const idx = Math.abs(Math.floor(Number(bdIdx) || 0)) % list.length;
+          const key = idx + '|' + (variant || '') + '|' + (tintHex || '');
+          const hit = _backdropStyleCache.get(key);
+          if (hit !== undefined) return hit;
+          const bd = list[idx] || list[0];
           const center = liftHexColor(bd.center, 0.34, tintHex || '#38bdf8');
           const edge = liftHexColor(bd.edge, 0.2, tintHex || '#4338ca');
           const pat = liftHexColor(bd.pattern || bd.edge, 0.16, tintHex || '#7c3aed');
+          let out;
           if (variant === 'swatch') {
-            return 'radial-gradient(circle at 38% 30%, ' + center + ' 0%, ' + edge + ' 66%, ' + pat + ' 100%)';
+            out = 'radial-gradient(circle at 38% 30%, ' + center + ' 0%, ' + edge + ' 66%, ' + pat + ' 100%)';
+          } else if (variant === 'chip') {
+            out = 'radial-gradient(circle at 50% 34%, ' + center + 'dd 0%, ' + edge + 'cc 68%, #101729 100%)';
+          } else if (variant === 'roulette') {
+            out = 'radial-gradient(circle at 50% 30%, ' + center + '78 0%, ' + edge + '36 56%, rgba(10,15,28,0.96) 94%)';
+          } else if (variant === 'studio') {
+            out = 'radial-gradient(circle at 50% 36%, ' + center + ' 0%, ' + edge + ' 62%, ' + pat + ' 100%)';
+          } else if (variant === 'case') {
+            out = 'radial-gradient(ellipse 92% 86% at 50% 38%, ' + center + 'd8 0%, ' + edge + 'b8 54%, ' + pat + '88 84%, #0f172a 100%)';
+          } else {
+            out = 'radial-gradient(circle at 50% 36%, ' + center + 'c8 0%, ' + edge + '96 60%, #0f172a 100%)';
           }
-          if (variant === 'chip') {
-            return 'radial-gradient(circle at 50% 34%, ' + center + 'dd 0%, ' + edge + 'cc 68%, #101729 100%)';
-          }
-          if (variant === 'roulette') {
-            return 'radial-gradient(circle at 50% 30%, ' + center + '78 0%, ' + edge + '36 56%, rgba(10,15,28,0.96) 94%)';
-          }
-          if (variant === 'studio') {
-            return 'radial-gradient(circle at 50% 36%, ' + center + ' 0%, ' + edge + ' 62%, ' + pat + ' 100%)';
-          }
-          if (variant === 'case') {
-            return 'radial-gradient(ellipse 92% 86% at 50% 38%, ' + center + 'd8 0%, ' + edge + 'b8 54%, ' + pat + '88 84%, #0f172a 100%)';
-          }
-          return 'radial-gradient(circle at 50% 36%, ' + center + 'c8 0%, ' + edge + '96 60%, #0f172a 100%)';
+          if (_backdropStyleCache.size < 1200) _backdropStyleCache.set(key, out);
+          return out;
         }
 
+        const _caseCrestCache = new Map();
         function getCaseCrestSvg(crestIdx, color) {
           const stroke = color || '#ffffff';
           const i = Math.abs(Math.floor(Number(crestIdx) || 0)) % 6;
+          const key = i + '|' + stroke;
+          const hit = _caseCrestCache.get(key);
+          if (hit !== undefined) return hit;
+          let out;
           if (i === 0) {
-            return '<svg viewBox="0 0 240 165" fill="none" aria-hidden="true">' +
+            out = '<svg viewBox="0 0 240 165" fill="none" aria-hidden="true">' +
               '<circle cx="120" cy="82" r="56" stroke="' + stroke + '" stroke-width="1.2" stroke-dasharray="5 6"/>' +
               '<circle cx="120" cy="82" r="38" stroke="' + stroke + '" stroke-width="1" opacity="0.7"/>' +
               '<path d="M120 8L120 26M120 138L120 156M32 82L54 82M186 82L208 82M62 28L76 42M164 122L178 136M178 28L164 42M76 122L62 136" stroke="' + stroke + '" stroke-width="1.4" stroke-linecap="round"/>' +
             '</svg>';
-          }
-          if (i === 1) {
-            return '<svg viewBox="0 0 240 165" fill="none" aria-hidden="true">' +
+          } else if (i === 1) {
+            out = '<svg viewBox="0 0 240 165" fill="none" aria-hidden="true">' +
               '<ellipse cx="120" cy="82" rx="88" ry="30" transform="rotate(-18 120 82)" stroke="' + stroke + '" stroke-width="1.3"/>' +
               '<ellipse cx="120" cy="82" rx="88" ry="30" transform="rotate(18 120 82)" stroke="' + stroke + '" stroke-width="1" opacity="0.65"/>' +
               '<circle cx="48" cy="54" r="3" fill="' + stroke + '"/>' +
               '<circle cx="192" cy="112" r="2.5" fill="' + stroke + '"/>' +
             '</svg>';
-          }
-          if (i === 2) {
-            return '<svg viewBox="0 0 240 165" fill="none" aria-hidden="true">' +
+          } else if (i === 2) {
+            out = '<svg viewBox="0 0 240 165" fill="none" aria-hidden="true">' +
               '<polygon points="120,12 184,82 120,152 56,82" stroke="' + stroke + '" stroke-width="1.4"/>' +
               '<polygon points="120,28 164,82 120,136 76,82" stroke="' + stroke + '" stroke-width="1" opacity="0.6"/>' +
               '<line x1="20" y1="82" x2="220" y2="82" stroke="' + stroke + '" stroke-width="0.9" stroke-dasharray="4 6" opacity="0.5"/>' +
             '</svg>';
-          }
-          if (i === 3) {
-            return '<svg viewBox="0 0 240 165" fill="none" aria-hidden="true">' +
+          } else if (i === 3) {
+            out = '<svg viewBox="0 0 240 165" fill="none" aria-hidden="true">' +
               '<polygon points="120,14 176,46 176,118 120,150 64,118 64,46" stroke="' + stroke + '" stroke-width="1.4"/>' +
               '<polygon points="120,32 158,54 158,110 120,132 82,110 82,54" stroke="' + stroke + '" stroke-width="1" opacity="0.62"/>' +
               '<path d="M120 14L120 32M176 46L158 54M176 118L158 110M120 150L120 132M64 118L82 110M64 46L82 54" stroke="' + stroke + '" stroke-width="0.9" opacity="0.5"/>' +
             '</svg>';
-          }
-          if (i === 4) {
-            return '<svg viewBox="0 0 240 165" fill="none" aria-hidden="true">' +
+          } else if (i === 4) {
+            out = '<svg viewBox="0 0 240 165" fill="none" aria-hidden="true">' +
               '<path d="M24 140L96 18M68 158L152 8M124 158L204 18M174 148L232 48" stroke="' + stroke + '" stroke-width="1.1" opacity="0.55"/>' +
               '<circle cx="120" cy="82" r="46" stroke="' + stroke + '" stroke-width="1.2"/>' +
             '</svg>';
+          } else {
+            out = '<svg viewBox="0 0 240 165" fill="none" aria-hidden="true">' +
+              '<path d="M40 112L86 44L138 96L182 36L212 86" stroke="' + stroke + '" stroke-width="1.1" opacity="0.55"/>' +
+              '<circle cx="40" cy="112" r="3" fill="' + stroke + '"/>' +
+              '<circle cx="86" cy="44" r="3.5" fill="' + stroke + '"/>' +
+              '<circle cx="138" cy="96" r="3" fill="' + stroke + '"/>' +
+              '<circle cx="182" cy="36" r="3.5" fill="' + stroke + '"/>' +
+              '<circle cx="212" cy="86" r="2.8" fill="' + stroke + '"/>' +
+            '</svg>';
           }
-          return '<svg viewBox="0 0 240 165" fill="none" aria-hidden="true">' +
-            '<path d="M40 112L86 44L138 96L182 36L212 86" stroke="' + stroke + '" stroke-width="1.1" opacity="0.55"/>' +
-            '<circle cx="40" cy="112" r="3" fill="' + stroke + '"/>' +
-            '<circle cx="86" cy="44" r="3.5" fill="' + stroke + '"/>' +
-            '<circle cx="138" cy="96" r="3" fill="' + stroke + '"/>' +
-            '<circle cx="182" cy="36" r="3.5" fill="' + stroke + '"/>' +
-            '<circle cx="212" cy="86" r="2.8" fill="' + stroke + '"/>' +
-          '</svg>';
+          if (_caseCrestCache.size < 256) _caseCrestCache.set(key, out);
+          return out;
         }
 
         const CASE_HERO_PREFERENCES = {
@@ -6749,6 +7417,153 @@
           return 'desktop';
         }
 
+        // Full Persistence & Chunked Telegram CloudStorage Helpers
+        const TG_CLOUD_META_KEY = 'starvault_cloud_v2_meta';
+        const TG_CLOUD_CHUNK_PREFIX = 'starvault_cloud_v2_c_';
+        const TG_CLOUD_MAX_CHUNK = 3400;
+        const TG_CLOUD_MAX_CHUNKS = 12;
+        const PERSIST_VALID_VIEWS = ['cases', 'inventory', 'upgrade', 'dog', 'market', 'profile'];
+        const PERSIST_VALID_DOG_STATUS = ['idle', 'running', 'crashed', 'cashed', 'finished'];
+
+        function packCompactItem(it) {
+          if (!it || typeof it !== 'object' || !it.giftId) return null;
+          return {
+            g: String(it.giftId),
+            u: String(it.uid || ''),
+            b: Number.isFinite(it.backdropIdx) ? Math.floor(it.backdropIdx) : 0,
+            s: Number.isFinite(it.symbolIdx) ? Math.floor(it.symbolIdx) : 0,
+            m: typeof it.model === 'string' ? it.model : 'Original',
+            mr: Number(it.modelRarity) || 0,
+            bp: Number(it.basePrice) || 0,
+            sr: Number.isFinite(it.symbolRarity) ? Number(it.symbolRarity) : undefined,
+            p: typeof it.pattern === 'string' ? it.pattern : '',
+            pr: Number(it.patternRarity) || 0,
+            ed: Number(it.edition) || 0,
+            ca: Number(it.createdAt) || 0,
+          };
+        }
+
+        function unpackCompactItem(c, giftMap) {
+          if (!c || typeof c !== 'object') return null;
+          const giftId = String(c.g || c.giftId || '');
+          const baseGift = giftMap && typeof giftMap.get === 'function' ? giftMap.get(giftId) : null;
+          if (!baseGift) return null;
+          const bdIdx = Number.isFinite(c.b) ? Math.floor(c.b) : (Number.isFinite(c.backdropIdx) ? Math.floor(c.backdropIdx) : hashString(baseGift.name || giftId) % BACKDROPS.length);
+          const safeBdIdx = ((bdIdx % BACKDROPS.length) + BACKDROPS.length) % BACKDROPS.length;
+          const uidVal = String(c.u || c.uid || ('it-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7)));
+          const model = typeof c.m === 'string' ? c.m : (typeof c.model === 'string' ? c.model : 'Original');
+          const modelRarity = Number.isFinite(c.mr) ? Number(c.mr) : (Number(c.modelRarity) || 0);
+          const sIdx = Number.isFinite(c.s) ? Math.floor(c.s) : (Number.isFinite(c.symbolIdx) ? Math.floor(c.symbolIdx) : hashString(uidVal + model + giftId) % TG_SYMBOLS.length);
+          const safeSymIdx = ((sIdx % TG_SYMBOLS.length) + TG_SYMBOLS.length) % TG_SYMBOLS.length;
+          const sym = getSymbolByIdx(safeSymIdx);
+          const base = Number(c.bp || c.basePrice) || baseGift.price;
+          const symRarity = Number.isFinite(c.sr) ? Number(c.sr) : (Number.isFinite(c.symbolRarity) ? Number(c.symbolRarity) : sym.rarityPermille);
+          const tp = computeGiftTraitPrice(base, modelRarity, safeBdIdx, symRarity);
+          const out = {
+            uid: uidVal,
+            giftId: baseGift.id,
+            name: baseGift.name,
+            basePrice: base,
+            model,
+            modelRarity,
+            backdropIdx: safeBdIdx,
+            backdrop: (BACKDROPS[safeBdIdx] && BACKDROPS[safeBdIdx].name) || 'Midnight Blue',
+            symbolIdx: safeSymIdx,
+            symbol: typeof c.symbol === 'string' && c.symbol ? c.symbol : sym.name,
+            symbolRarity: symRarity,
+            pattern: typeof c.p === 'string' ? c.p : (typeof c.pattern === 'string' ? c.pattern : ''),
+            patternRarity: Number.isFinite(c.pr) ? Number(c.pr) : (Number(c.patternRarity) || 0),
+            skinMult: tp.skinMult,
+            backdropMult: tp.backdropMult,
+            symbolMult: tp.symbolMult,
+            totalMult: tp.totalMult,
+            price: tp.price,
+            rarity: rarityFromPrice(tp.price),
+          };
+          const ed = Number(c.ed || c.edition) || 0;
+          if (ed > 0) out.edition = ed;
+          const ca = Number(c.ca || c.createdAt) || 0;
+          if (ca > 0) out.createdAt = ca;
+          return out;
+        }
+
+        function sanitizeDogState(raw, giftMap) {
+          const def = { status: 'idle', lane: 0, pendingLoot: [], crashedLane: -1, lastWin: null };
+          if (!raw || typeof raw !== 'object') return def;
+          const status = PERSIST_VALID_DOG_STATUS.indexOf(raw.status) !== -1 ? raw.status : 'idle';
+          const lane = Math.max(0, Math.min(8, Math.floor(Number(raw.lane) || 0)));
+          const crashedLane = Number.isFinite(raw.crashedLane) ? Math.max(-1, Math.min(8, Math.floor(raw.crashedLane))) : -1;
+          const pendingLoot = Array.isArray(raw.pendingLoot)
+            ? raw.pendingLoot.map((it) => unpackCompactItem(it, giftMap)).filter(Boolean)
+            : [];
+          const lastWin = raw.lastWin && typeof raw.lastWin === 'object'
+            ? { count: Math.max(0, Math.floor(Number(raw.lastWin.count) || 0)), val: Math.max(0, Math.round(Number(raw.lastWin.val) || 0)) }
+            : null;
+          return {
+            status: status === 'running' && lane >= 8 ? 'finished' : status,
+            lane,
+            pendingLoot: status === 'running' ? pendingLoot : [],
+            crashedLane: status === 'crashed' ? crashedLane : -1,
+            lastWin,
+          };
+        }
+
+        function splitIntoCloudChunks(str, maxLen) {
+          const src = typeof str === 'string' ? str : '';
+          const size = Math.max(100, Math.floor(Number(maxLen) || TG_CLOUD_MAX_CHUNK));
+          const chunks = [];
+          for (let i = 0; i < src.length; i += size) {
+            chunks.push(src.slice(i, i + size));
+            if (chunks.length >= TG_CLOUD_MAX_CHUNKS) break;
+          }
+          return chunks;
+        }
+
+        function shouldRestoreFromCloud(localSavedAt, cloudSavedAt, localHasData) {
+          const cTs = Math.max(0, Number(cloudSavedAt) || 0);
+          const lTs = Math.max(0, Number(localSavedAt) || 0);
+          if (!localHasData) return true;
+          return cTs > lTs;
+        }
+
+        function sanitizePersistedView(viewName) {
+          return PERSIST_VALID_VIEWS.indexOf(viewName) !== -1 ? viewName : 'cases';
+        }
+
+        // Dog Road Game Constants & Pure Logic
+        const DOG_ROAD_ENTRY_COST = 400;
+        const DOG_ROAD_LANES = 8;
+        const DOG_LANE_HIT_CHANCES = [0.18, 0.22, 0.26, 0.30, 0.35, 0.40, 0.46, 0.52];
+
+        function getDogLaneHitChance(laneIdx) {
+          const idx = Math.max(0, Math.min(DOG_ROAD_LANES - 1, Math.floor(Number(laneIdx) || 0)));
+          return DOG_LANE_HIT_CHANCES[idx];
+        }
+
+        function resolveDogStep(laneIdx, rng) {
+          const hitChance = getDogLaneHitChance(laneIdx);
+          const roll = typeof rng === 'function' ? rng() : Math.random();
+          return { safe: roll >= hitChance, hitChance };
+        }
+
+        function pickDogRoadGift(laneIdx, allGifts, rng) {
+          const r = typeof rng === 'function' ? rng : Math.random;
+          const list = Array.isArray(allGifts) ? allGifts : [];
+          if (!list.length) return null;
+          let minP = 50;
+          let maxP = 1800;
+          if (laneIdx >= 5) { minP = 500; maxP = 50000; }
+          else if (laneIdx >= 2) { minP = 150; maxP = 5500; }
+          const filtered = list.filter((g) => g.price >= minP && g.price <= maxP);
+          const pool = filtered.length ? filtered : list;
+          return pool[Math.floor(r() * pool.length)] || pool[0];
+        }
+
+        function computeDogLootValue(pendingLoot) {
+          if (!Array.isArray(pendingLoot)) return 0;
+          return pendingLoot.reduce((sum, it) => sum + (Number(it && it.price) || 0), 0);
+        }
+
         // App State
         const giftDataCache = new Map();
         const giftById = new Map(GIFTS.map((g) => [g.id, g]));
@@ -6821,9 +7636,98 @@
           resetConfirmUntil: 0,
           // Telegram-style profile
           profile: sanitizeProfile(null, []),
+          // Dog Road mini-game state
+          dog: { status: 'idle', lane: 0, pendingLoot: [], crashedLane: -1, lastWin: null },
+          dogStats: { runs: 0, wins: 0, crashes: 0, bestLane: 0 },
+          lastSavedAt: 0,
         };
 
-        // Load persisted state
+        let hasLocalSavedHub = false;
+
+        function applySavedStateObject(savedHub) {
+          if (!savedHub || typeof savedHub !== 'object') return false;
+          if (typeof savedHub.savedAt === 'number' && Number.isFinite(savedHub.savedAt)) {
+            state.lastSavedAt = Math.max(0, Math.floor(savedHub.savedAt));
+          }
+          if (savedHub.lang === 'ua' || savedHub.lang === 'en') state.lang = savedHub.lang;
+          if (savedHub.layoutMode === 'mobile' || savedHub.layoutMode === 'desktop') state.layoutMode = savedHub.layoutMode;
+          if (typeof savedHub.activeView === 'string') state.activeView = sanitizePersistedView(savedHub.activeView);
+          if (typeof savedHub.balance === 'number' && Number.isFinite(savedHub.balance)) {
+            state.balance = Math.max(0, Math.min(MAX_BALANCE, Math.round(savedHub.balance)));
+          }
+          if (Array.isArray(savedHub.inventory)) {
+            state.inventory = savedHub.inventory
+              .map((it) => unpackCompactItem(it, giftById))
+              .filter(Boolean);
+          }
+          if (Array.isArray(savedHub.recentDrops) && savedHub.recentDrops.length) {
+            state.recentDrops = savedHub.recentDrops.slice(0, 14);
+          }
+          if (Array.isArray(savedHub.favorites)) {
+            state.favorites = savedHub.favorites.filter((id) => giftById.has(id));
+          }
+          if (savedHub.stats) {
+            state.stats = {
+              opened: Number(savedHub.stats.opened) || 0,
+              soldStars: Number(savedHub.stats.soldStars) || 0,
+              upgradeWins: Number(savedHub.stats.upgradeWins) || 0,
+              upgradeLosses: Number(savedHub.stats.upgradeLosses) || 0,
+            };
+          }
+          if (typeof savedHub.soundOn === 'boolean') state.soundOn = savedHub.soundOn;
+          if (typeof savedHub.fastSpin === 'boolean') state.fastSpin = savedHub.fastSpin;
+          if (typeof savedHub.caseTier === 'string' && savedHub.caseTier) state.caseTier = savedHub.caseTier;
+          if (typeof savedHub.caseSort === 'string' && savedHub.caseSort) state.caseSort = savedHub.caseSort;
+          if (typeof savedHub.invSort === 'string' && savedHub.invSort) state.invSort = savedHub.invSort;
+          if (typeof savedHub.marketCat === 'string' && savedHub.marketCat) {
+            state.marketCat = savedHub.marketCat;
+            state.marketVisible = state.marketCat === 'all' || state.marketCat === 'skins' ? 24 : 200;
+          }
+          if (typeof savedHub.marketSort === 'string' && savedHub.marketSort) state.marketSort = savedHub.marketSort;
+          if (typeof savedHub.earnTab === 'string' && (savedHub.earnTab === 'dots' || savedHub.earnTab === 'quests' || savedHub.earnTab === 'bonus')) {
+            state.earnTab = savedHub.earnTab;
+          }
+          if (typeof savedHub.upgSourceUid === 'string' && state.inventory.some((x) => x.uid === savedHub.upgSourceUid)) {
+            state.upgSourceUid = savedHub.upgSourceUid;
+          } else if (savedHub.upgSourceUid === null) {
+            state.upgSourceUid = null;
+          }
+          if (typeof savedHub.upgTargetGiftId === 'string' && giftById.has(savedHub.upgTargetGiftId)) {
+            state.upgTargetGiftId = savedHub.upgTargetGiftId;
+          } else if (savedHub.upgTargetGiftId === null) {
+            state.upgTargetGiftId = null;
+          }
+          if (typeof savedHub.upgMultiplier === 'number' && Number.isFinite(savedHub.upgMultiplier) && savedHub.upgMultiplier > 1) {
+            state.upgMultiplier = savedHub.upgMultiplier;
+          }
+          if (savedHub.upgChanceOverride === 1 || savedHub.upgChanceOverride === 99 || savedHub.upgChanceOverride === null) {
+            state.upgChanceOverride = savedHub.upgChanceOverride;
+          }
+          if (savedHub.autoSpinPrefs && typeof savedHub.autoSpinPrefs === 'object') {
+            const cnt = Number(savedHub.autoSpinPrefs.targetCount);
+            if ([0, 5, 10, 25].indexOf(cnt) !== -1) state.autoSpin.targetCount = cnt;
+            if (typeof savedHub.autoSpinPrefs.autoSell === 'boolean') state.autoSpin.autoSell = savedHub.autoSpinPrefs.autoSell;
+          }
+          if (savedHub.earn && typeof savedHub.earn === 'object') {
+            state.earn = Object.assign(createDefaultEarnState(), savedHub.earn);
+            state.earn.claimedQuests = Array.isArray(savedHub.earn.claimedQuests) ? savedHub.earn.claimedQuests : [];
+          }
+          if (savedHub.dog && typeof savedHub.dog === 'object') {
+            state.dog = sanitizeDogState(savedHub.dog, giftById);
+          }
+          if (savedHub.dogStats && typeof savedHub.dogStats === 'object') {
+            state.dogStats = {
+              runs: Number(savedHub.dogStats.runs) || 0,
+              wins: Number(savedHub.dogStats.wins) || 0,
+              crashes: Number(savedHub.dogStats.crashes) || 0,
+              bestLane: Number(savedHub.dogStats.bestLane) || 0,
+            };
+          }
+          state.profile = sanitizeProfile(savedHub.profile, state.inventory);
+          return true;
+        }
+
+        // Load persisted state from localStorage
         try {
           const savedLang = localStorage.getItem(STORAGE_LANG_KEY);
           if (savedLang === 'ua' || savedLang === 'en') state.lang = savedLang;
@@ -6831,39 +7735,9 @@
           if (Array.isArray(savedFavs)) state.favorites = savedFavs.filter((id) => giftById.has(id));
           const savedHub = JSON.parse(localStorage.getItem(STORAGE_STATE_KEY) || 'null');
           if (savedHub && typeof savedHub === 'object') {
-            if (typeof savedHub.balance === 'number' && Number.isFinite(savedHub.balance)) state.balance = Math.max(0, Math.min(MAX_BALANCE, Math.round(savedHub.balance)));
-            if (Array.isArray(savedHub.inventory)) {
-              state.inventory = savedHub.inventory
-                .filter((it) => it && giftById.has(it.giftId))
-                .map((it) => {
-                  const bdIdx = Number.isFinite(it.backdropIdx) ? it.backdropIdx : hashString(it.name || it.giftId) % BACKDROPS.length;
-                  const sIdx = Number.isFinite(it.symbolIdx) ? it.symbolIdx : hashString((it.uid || '') + (it.model || '') + it.giftId) % TG_SYMBOLS.length;
-                  const sym = getSymbolByIdx(sIdx);
-                  const base = Number(it.basePrice) || giftById.get(it.giftId).price;
-                  const tp = computeGiftTraitPrice(base, it.modelRarity || 0, bdIdx, Number.isFinite(it.symbolRarity) ? it.symbolRarity : sym.rarityPermille);
-                  return Object.assign({}, it, {
-                    basePrice: base,
-                    backdropIdx: bdIdx,
-                    symbolIdx: sIdx,
-                    symbol: it.symbol || sym.name,
-                    symbolRarity: Number.isFinite(it.symbolRarity) ? it.symbolRarity : sym.rarityPermille,
-                    skinMult: tp.skinMult,
-                    backdropMult: tp.backdropMult,
-                    symbolMult: tp.symbolMult,
-                    totalMult: tp.totalMult,
-                    price: tp.price,
-                    rarity: rarityFromPrice(tp.price),
-                  });
-                });
-            }
-            if (Array.isArray(savedHub.recentDrops) && savedHub.recentDrops.length) state.recentDrops = savedHub.recentDrops.slice(0, 14);
-            if (savedHub.stats) state.stats = { opened: Number(savedHub.stats.opened) || 0, soldStars: Number(savedHub.stats.soldStars) || 0, upgradeWins: Number(savedHub.stats.upgradeWins) || 0, upgradeLosses: Number(savedHub.stats.upgradeLosses) || 0 };
-            if (typeof savedHub.soundOn === 'boolean') state.soundOn = savedHub.soundOn;
-            if (savedHub.earn && typeof savedHub.earn === 'object') {
-              state.earn = Object.assign(createDefaultEarnState(), savedHub.earn);
-              state.earn.claimedQuests = Array.isArray(savedHub.earn.claimedQuests) ? savedHub.earn.claimedQuests : [];
-            }
-            state.profile = sanitizeProfile(savedHub.profile, state.inventory);
+            hasLocalSavedHub = true;
+            applySavedStateObject(savedHub);
+            if (savedLang === 'ua' || savedLang === 'en') state.lang = savedLang;
           } else {
             state.profile = sanitizeProfile({ pinnedUids: state.inventory.slice(0, 1).map((x) => x.uid) }, state.inventory);
           }
@@ -6914,13 +7788,150 @@
           } catch (_e) {}
         }
 
-        function mirrorToTgCloudStorage() {
+        let tgCloudWriteTimerId = 0;
+
+        function buildCompactStateForCloud() {
+          return {
+            savedAt: state.lastSavedAt || Date.now(),
+            lang: state.lang,
+            layoutMode: state.layoutMode,
+            activeView: state.activeView,
+            balance: state.balance,
+            soundOn: state.soundOn,
+            fastSpin: state.fastSpin,
+            caseTier: state.caseTier,
+            caseSort: state.caseSort,
+            invSort: state.invSort,
+            marketCat: state.marketCat,
+            marketSort: state.marketSort,
+            earnTab: state.earnTab,
+            upgSourceUid: state.upgSourceUid,
+            upgTargetGiftId: state.upgTargetGiftId,
+            upgMultiplier: state.upgMultiplier,
+            upgChanceOverride: state.upgChanceOverride,
+            autoSpinPrefs: { targetCount: state.autoSpin.targetCount, autoSell: state.autoSpin.autoSell },
+            favorites: state.favorites.slice(0, 125),
+            stats: state.stats,
+            earn: state.earn,
+            dogStats: state.dogStats,
+            dog: {
+              status: state.dog.status,
+              lane: state.dog.lane,
+              crashedLane: state.dog.crashedLane,
+              lastWin: state.dog.lastWin,
+              pendingLoot: Array.isArray(state.dog.pendingLoot) ? state.dog.pendingLoot.map(packCompactItem).filter(Boolean) : [],
+            },
+            profile: state.profile,
+            inventory: state.inventory.map(packCompactItem).filter(Boolean),
+          };
+        }
+
+        function writeTgCloudSnapshotNow() {
           try {
             const wa = getTgWebApp();
             if (!wa || !tgVersionAtLeast(wa, '6.9') || !wa.CloudStorage || typeof wa.CloudStorage.setItem !== 'function') return;
-            const snap = buildTgCloudSnapshot(state);
-            if (snap) wa.CloudStorage.setItem(TG_THEME_COLORS.cloudKey, snap);
+            const legacySnap = buildTgCloudSnapshot(state);
+            if (legacySnap) wa.CloudStorage.setItem(TG_THEME_COLORS.cloudKey, legacySnap);
+            const fullJson = JSON.stringify(buildCompactStateForCloud());
+            const chunks = splitIntoCloudChunks(fullJson, TG_CLOUD_MAX_CHUNK);
+            const meta = JSON.stringify({ v: 2, savedAt: state.lastSavedAt || Date.now(), n: chunks.length, len: fullJson.length });
+            if (meta.length > TG_CLOUD_MAX_CHUNK) return;
+            // Only write if JSON was not truncated past max chunk capacity
+            if (chunks.join('').length === fullJson.length) {
+              chunks.forEach((chunk, idx) => {
+                wa.CloudStorage.setItem(TG_CLOUD_CHUNK_PREFIX + idx, chunk);
+              });
+              wa.CloudStorage.setItem(TG_CLOUD_META_KEY, meta);
+            }
           } catch (_e) {}
+        }
+
+        function mirrorToTgCloudStorage(immediate) {
+          clearTimeout(tgCloudWriteTimerId);
+          if (immediate) {
+            writeTgCloudSnapshotNow();
+            return;
+          }
+          tgCloudWriteTimerId = setTimeout(writeTgCloudSnapshotNow, 450);
+        }
+
+        function syncControlDomFromState() {
+          const cs = document.getElementById('case-sort-select');
+          if (cs && cs.value !== state.caseSort) cs.value = state.caseSort;
+          const is = document.getElementById('inv-sort-select');
+          if (is && is.value !== state.invSort) is.value = state.invSort;
+          const ms = document.getElementById('market-sort-select');
+          if (ms && ms.value !== state.marketSort) ms.value = state.marketSort;
+        }
+
+        function rerenderAfterCloudRestore() {
+          applyStaticTranslations();
+          applyLayoutMode(state.layoutMode, false);
+          syncControlDomFromState();
+          syncHeaderAndMetrics();
+          switchView(state.activeView, true);
+          renderLiveDrops();
+        }
+
+        function restoreFromTgCloudStorage(wa, hadLocalBeforeInit, localTsBeforeInit) {
+          if (!wa || !tgVersionAtLeast(wa, '6.9') || !wa.CloudStorage || typeof wa.CloudStorage.getItem !== 'function') return;
+          wa.CloudStorage.getItem(TG_CLOUD_META_KEY, (err, metaRaw) => {
+            if (!err && metaRaw) {
+              try {
+                const meta = JSON.parse(metaRaw);
+                if (meta && meta.v === 2 && meta.n > 0 && meta.n <= TG_CLOUD_MAX_CHUNKS && shouldRestoreFromCloud(localTsBeforeInit, meta.savedAt, hadLocalBeforeInit)) {
+                  const keys = [];
+                  for (let i = 0; i < meta.n; i++) keys.push(TG_CLOUD_CHUNK_PREFIX + i);
+                  const readAll = (cb) => {
+                    if (typeof wa.CloudStorage.getItems === 'function') {
+                      wa.CloudStorage.getItems(keys, (e2, map) => cb(e2, map || {}));
+                    } else {
+                      const out = {};
+                      let left = keys.length;
+                      keys.forEach((k) => {
+                        wa.CloudStorage.getItem(k, (_e, v) => {
+                          out[k] = v || '';
+                          left -= 1;
+                          if (left === 0) cb(null, out);
+                        });
+                      });
+                    }
+                  };
+                  readAll((e2, map) => {
+                    if (e2) return;
+                    const joined = keys.map((k) => map[k] || '').join('');
+                    if (!joined || (meta.len && joined.length !== meta.len)) return;
+                    try {
+                      const parsed = JSON.parse(joined);
+                      if (parsed && typeof parsed === 'object') {
+                        hasLocalSavedHub = true;
+                        applySavedStateObject(parsed);
+                        try {
+                          localStorage.setItem(STORAGE_LANG_KEY, state.lang);
+                          localStorage.setItem(STORAGE_FAVS_KEY, JSON.stringify(state.favorites));
+                          localStorage.setItem(STORAGE_LAYOUT_KEY, state.layoutMode);
+                        } catch (_le) {}
+                        saveHubState({ skipCloud: true });
+                        rerenderAfterCloudRestore();
+                      }
+                    } catch (_je) {}
+                  });
+                  return;
+                }
+              } catch (_e) {}
+            }
+            // Fallback: check legacy summary key for bestDots / balance if local storage is empty
+            wa.CloudStorage.getItem(TG_THEME_COLORS.cloudKey, (err2, raw) => {
+              if (err2 || !raw) return;
+              try {
+                const cloud = JSON.parse(raw);
+                if (cloud && typeof cloud.d === 'number' && cloud.d > (Number(state.earn.bestDots) || 0)) {
+                  state.earn.bestDots = cloud.d;
+                  saveHubState({ skipCloud: true });
+                }
+              } catch (_e) {}
+            });
+          });
         }
 
         function initTelegramMiniApp() {
@@ -6944,6 +7955,8 @@
             if (tgVersionAtLeast(wa, '7.7') && typeof wa.disableVerticalSwipes === 'function') {
               wa.disableVerticalSwipes();
             }
+            const hadLocalBeforeInit = hasLocalSavedHub;
+            const localTsBeforeInit = state.lastSavedAt;
             const tgUser = extractTelegramUserProfile(wa.initDataUnsafe);
             if (tgUser && shouldApplyTelegramProfile(state.profile, tgUser)) {
               state.profile = sanitizeProfile(Object.assign({}, state.profile, {
@@ -6952,20 +7965,10 @@
                 verified: tgUser.verified,
                 customizedHandle: false,
               }), state.inventory);
-              if (tgUser.lang === 'ua' || tgUser.lang === 'en') state.lang = tgUser.lang;
-              saveHubState();
+              if (!hadLocalBeforeInit && (tgUser.lang === 'ua' || tgUser.lang === 'en')) state.lang = tgUser.lang;
+              saveHubState({ skipCloud: !hadLocalBeforeInit });
             }
-            if (tgVersionAtLeast(wa, '6.9') && wa.CloudStorage && typeof wa.CloudStorage.getItem === 'function') {
-              wa.CloudStorage.getItem(TG_THEME_COLORS.cloudKey, (err, raw) => {
-                if (err || !raw) return;
-                try {
-                  const cloud = JSON.parse(raw);
-                  if (cloud && typeof cloud.d === 'number' && cloud.d > (Number(state.earn.bestDots) || 0)) {
-                    state.earn.bestDots = cloud.d;
-                  }
-                } catch (_e) {}
-              });
-            }
+            restoreFromTgCloudStorage(wa, hadLocalBeforeInit, localTsBeforeInit);
             syncTgBackButton();
             return inTelegramClient;
           } catch (_e) {
@@ -6973,19 +7976,71 @@
           }
         }
 
-        function saveHubState() {
+        function buildPersistPayload(includeDrops) {
+          const payload = {
+            savedAt: state.lastSavedAt,
+            lang: state.lang,
+            layoutMode: state.layoutMode,
+            activeView: state.activeView,
+            balance: state.balance,
+            inventory: state.inventory,
+            stats: state.stats,
+            soundOn: state.soundOn,
+            fastSpin: state.fastSpin,
+            caseTier: state.caseTier,
+            caseSort: state.caseSort,
+            invSort: state.invSort,
+            marketCat: state.marketCat,
+            marketSort: state.marketSort,
+            earnTab: state.earnTab,
+            upgSourceUid: state.upgSourceUid,
+            upgTargetGiftId: state.upgTargetGiftId,
+            upgMultiplier: state.upgMultiplier,
+            upgChanceOverride: state.upgChanceOverride,
+            autoSpinPrefs: { targetCount: state.autoSpin.targetCount, autoSell: state.autoSpin.autoSell },
+            favorites: state.favorites,
+            earn: state.earn,
+            dog: state.dog,
+            dogStats: state.dogStats,
+            profile: state.profile,
+          };
+          if (includeDrops) payload.recentDrops = state.recentDrops.slice(0, 14);
+          return payload;
+        }
+
+        let stateDirty = false;
+        let localSaveTimerId = 0;
+
+        function flushLocalStateNow(skipCloud, immediateCloud) {
+          clearTimeout(localSaveTimerId);
+          localSaveTimerId = 0;
+          stateDirty = false;
           try {
-            localStorage.setItem(STORAGE_STATE_KEY, JSON.stringify({
-              balance: state.balance,
-              inventory: state.inventory,
-              recentDrops: state.recentDrops.slice(0, 14),
-              stats: state.stats,
-              soundOn: state.soundOn,
-              earn: state.earn,
-              profile: state.profile,
-            }));
-          } catch (_e) {}
-          mirrorToTgCloudStorage();
+            localStorage.setItem(STORAGE_STATE_KEY, JSON.stringify(buildPersistPayload(true)));
+          } catch (_e) {
+            try {
+              localStorage.setItem(STORAGE_STATE_KEY, JSON.stringify(buildPersistPayload(false)));
+            } catch (_e2) {}
+          }
+          try { localStorage.setItem(STORAGE_LANG_KEY, state.lang); } catch (_e) {}
+          try { localStorage.setItem(STORAGE_LAYOUT_KEY, state.layoutMode); } catch (_e) {}
+          try { localStorage.setItem(STORAGE_FAVS_KEY, JSON.stringify(state.favorites)); } catch (_e) {}
+          if (!skipCloud) mirrorToTgCloudStorage(Boolean(immediateCloud));
+        }
+
+        function saveHubState(opts) {
+          const o = opts && typeof opts === 'object' ? opts : {};
+          state.lastSavedAt = Date.now();
+          hasLocalSavedHub = true;
+          stateDirty = true;
+          if (o.immediate || o.immediateCloud || o.skipCloud) {
+            flushLocalStateNow(Boolean(o.skipCloud), Boolean(o.immediateCloud));
+            return;
+          }
+          clearTimeout(localSaveTimerId);
+          localSaveTimerId = setTimeout(() => {
+            if (stateDirty) flushLocalStateNow(false, false);
+          }, 140);
         }
 
         function debounceFn(fn, delay) {
@@ -7277,23 +8332,28 @@
           document.querySelectorAll('[data-lang-btn]').forEach((btn) => { btn.setAttribute('aria-pressed', btn.getAttribute('data-lang-btn') === state.lang ? 'true' : 'false'); });
         }
 
-        function switchView(viewName) {
-          state.activeView = viewName;
+        function switchView(viewName, silent) {
+          const nextView = sanitizePersistedView(viewName);
+          state.activeView = nextView;
           document.querySelectorAll('.view-panel').forEach((p) => p.classList.remove('active'));
-          const target = document.getElementById('view-' + viewName);
+          const target = document.getElementById('view-' + nextView);
           if (target) target.classList.add('active');
           document.querySelectorAll('[data-view-tab]').forEach((btn) => {
-            btn.classList.toggle('active', btn.getAttribute('data-view-tab') === viewName);
+            btn.classList.toggle('active', btn.getAttribute('data-view-tab') === nextView);
           });
           document.getElementById('mobile-drawer').classList.remove('open');
           document.getElementById('mobile-menu-btn').setAttribute('aria-expanded', 'false');
-          if (viewName === 'cases') renderCasesView();
-          else if (viewName === 'inventory') renderInventoryView();
-          else if (viewName === 'upgrade') renderUpgradeView();
-          else if (viewName === 'market') renderMarketView();
-          else if (viewName === 'profile') renderProfileView();
+          if (nextView === 'cases') renderCasesView();
+          else if (nextView === 'inventory') renderInventoryView();
+          else if (nextView === 'upgrade') renderUpgradeView();
+          else if (nextView === 'dog') renderDogRoadView();
+          else if (nextView === 'market') renderMarketView();
+          else if (nextView === 'profile') renderProfileView();
           syncTgBackButton();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          if (!silent) {
+            saveHubState();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
         }
 
         function applyLayoutMode(mode, notify) {
@@ -7315,7 +8375,10 @@
           if (lbl) lbl.textContent = next === 'mobile' ? t('layout.toDesktop') : t('layout.toPhone');
           if (mobBtn) mobBtn.textContent = next === 'mobile' ? t('layout.toDesktop') : t('layout.toPhone');
           try { localStorage.setItem(STORAGE_LAYOUT_KEY, next); } catch (_e) {}
-          if (notify) showToast(next === 'mobile' ? t('toast.layoutMobile') : t('toast.layoutDesktop'), 'info');
+          if (notify) {
+            saveHubState();
+            showToast(next === 'mobile' ? t('toast.layoutMobile') : t('toast.layoutDesktop'), 'info');
+          }
         }
 
         // ==================== LIVE DROPS RIBBON ====================
@@ -7381,6 +8444,7 @@
           bar.querySelectorAll('[data-case-tier]').forEach((b) => {
             b.addEventListener('click', () => {
               state.caseTier = b.getAttribute('data-case-tier');
+              saveHubState();
               renderCaseFilters();
               renderCasesGrid();
             });
@@ -7670,13 +8734,16 @@
 
           document.getElementById('case-fast-toggle').addEventListener('change', (e) => {
             state.fastSpin = Boolean(e.target.checked);
+            saveHubState();
           });
           document.getElementById('case-auto-sell-toggle').addEventListener('change', (e) => {
             state.autoSpin.autoSell = Boolean(e.target.checked);
+            saveHubState();
           });
           container.querySelectorAll('[data-auto-count]').forEach((b) => {
             b.addEventListener('click', () => {
               state.autoSpin.targetCount = Number(b.getAttribute('data-auto-count')) || 0;
+              saveHubState();
               renderCaseModal(c);
             });
           });
@@ -8228,6 +9295,7 @@
                   state.upgTargetGiftId = nt ? nt.id : null;
                 }
               }
+              saveHubState();
               renderUpgradeView();
             }));
           }
@@ -8254,6 +9322,7 @@
               state.upgTargetGiftId = b.getAttribute('data-upg-pick-tgt');
               state.upgChanceOverride = null;
               state.upgLastResult = null;
+              saveHubState();
               renderUpgradeView();
             }));
           }
@@ -8370,6 +9439,7 @@
           bar.querySelectorAll('[data-m-cat]').forEach((b) => b.addEventListener('click', () => {
             state.marketCat = b.getAttribute('data-m-cat');
             state.marketVisible = state.marketCat === 'all' || state.marketCat === 'skins' ? 24 : 200;
+            saveHubState();
             renderMarketFilters();
             renderMarketGrid();
           }));
@@ -9144,12 +10214,12 @@
             e.preventDefault();
             const rawHandle = document.getElementById('prof-handle-input').value;
             const nextHandle = sanitizeUsername(rawHandle);
-            if (nextHandle !== 'star_collector') state.profile.customizedHandle = true;
+            state.profile.customizedHandle = true;
             state.profile.name = (document.getElementById('prof-name-input').value || '').trim().slice(0, 28) || 'Star Collector';
             state.profile.username = nextHandle;
             state.profile.bio = (document.getElementById('prof-bio-input').value || '').trim().slice(0, 120);
             state.profile.verified = Boolean(document.getElementById('prof-verified-check').checked);
-            saveHubState();
+            saveHubState({ immediateCloud: true });
             sfxCoin();
             showToast(t('toast.profileSaved'), 'success');
             renderProfileView();
@@ -9183,6 +10253,230 @@
           }));
         }
 
+        // ==================== DOG ROAD GAME CONTROLLER ====================
+        const DOG_CAR_COLORS = ['#ef4444', '#f59e0b', '#38bdf8', '#a855f7', '#22c55e', '#fb7185', '#eab308', '#6366f1'];
+
+        function buildDogRoadItem(laneIdx) {
+          const baseGift = pickDogRoadGift(laneIdx, GIFTS) || GIFTS[0];
+          const skin = pickRandomSkinForGift(baseGift.id);
+          const bdIdx = Number.isFinite(skin.backdropIdx) ? skin.backdropIdx : Math.floor(Math.random() * BACKDROPS.length);
+          const sIdx = Number.isFinite(skin.symbolIdx) ? skin.symbolIdx : Math.floor(Math.random() * TG_SYMBOLS.length);
+          const sym = getSymbolByIdx(sIdx);
+          const tp = computeGiftTraitPrice(baseGift.price, skin.modelRarity || 0, bdIdx, sym.rarityPermille);
+          return {
+            uid: uid(),
+            giftId: baseGift.id,
+            name: baseGift.name,
+            basePrice: baseGift.price,
+            price: tp.price,
+            rarity: rarityFromPrice(tp.price),
+            model: skin.model || 'Original',
+            modelRarity: skin.modelRarity || 0,
+            backdropIdx: bdIdx,
+            symbolIdx: sIdx,
+            symbol: sym.name,
+            symbolRarity: sym.rarityPermille,
+            skinMult: tp.skinMult,
+            backdropMult: tp.backdropMult,
+            symbolMult: tp.symbolMult,
+            totalMult: tp.totalMult,
+            wonAt: Date.now(),
+            sourceCase: 'Dog Road',
+          };
+        }
+
+        function renderDogRoadView() {
+          const board = document.getElementById('dog-road-board');
+          const controls = document.getElementById('dog-controls-row');
+          const banner = document.getElementById('dog-status-banner');
+          const lootList = document.getElementById('dog-loot-list');
+          if (!board || !controls || !banner || !lootList) return;
+
+          const d = state.dog;
+          const lootVal = computeDogLootValue(d.pendingLoot);
+          const nextLaneIdx = Math.min(DOG_ROAD_LANES - 1, d.lane);
+          const nextRiskPct = Math.round(getDogLaneHitChance(nextLaneIdx) * 100);
+
+          document.getElementById('dog-hud-cost').textContent = formatNumber(DOG_ROAD_ENTRY_COST) + ' ⭐';
+          document.getElementById('dog-hud-lane').textContent = d.lane + ' / ' + DOG_ROAD_LANES;
+          document.getElementById('dog-hud-risk').textContent = (d.status === 'finished' ? '0' : String(nextRiskPct)) + '%';
+          document.getElementById('dog-hud-loot').textContent = formatNumber(lootVal) + ' ⭐';
+          document.getElementById('dog-loot-count').textContent = String(d.pendingLoot.length);
+          document.getElementById('dog-stats-runs').textContent = t('dog.runsStat', { runs: state.dogStats.runs });
+          document.getElementById('dog-stats-best').textContent = t('dog.bestStat', { best: state.dogStats.bestLane });
+
+          board.classList.toggle('is-crash', d.status === 'crashed');
+          let html = '';
+          // Start sidewalk (bottom in column-reverse)
+          const dogOnStart = (d.status === 'idle' || d.status === 'running') && d.lane === 0;
+          html += '<div class="dog-sidewalk is-start"><span>' + escapeAttr(t('dog.startLabel')) + '</span>' +
+            (dogOnStart ? '<span class="dog-runner" aria-label="Dog">🐕</span>' : '') +
+            '<span>400 ⭐</span></div>';
+
+          for (let i = 0; i < DOG_ROAD_LANES; i++) {
+            const laneNum = i + 1;
+            const isSafe = d.lane >= laneNum && d.crashedLane !== laneNum;
+            const isCrash = d.crashedLane === laneNum;
+            const isNext = d.status === 'running' && d.lane === i;
+            const hasDog = (d.status === 'running' && d.lane === laneNum) || isCrash;
+            const dir = i % 2 === 0 ? 'dir-r' : 'dir-l';
+            const dur = Math.max(2.1, 4.6 - i * 0.28).toFixed(2) + 's';
+            const delay = '-' + ((i * 0.73) % 3.2).toFixed(2) + 's';
+            const color = DOG_CAR_COLORS[i % DOG_CAR_COLORS.length];
+            const riskPct = Math.round(getDogLaneHitChance(i) * 100);
+            const wonItem = isSafe && d.pendingLoot[i] ? d.pendingLoot[i] : null;
+            const cls = 'dog-lane' + (isSafe ? ' is-safe' : '') + (isNext ? ' is-next' : '') + (isCrash ? ' is-crash' : '');
+
+            html += '<div class="' + cls + '">' +
+              '<span class="dog-lane-num">#' + laneNum + '</span>' +
+              '<div class="dog-car ' + dir + (isCrash ? ' is-killer' : '') + '" style="--car-color:' + color + '; --dur:' + dur + '; --delay:' + delay + ';"><div class="dog-car-body"></div></div>' +
+              (hasDog ? '<span class="dog-runner' + (isCrash ? ' is-crashed' : '') + '">' + (isCrash ? '💥' : '🐕') + '</span>' : '') +
+              (wonItem
+                ? '<span class="dog-lane-won-chip"><img src="' + buildItemImageUrl(wonItem) + '" onerror="this.onerror=null;this.src=\'' + buildGiftOriginalUrl(wonItem.giftId) + '\'" alt="" referrerpolicy="no-referrer" />+' + formatNumber(wonItem.price) + ' ⭐</span>'
+                : '<span class="dog-lane-risk">' + riskPct + '%</span>') +
+              '</div>';
+          }
+
+          // Finish sidewalk (top in column-reverse)
+          const dogOnFinish = d.status === 'finished' || (d.status === 'running' && d.lane === DOG_ROAD_LANES);
+          html += '<div class="dog-sidewalk is-finish"><span>' + escapeAttr(t('dog.finishLabel')) + '</span>' +
+            (dogOnFinish ? '<span class="dog-runner">🏆</span>' : '') +
+            '<span>NFT ×8</span></div>';
+          board.innerHTML = html;
+
+          // Status banner
+          banner.className = 'dog-status-banner';
+          if (d.status === 'running') {
+            banner.textContent = t('dog.statusRun');
+          } else if (d.status === 'crashed') {
+            banner.classList.add('is-crash');
+            banner.textContent = t('dog.statusCrash', { lane: d.crashedLane });
+          } else if (d.status === 'cashed' && d.lastWin) {
+            banner.classList.add('is-win');
+            banner.textContent = t('dog.statusCashout', { count: d.lastWin.count, val: formatNumber(d.lastWin.val) });
+          } else if (d.status === 'finished' && d.lastWin) {
+            banner.classList.add('is-win');
+            banner.textContent = t('dog.statusFinish', { lanes: DOG_ROAD_LANES, count: d.lastWin.count, val: formatNumber(d.lastWin.val) });
+          } else {
+            banner.textContent = t('dog.statusIdle');
+          }
+
+          // Controls
+          if (d.status === 'running') {
+            const canCash = d.pendingLoot.length > 0;
+            controls.innerHTML =
+              '<button type="button" class="btn btn-primary" id="dog-step-btn" data-testid="dog-step-btn">' + escapeAttr(t('dog.btnStep')) + '</button>' +
+              '<button type="button" class="btn btn-gold" id="dog-cashout-btn" data-testid="dog-cashout-btn"' + (canCash ? '' : ' disabled') + '>' +
+                escapeAttr(canCash ? t('dog.btnCashout', { count: d.pendingLoot.length, val: formatNumber(lootVal) }) : t('dog.btnCashoutEmpty')) +
+              '</button>';
+            document.getElementById('dog-step-btn').addEventListener('click', stepDogRoad);
+            document.getElementById('dog-cashout-btn').addEventListener('click', cashOutDogRoad);
+          } else {
+            const affordable = state.balance >= DOG_ROAD_ENTRY_COST;
+            controls.innerHTML =
+              '<button type="button" class="btn btn-gold is-full" id="dog-start-btn" data-testid="dog-start-btn">' +
+                escapeAttr(t('dog.btnStart')) + (affordable ? '' : ' · ' + formatNumber(state.balance) + ' ⭐') +
+              '</button>';
+            document.getElementById('dog-start-btn').addEventListener('click', startDogRoadRun);
+          }
+
+          // Pending loot tray
+          if (!d.pendingLoot.length) {
+            lootList.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:22px 10px; font-size:0.82rem; color:var(--text-muted);">' + escapeAttr(t('dog.lootEmpty')) + '</div>';
+          } else {
+            lootList.innerHTML = d.pendingLoot.slice().reverse().map((it) => {
+              const bd = buildBackdropStyle(it.backdropIdx || 0, 'card');
+              return '<div class="dog-loot-item" style="background:' + bd + ';">' +
+                '<img src="' + buildItemImageUrl(it) + '" onerror="this.onerror=null;this.src=\'' + buildGiftOriginalUrl(it.giftId) + '\'" alt="' + escapeAttr(it.name) + '" referrerpolicy="no-referrer" />' +
+                '<span class="dog-loot-name">' + escapeAttr(it.name) + '</span>' +
+                '<span class="dog-loot-price">' + formatNumber(it.price) + ' ⭐</span>' +
+                '</div>';
+            }).join('');
+          }
+        }
+
+        function startDogRoadRun() {
+          if (state.balance < DOG_ROAD_ENTRY_COST) {
+            showToast(t('toast.dogNoStars'), 'error');
+            tgHaptic('error');
+            openBalanceModal();
+            return;
+          }
+          state.balance -= DOG_ROAD_ENTRY_COST;
+          state.dogStats.runs += 1;
+          state.dog = { status: 'running', lane: 0, pendingLoot: [], crashedLane: -1, lastWin: null };
+          sfxCoin();
+          tgHaptic('medium');
+          saveHubState();
+          syncHeaderAndMetrics();
+          renderDogRoadView();
+        }
+
+        function stepDogRoad() {
+          if (state.dog.status !== 'running') return;
+          const laneIdx = state.dog.lane;
+          const outcome = resolveDogStep(laneIdx);
+          if (!outcome.safe) {
+            state.dog.status = 'crashed';
+            state.dog.crashedLane = laneIdx + 1;
+            state.dog.pendingLoot = [];
+            state.dogStats.crashes += 1;
+            sfxLose();
+            tgHaptic('error');
+            saveHubState();
+            renderDogRoadView();
+            showToast(t('toast.dogCrash'), 'error');
+            return;
+          }
+
+          const wonNft = buildDogRoadItem(laneIdx);
+          state.dog.lane = laneIdx + 1;
+          state.dog.pendingLoot.push(wonNft);
+          if (state.dog.lane > state.dogStats.bestLane) state.dogStats.bestLane = state.dog.lane;
+          sfxCoin();
+          tgHaptic('light');
+
+          if (state.dog.lane >= DOG_ROAD_LANES) {
+            const count = state.dog.pendingLoot.length;
+            const val = computeDogLootValue(state.dog.pendingLoot);
+            state.dog.pendingLoot.forEach((it) => state.inventory.unshift(it));
+            state.dog.status = 'finished';
+            state.dog.lastWin = { count, val };
+            state.dog.pendingLoot = [];
+            state.dogStats.wins += 1;
+            sfxWin(true);
+            launchConfetti(90);
+            tgHaptic('success');
+            saveHubState();
+            syncHeaderAndMetrics();
+            renderDogRoadView();
+            showToast(t('toast.dogCashout', { count, val: formatNumber(val) }), 'success');
+            return;
+          }
+
+          saveHubState();
+          renderDogRoadView();
+          showToast(t('toast.dogStepSafe', { name: wonNft.name, price: formatNumber(wonNft.price) }), 'success');
+        }
+
+        function cashOutDogRoad() {
+          if (state.dog.status !== 'running' || !state.dog.pendingLoot.length) return;
+          const count = state.dog.pendingLoot.length;
+          const val = computeDogLootValue(state.dog.pendingLoot);
+          state.dog.pendingLoot.forEach((it) => state.inventory.unshift(it));
+          state.dog.status = 'cashed';
+          state.dog.lastWin = { count, val };
+          state.dog.pendingLoot = [];
+          state.dogStats.wins += 1;
+          sfxWin(true);
+          launchConfetti(90);
+          tgHaptic('success');
+          saveHubState();
+          syncHeaderAndMetrics();
+          renderDogRoadView();
+          showToast(t('toast.dogCashout', { count, val: formatNumber(val) }), 'success');
+        }
+
         function closeModals() {
           stopAutoSpin(false);
           clearInterval(earnTickTimerId);
@@ -9206,13 +10500,14 @@
         document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
           btn.addEventListener('click', () => {
             state.lang = btn.getAttribute('data-lang-btn');
-            try { localStorage.setItem(STORAGE_LANG_KEY, state.lang); } catch (_e) {}
+            saveHubState();
             applyStaticTranslations();
             applyLayoutMode(state.layoutMode, false);
             syncHeaderAndMetrics();
             if (state.activeView === 'cases') renderCasesView();
             else if (state.activeView === 'inventory') renderInventoryView();
             else if (state.activeView === 'upgrade') renderUpgradeView();
+            else if (state.activeView === 'dog') renderDogRoadView();
             else if (state.activeView === 'market') renderMarketView();
             else if (state.activeView === 'profile') renderProfileView();
             if (state.activeCaseId) renderCaseModal(CASES.find((x) => x.id === state.activeCaseId));
@@ -9250,10 +10545,10 @@
 
         // Cases search/sort (debounced for smoother filtering)
         document.getElementById('case-search-input').addEventListener('input', debounceFn((e) => { state.caseQuery = e.target.value; renderCasesGrid(); }, 120));
-        document.getElementById('case-sort-select').addEventListener('change', (e) => { state.caseSort = e.target.value; renderCasesGrid(); });
+        document.getElementById('case-sort-select').addEventListener('change', (e) => { state.caseSort = e.target.value; saveHubState(); renderCasesGrid(); });
 
         // Inventory sort & sell all (inline 2-click confirm)
-        document.getElementById('inv-sort-select').addEventListener('change', (e) => { state.invSort = e.target.value; renderInventoryView(); });
+        document.getElementById('inv-sort-select').addEventListener('change', (e) => { state.invSort = e.target.value; saveHubState(); renderInventoryView(); });
         document.getElementById('inv-sell-all-btn').addEventListener('click', () => {
           if (!state.inventory.length) return;
           if (Date.now() < state.sellAllConfirmUntil) {
@@ -9286,6 +10581,7 @@
             const tgt = findNearestUpgradeTarget(GIFTS, src.price, state.upgMultiplier);
             state.upgTargetGiftId = tgt ? tgt.id : null;
           }
+          saveHubState();
           renderUpgradeView();
         }));
         document.querySelectorAll('[data-upg-chance]').forEach((b) => b.addEventListener('click', () => {
@@ -9313,6 +10609,7 @@
               if (tgt) state.upgTargetGiftId = tgt.id;
             }
           }
+          saveHubState();
           renderUpgradeView();
         }));
         document.getElementById('upg-target-search').addEventListener('input', debounceFn((e) => { state.upgTargetQuery = e.target.value; renderUpgradeView(); }, 120));
@@ -9320,13 +10617,14 @@
 
         // Market search/sort
         document.getElementById('market-search-input').addEventListener('input', debounceFn((e) => { state.marketQuery = e.target.value; renderMarketGrid(); }, 120));
-        document.getElementById('market-sort-select').addEventListener('change', (e) => { state.marketSort = e.target.value; renderMarketGrid(); });
+        document.getElementById('market-sort-select').addEventListener('change', (e) => { state.marketSort = e.target.value; saveHubState(); renderMarketGrid(); });
 
         // Earn Stars Hub tabs & reset
         document.querySelectorAll('[data-earn-tab]').forEach((b) => b.addEventListener('click', () => {
           const nextTab = b.getAttribute('data-earn-tab');
           if (state.dotRound && nextTab !== 'dots') finishDotRound(false);
           state.earnTab = nextTab;
+          saveHubState();
           renderBalanceModal();
         }));
         document.getElementById('balance-reset-btn').addEventListener('click', () => {
@@ -9341,15 +10639,18 @@
             state.dotRound = null;
             state.lastVaultWin = null;
             state.profile = sanitizeProfile({ pinnedUids: state.inventory.slice(0, 1).map((x) => x.uid) }, state.inventory);
+            state.dog = { status: 'idle', lane: 0, pendingLoot: [], crashedLane: -1, lastWin: null };
+            state.dogStats = { runs: 0, wins: 0, crashes: 0, bestLane: 0 };
             state.upgSourceUid = null;
             state.upgTargetGiftId = null;
             state.resetConfirmUntil = 0;
-            saveHubState();
+            saveHubState({ immediateCloud: true });
             syncHeaderAndMetrics();
             showToast(t('toast.resetDone'));
             renderBalanceModal();
             if (state.activeView === 'inventory') renderInventoryView();
             if (state.activeView === 'upgrade') renderUpgradeView();
+            if (state.activeView === 'dog') renderDogRoadView();
             if (state.activeView === 'profile') renderProfileView();
             renderLiveDrops();
           } else {
@@ -9369,14 +10670,12 @@
         let liveFeedTimerId = 0;
         let onlineTimerId = 0;
         function scheduleNextLiveDrop() {
-          const delayMs = 3800 + Math.floor(Math.random() * 2600);
+          const delayMs = 6200 + Math.floor(Math.random() * 3400);
           liveFeedTimerId = window.setTimeout(() => {
-            if (!document.hidden && !document.body.classList.contains('modal-open')) {
+            if (!document.hidden && !document.body.classList.contains('modal-open') && state.activeView === 'cases') {
               const simDrop = generateSimulatedLiveDrop(CASES);
               pushRecentDrop(simDrop, { caseId: simDrop.caseId, user: simDrop.user, isSelf: false });
-              if (state.activeView === 'cases') {
-                renderLiveDrops();
-              }
+              renderLiveDrops();
             }
             scheduleNextLiveDrop();
           }, delayMs);
@@ -9386,11 +10685,11 @@
           clearInterval(onlineTimerId);
           scheduleNextLiveDrop();
           onlineTimerId = window.setInterval(() => {
-            if (document.hidden) return;
+            if (document.hidden || state.activeView !== 'cases') return;
             state.onlineCount = updateOnlineCount(state.onlineCount);
             const el = document.getElementById('online-count-val');
             if (el) el.textContent = formatNumber(state.onlineCount);
-          }, 5000);
+          }, 10000);
         }
 
         // Layout mode toggle (Phone / Desktop)
@@ -9400,13 +10699,46 @@
           document.getElementById('mobile-menu-btn').setAttribute('aria-expanded', 'false');
         }));
 
+        // Flush unsaved state on exit, tab hide, or reload without clobbering newer tabs
+        function flushStateOnExit() {
+          if (state.dotRound) {
+            try { finishDotRound(false); } catch (_e) {}
+            stateDirty = true;
+          }
+          if (stateDirty) {
+            saveHubState({ immediateCloud: true });
+          } else {
+            writeTgCloudSnapshotNow();
+          }
+        }
+        window.addEventListener('pagehide', flushStateOnExit);
+        window.addEventListener('beforeunload', flushStateOnExit);
+        document.addEventListener('visibilitychange', () => {
+          document.body.classList.toggle('is-page-hidden', document.hidden);
+          if (document.hidden) flushStateOnExit();
+        });
+        window.addEventListener('storage', (e) => {
+          if (e.key !== STORAGE_STATE_KEY || !e.newValue) return;
+          try {
+            const incoming = JSON.parse(e.newValue);
+            if (incoming && typeof incoming === 'object' && (Number(incoming.savedAt) || 0) > (state.lastSavedAt || 0)) {
+              applySavedStateObject(incoming);
+              stateDirty = false;
+              rerenderAfterCloudRestore();
+            }
+          } catch (_err) {}
+        });
+
         // Boot
         const inTg = initTelegramMiniApp();
         let savedLayout = null;
         try { savedLayout = localStorage.getItem(STORAGE_LAYOUT_KEY); } catch (_e) {}
         applyStaticTranslations();
         applyLayoutMode(resolveInitialLayoutMode(savedLayout, window.innerWidth, inTg), false);
-        renderCasesView();
+        syncControlDomFromState();
+        syncHeaderAndMetrics();
+        switchView(state.activeView, true);
+        renderLiveDrops();
         startLiveFeedLoops();
       })();
     </script>
@@ -9436,17 +10768,18 @@
         })();
 
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const lowEndDevice = isSoftwareGl || window.innerWidth < 900 || (navigator.hardwareConcurrency > 0 && navigator.hardwareConcurrency <= 4);
 
         const renderer = new THREE.WebGLRenderer({
           canvas,
-          antialias: !isSoftwareGl,
+          antialias: !lowEndDevice,
           alpha: true,
-          powerPreference: 'high-performance',
+          powerPreference: lowEndDevice ? 'low-power' : 'high-performance',
         });
         renderer.outputColorSpace = THREE.SRGBColorSpace;
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
         renderer.toneMappingExposure = 1.15;
-        renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 1.25));
+        renderer.setPixelRatio(lowEndDevice ? 1 : Math.min(window.devicePixelRatio || 1, 1.1));
         renderer.setSize(window.innerWidth, window.innerHeight, false);
 
         const scene = new THREE.Scene();
@@ -9490,9 +10823,9 @@
           color: 0x3ec6ff,
           metalness: 0.08,
           roughness: 0.08,
-          transmission: isSoftwareGl ? 0 : 0.78,
+          transmission: lowEndDevice ? 0 : 0.78,
           transparent: true,
-          opacity: isSoftwareGl ? 0.34 : 0.9,
+          opacity: lowEndDevice ? 0.34 : 0.9,
           thickness: 0.9,
           ior: 1.52,
           clearcoat: 1.0,
@@ -9819,10 +11152,23 @@
         }
         scene.add(auroraGroup);
 
-        // Register all 5 switchable 3D scenes
+        // Register all 5 switchable 3D scenes (persisted in localStorage)
         const sceneGroups = [heroGroup, starGalaxyGroup, vortexGroup, diamondGroup, auroraGroup];
-        const sceneWeights = [1, 0, 0, 0, 0];
-        let activeSceneIdx = 0;
+        let savedSceneIdx = 0;
+        let hasPinnedScene = false;
+        try {
+          const rawScene = localStorage.getItem('starvault_scene_v1');
+          if (rawScene !== null && rawScene !== '') {
+            const parsed = Number(rawScene);
+            if (Number.isFinite(parsed) && parsed >= 0 && parsed < 5) {
+              savedSceneIdx = Math.floor(parsed);
+              hasPinnedScene = true;
+            }
+          }
+        } catch (_e) {}
+        const sceneWeights = [0, 0, 0, 0, 0];
+        sceneWeights[savedSceneIdx] = 1;
+        let activeSceneIdx = savedSceneIdx;
         let autoCycleTimer = 0;
         const SCENE_CYCLE_MS = 14000;
 
@@ -9833,8 +11179,12 @@
           return (lang === 'en' ? namesEn : namesUa)[idx % 5];
         }
 
-        function setBgScene(idx, resetTimer) {
+        function setBgScene(idx, resetTimer, persist) {
           activeSceneIdx = ((Number(idx) || 0) % 5 + 5) % 5;
+          if (persist) {
+            hasPinnedScene = true;
+            try { localStorage.setItem('starvault_scene_v1', String(activeSceneIdx)); } catch (_e) {}
+          }
           const lbl = document.getElementById('bg-scene-label');
           if (lbl) lbl.textContent = getSceneLabel(activeSceneIdx);
           document.querySelectorAll('[data-scene-btn]').forEach((btn) => {
@@ -9842,14 +11192,16 @@
           });
           if (resetTimer) {
             window.clearInterval(autoCycleTimer);
-            autoCycleTimer = window.setInterval(() => {
-              if (!document.hidden && !document.body.classList.contains('modal-open')) setBgScene(activeSceneIdx + 1, false);
-            }, SCENE_CYCLE_MS);
+            if (!hasPinnedScene) {
+              autoCycleTimer = window.setInterval(() => {
+                if (!document.hidden && !document.body.classList.contains('modal-open')) setBgScene(activeSceneIdx + 1, false, false);
+              }, SCENE_CYCLE_MS);
+            }
           }
         }
 
         document.querySelectorAll('[data-scene-btn]').forEach((btn) => {
-          btn.addEventListener('click', () => setBgScene(Number(btn.getAttribute('data-scene-btn')), true));
+          btn.addEventListener('click', () => setBgScene(Number(btn.getAttribute('data-scene-btn')), true, true));
         });
         document.querySelectorAll('[data-lang-btn]').forEach((btn) => {
           btn.addEventListener('click', () => window.setTimeout(() => {
@@ -9857,7 +11209,7 @@
             if (lbl) lbl.textContent = getSceneLabel(activeSceneIdx);
           }, 20));
         });
-        setBgScene(0, true);
+        setBgScene(savedSceneIdx, true, false);
 
         // Ambient Star Dust Particle Field (shared across all 5 scenes)
         const particleCount = 72;
@@ -9891,25 +11243,32 @@
         let targetScroll = 0;
         let smoothScroll = 0;
 
+        let cachedW = Math.max(1, window.innerWidth);
+        let cachedH = Math.max(1, window.innerHeight);
+        let cachedIsNarrow = cachedW < 900;
+        let cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - cachedH);
+
         window.addEventListener('pointermove', (e) => {
-          targetMouseX = (e.clientX / window.innerWidth) * 2 - 1;
-          targetMouseY = -((e.clientY / window.innerHeight) * 2 - 1);
+          if (lowEndDevice) return;
+          targetMouseX = (e.clientX / cachedW) * 2 - 1;
+          targetMouseY = -((e.clientY / cachedH) * 2 - 1);
         }, { passive: true });
 
         const updateScrollTarget = () => {
-          const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-          targetScroll = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+          targetScroll = Math.min(1, Math.max(0, window.scrollY / cachedMaxScroll));
         };
         window.addEventListener('scroll', updateScrollTarget, { passive: true });
         updateScrollTarget();
 
         const onResize = () => {
-          const w = window.innerWidth;
-          const h = window.innerHeight;
-          camera.aspect = w / h;
+          cachedW = Math.max(1, window.innerWidth);
+          cachedH = Math.max(1, window.innerHeight);
+          cachedIsNarrow = cachedW < 900;
+          cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - cachedH);
+          camera.aspect = cachedW / cachedH;
           camera.updateProjectionMatrix();
-          renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 1.25));
-          renderer.setSize(w, h, false);
+          renderer.setPixelRatio(lowEndDevice ? 1 : Math.min(window.devicePixelRatio || 1, 1.1));
+          renderer.setSize(cachedW, cachedH, false);
         };
         window.addEventListener('resize', onResize, { passive: true });
 
@@ -9917,6 +11276,7 @@
         let lastTime = performance.now();
         let elapsed = 0;
         let disposed = false;
+        let auroraTick = 0;
 
         function afterDraw(cb) {
           const gl = renderer.getContext();
@@ -9927,31 +11287,32 @@
               if (disposed) return;
               const status = sync && gl.getSyncParameter(sync, gl.SYNC_STATUS);
               if (status === gl.UNSIGNALED) {
-                frameId = window.setTimeout(poll, 5);
+                frameId = window.setTimeout(poll, 12);
               } else {
                 if (sync) gl.deleteSync(sync);
-                frameId = window.setTimeout(cb, 80);
+                frameId = window.setTimeout(cb, 120);
               }
             };
-            frameId = window.setTimeout(poll, 5);
+            frameId = window.setTimeout(poll, 12);
           } else {
-            frameId = window.setTimeout(cb, 80);
+            frameId = window.setTimeout(cb, 120);
           }
         }
 
         let lastRenderTs = 0;
+        const minFrameGapMs = lowEndDevice ? 50 : 32;
         function tick() {
           if (disposed) return;
           if (document.hidden) {
-            frameId = window.setTimeout(tick, 400);
+            frameId = window.setTimeout(tick, 600);
             return;
           }
           if (document.body.classList.contains('modal-open')) {
-            frameId = window.setTimeout(tick, 220);
+            frameId = window.setTimeout(tick, 320);
             return;
           }
           const now = performance.now();
-          if (!isSoftwareGl && now - lastRenderTs < 32) {
+          if (!isSoftwareGl && now - lastRenderTs < minFrameGapMs) {
             frameId = window.requestAnimationFrame(tick);
             return;
           }
@@ -9965,7 +11326,7 @@
           smoothMouseY += (targetMouseY - smoothMouseY) * damp;
           smoothScroll += (targetScroll - smoothScroll) * damp;
 
-          const isNarrow = window.innerWidth < 900;
+          const isNarrow = cachedIsNarrow;
           const heroBaseX = isNarrow ? 0 : 2.9;
           const targetX = heroBaseX * (1 - smoothScroll * 0.65);
           const floatY = Math.sin(elapsed * 0.9) * 0.16;
@@ -10042,16 +11403,18 @@
             });
           }
 
-          // Scene 4: Aurora Particle Wave
+          // Scene 4: Aurora Particle Wave (update vertices every 2nd frame for low CPU)
           if (auroraGroup.visible) {
-            const posAttr = waveGeo.attributes.position;
-            const arr = posAttr.array;
-            for (let i = 0; i < waveTotal; i++) {
-              const x = arr[i * 3];
-              const z = arr[i * 3 + 2];
-              arr[i * 3 + 1] = Math.sin(x * 0.85 + elapsed * 1.4) * 0.55 + Math.cos(z * 0.85 + elapsed * 1.1) * 0.42;
+            if ((auroraTick++ & 1) === 0) {
+              const posAttr = waveGeo.attributes.position;
+              const arr = posAttr.array;
+              for (let i = 0; i < waveTotal; i++) {
+                const x = arr[i * 3];
+                const z = arr[i * 3 + 2];
+                arr[i * 3 + 1] = Math.sin(x * 0.85 + elapsed * 1.4) * 0.55 + Math.cos(z * 0.85 + elapsed * 1.1) * 0.42;
+              }
+              posAttr.needsUpdate = true;
             }
-            posAttr.needsUpdate = true;
             beacons.forEach((b, i) => {
               const a = elapsed * (0.45 + i * 0.16) + i * 2.1;
               b.position.set(Math.cos(a) * (1.8 + i * 0.7), 1.05 + Math.sin(elapsed * 1.6 + i) * 0.32, Math.sin(a) * 1.4);

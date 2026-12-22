@@ -112,7 +112,21 @@ function loadAppData() {
       extractTelegramUserProfile,
       shouldApplyTelegramProfile,
       buildTgCloudSnapshot,
-      resolveInitialLayoutMode
+      resolveInitialLayoutMode,
+      DOG_ROAD_ENTRY_COST,
+      DOG_ROAD_LANES,
+      getDogLaneHitChance,
+      resolveDogStep,
+      pickDogRoadGift,
+      computeDogLootValue,
+      TG_CLOUD_META_KEY,
+      TG_CLOUD_MAX_CHUNK,
+      packCompactItem,
+      unpackCompactItem,
+      sanitizeDogState,
+      splitIntoCloudChunks,
+      shouldRestoreFromCloud,
+      sanitizePersistedView
     };`,
     ctx
   );
@@ -153,9 +167,11 @@ test('embeds all 125 official Telegram gifts with prices/rarity and 80 backdrops
   for (const g of app.GIFTS) {
     assert.ok(!ids.has(g.id), `Duplicate gift id: ${g.id}`);
     ids.add(g.id);
-    assert.ok(g.price >= 100, `Expected valid price for ${g.name}, got ${g.price}`);
+    assert.ok(g.price >= 50, `Expected valid price for ${g.name}, got ${g.price}`);
     assert.ok(validRarities.has(g.rarity), `Invalid rarity for ${g.name}: ${g.rarity}`);
   }
+  const minGiftPrice = Math.min(...app.GIFTS.map((g: { price: number }) => g.price));
+  assert.equal(minGiftPrice, 50);
   const pepe = app.GIFTS.find((g: { name: string }) => g.name === 'Plush Pepe');
   assert.equal(pepe.price, 42000);
   assert.equal(pepe.rarity, 'mythic');
@@ -610,3 +626,113 @@ test('fresh start uses 0 balance and empty inventory, footer says Protected with
   assert.equal(app.resolveInitialLayoutMode(null, 640, false), 'mobile');
   assert.equal(app.resolveInitialLayoutMode(null, 1440, true), 'mobile');
 });
+
+test('50-star minimum gift floor in boxes, Dog Road 400-star NFT game logic, and PC-style phone upgrader work', () => {
+  // Minimum floor = 50 stars across base, skinned, trait pricing, and starter boxes
+  assert.equal(app.computeSkinnedPrice(50, 30), 50);
+  assert.equal(app.computeGiftTraitPrice(50, 30, 41, 28).price, 50);
+  const starterBox = app.CASES.find((c: { id: string }) => c.id === 'c01');
+  assert.ok(starterBox.pool.some((it: { price: number }) => it.price === 50), 'Starter box c01 should include a 50-star gift');
+
+  // Dog Road constants and step resolution
+  assert.equal(app.DOG_ROAD_ENTRY_COST, 400);
+  assert.equal(app.DOG_ROAD_LANES, 8);
+  assert.ok(app.getDogLaneHitChance(0) > 0 && app.getDogLaneHitChance(7) > app.getDogLaneHitChance(0));
+  assert.equal(app.resolveDogStep(0, () => 0.05).safe, false);
+  assert.equal(app.resolveDogStep(0, () => 0.95).safe, true);
+
+  const lowDogGift = app.pickDogRoadGift(0, app.GIFTS, () => 0);
+  assert.ok(lowDogGift && lowDogGift.price >= 50);
+  const highDogGift = app.pickDogRoadGift(6, app.GIFTS, () => 0.5);
+  assert.ok(highDogGift && highDogGift.price >= 500);
+  assert.equal(app.computeDogLootValue([{ price: 50 }, { price: 350 }]), 400);
+  assert.equal(app.computeDogLootValue([]), 0);
+
+  // UI contracts for Dog Road & PC-style dual-slot upgrader in Phone Mode
+  assert.ok(indexHtml.includes('id="view-dog"'));
+  assert.ok(indexHtml.includes('data-testid="dog-road-board"'));
+  assert.ok(indexHtml.includes('data-testid="mob-nav-dog"'));
+  assert.ok(indexHtml.includes('"source target"'));
+  assert.ok(indexHtml.includes('"wheel wheel"'));
+  assert.equal(indexHtml.includes('escapeHtml('), false);
+  assert.equal(indexHtml.includes('burstConfetti('), false);
+});
+
+test('full persistence helpers preserve inventory traits, active Dog Road run, preferences, and chunked Telegram cloud backup', () => {
+  const sampleGift = app.GIFTS[0];
+  const giftMap = new Map(app.GIFTS.map((g: { id: string }) => [g.id, g]));
+
+  // Compact item round-trip preserves gift, backdrop, symbol, model, pattern, edition, and recomputed price
+  const packed = app.packCompactItem({
+    uid: 'it-test-1',
+    giftId: sampleGift.id,
+    basePrice: sampleGift.price,
+    backdropIdx: 12,
+    symbolIdx: 5,
+    model: 'Gold',
+    modelRarity: 15,
+    symbolRarity: 20,
+    pattern: 'Star',
+    patternRarity: 12,
+    edition: 42,
+    createdAt: 1700000000000,
+  });
+  const unpacked = app.unpackCompactItem(packed, giftMap);
+  assert.ok(unpacked);
+  assert.equal(unpacked.uid, 'it-test-1');
+  assert.equal(unpacked.giftId, sampleGift.id);
+  assert.equal(unpacked.backdropIdx, 12);
+  assert.equal(unpacked.symbolIdx, 5);
+  assert.equal(unpacked.model, 'Gold');
+  assert.equal(unpacked.edition, 42);
+  assert.ok(unpacked.price >= 50);
+  assert.equal(app.unpackCompactItem({ g: 'missing-id' }, giftMap), null);
+
+  // Active Dog Road run with pending NFTs survives reload
+  const restoredDog = app.sanitizeDogState({
+    status: 'running',
+    lane: 3,
+    pendingLoot: [packed],
+    crashedLane: -1,
+    lastWin: null,
+  }, giftMap);
+  assert.equal(restoredDog.status, 'running');
+  assert.equal(restoredDog.lane, 3);
+  assert.equal(restoredDog.pendingLoot.length, 1);
+  assert.equal(restoredDog.pendingLoot[0].giftId, sampleGift.id);
+
+  const crashedDog = app.sanitizeDogState({
+    status: 'crashed',
+    lane: 2,
+    pendingLoot: [packed],
+    crashedLane: 3,
+  }, giftMap);
+  assert.equal(crashedDog.status, 'crashed');
+  assert.equal(crashedDog.pendingLoot.length, 0);
+  assert.equal(crashedDog.crashedLane, 3);
+
+  // Cloud chunking respects Telegram CloudStorage per-key size limit
+  const bigStr = 'x'.repeat(8000);
+  const chunks = app.splitIntoCloudChunks(bigStr, app.TG_CLOUD_MAX_CHUNK);
+  assert.equal(chunks.length, 3);
+  assert.equal(chunks.join(''), bigStr);
+  assert.ok(chunks.every((c: string) => c.length <= app.TG_CLOUD_MAX_CHUNK));
+
+  // Merge timestamp logic never overwrites newer local state
+  assert.equal(app.shouldRestoreFromCloud(0, 1000, false), true);
+  assert.equal(app.shouldRestoreFromCloud(1000, 2000, true), true);
+  assert.equal(app.shouldRestoreFromCloud(3000, 2000, true), false);
+
+  // View sanitizer validates allowed routes
+  assert.equal(app.sanitizePersistedView('dog'), 'dog');
+  assert.equal(app.sanitizePersistedView('profile'), 'profile');
+  assert.equal(app.sanitizePersistedView('invalid'), 'cases');
+
+  // Exit lifecycle flushes and scene persistence exist in index.html
+  assert.ok(indexHtml.includes("addEventListener('pagehide', flushStateOnExit)"));
+  assert.ok(indexHtml.includes("addEventListener('beforeunload', flushStateOnExit)"));
+  assert.ok(indexHtml.includes("addEventListener('visibilitychange'"));
+  assert.ok(indexHtml.includes('starvault_scene_v1'));
+  assert.ok(indexHtml.includes(app.TG_CLOUD_META_KEY));
+});
+
